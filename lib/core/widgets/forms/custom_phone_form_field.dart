@@ -13,7 +13,7 @@ class CustomPhoneFormField extends StatelessWidget {
     super.key,
     required this.onChanged,
     this.initialValue,
-    this.enabled,
+    this.enabled = true,
     this.isCountrySelectionEnabled = true,
     this.autovalidateMode = AutovalidateMode.onUserInteraction,
     this.focusNode,
@@ -34,7 +34,7 @@ class CustomPhoneFormField extends StatelessWidget {
 
   final ValueChanged<PhoneNumber?> onChanged;
   final PhoneNumber? initialValue;
-  final bool? enabled;
+  final bool enabled;
   final bool isCountrySelectionEnabled;
   final AutovalidateMode autovalidateMode;
   final FocusNode? focusNode;
@@ -63,7 +63,7 @@ class CustomPhoneFormField extends StatelessWidget {
       flagSize: flagSize,
       autofillHints: autofillHints,
       showFlagInInput: showFlagInInput,
-      isCountrySelectionEnabled: isCountrySelectionEnabled && enabled != false,
+      isCountrySelectionEnabled: isCountrySelectionEnabled && enabled,
       showArrow: showArrow,
       shouldFormat: shouldFormat,
       flagShape: flagShape,
@@ -82,9 +82,7 @@ class CustomPhoneFormField extends StatelessWidget {
       keyboardType: keyboardType,
       inputFormatters:
           inputFormatters ??
-          [
-            FilteringTextInputFormatter.allow(RegExp(r'^[0-9+\-\s\(\)]+$')),
-          ],
+          [FilteringTextInputFormatter.allow(RegExp(r'^[0-9+\-\s\(\)]+$'))],
       countryCodeStyle: countryCodeStyle ?? buildPhoneTextStyle(colorScheme),
       style: style ?? buildPhoneTextStyle(colorScheme),
     );

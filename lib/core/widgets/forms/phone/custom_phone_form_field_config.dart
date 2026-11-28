@@ -14,7 +14,7 @@ const List<IsoCode> supportedPhoneCountries = <IsoCode>[
 ];
 
 /// قواعد التحقق الموحّدة لأرقام الهواتف.
-PhoneValidator buildPhoneValidator() {
+PhoneNumberInputValidator buildPhoneValidator() {
   return PhoneValidator.compose([
     PhoneValidator.required(errorText: 'مطلوب'),
     PhoneValidator.validMobile(errorText: 'رقم الهاتف غير صحيح'),
