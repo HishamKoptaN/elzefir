@@ -29,13 +29,12 @@ class ProdFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyDkDmz0_Ee1GOD74Fxw23SYVmzTEP_-Odg',
-    appId: '1:947607550746:web:e8bb6c77a323751a720aa3',
-    messagingSenderId: '947607550746',
-    projectId: 'elzefir-dev',
-    authDomain: 'elzefir-dev.firebaseapp.com',
-    storageBucket: 'elzefir-dev.firebasestorage.app',
-    measurementId: 'G-TTNHN9CD8X',
+    apiKey: 'AIzaSyCKyOmnfaHHhXw3tZNH7Ela-_3IsR_6DbU',
+    appId: '1:1052606400660:web:d989404e9062b4bda5cc81',
+    messagingSenderId: '1052606400660',
+    projectId: 'elzefir',
+    authDomain: 'elzefir.firebaseapp.com',
+    storageBucket: 'elzefir.firebasestorage.app',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
