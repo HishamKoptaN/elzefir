@@ -6,6 +6,8 @@ import '../../../home/present/widgets/restaurant_info_builder.dart';
 import '../../../products/domain/entities/product_entity.dart';
 import '../dish_options.dart';
 import '../dish_option_models.dart';
+import 'widgets/dish_details_nutrient_chip.dart';
+import 'widgets/dish_details_section_container.dart';
 
 class DishDetailsView extends StatefulWidget {
   const DishDetailsView({super.key, this.product});
@@ -19,7 +21,8 @@ class DishDetailsView extends StatefulWidget {
   State<DishDetailsView> createState() => _DishDetailsViewState();
 }
 
-class _DishDetailsViewState extends State<DishDetailsView> {
+class _DishDetailsViewState extends State<DishDetailsView>
+    with DishDetailsNutrientChip, DishDetailsSectionContainer {
   static const double _demoUnitPrice = 180.0;
 
   // السعر والوحدة من بيانات المنتج؛ الكيلو هو الافتراضي للمنتجات القديمة.
@@ -294,15 +297,15 @@ class _DishDetailsViewState extends State<DishDetailsView> {
                             Row(
                               children: [
                                 Expanded(
-                                  child: _buildNutrientChip(context, Icons.health_and_safety, 'أوميجا 3', 'عالي النقاء', colorScheme.secondary),
+                                  child: buildNutrientChip(context, Icons.health_and_safety, 'أوميجا 3', 'عالي النقاء', colorScheme.secondary),
                                 ),
                                 SizedBox(width: 8.w),
                                 Expanded(
-                                  child: _buildNutrientChip(context, Icons.timer, 'وقت الطهي', '25-35 دقيقة', colorScheme.primary),
+                                  child: buildNutrientChip(context, Icons.timer, 'وقت الطهي', '25-35 دقيقة', colorScheme.primary),
                                 ),
                                 SizedBox(width: 8.w),
                                 Expanded(
-                                  child: _buildNutrientChip(context, Icons.local_fire_department, 'طاقة صحية', 'بروتين بحري', colorScheme.tertiaryContainer),
+                                  child: buildNutrientChip(context, Icons.local_fire_department, 'طاقة صحية', 'بروتين بحري', colorScheme.tertiaryContainer),
                                 ),
                               ],
                             ),
@@ -313,7 +316,7 @@ class _DishDetailsViewState extends State<DishDetailsView> {
                       SizedBox(height: 16.h),
 
                       // Section 1: Cooking Method
-                      _buildSectionContainer(
+                      buildSectionContainer(
                         context,
                         title: 'طريقة الطهي والتجهيز',
                         badge: 'إلزامي (اختر 1)',
@@ -341,7 +344,7 @@ class _DishDetailsViewState extends State<DishDetailsView> {
                       SizedBox(height: 16.h),
 
                       // Section 2: Weight & Portion
-                      _buildSectionContainer(
+                      buildSectionContainer(
                         context,
                         title: 'الوزن والكمية المقدرة',
                         badge: 'حجم الحصة',
@@ -432,7 +435,7 @@ class _DishDetailsViewState extends State<DishDetailsView> {
                       SizedBox(height: 16.h),
 
                       // Section 3: Doneness & Spice
-                      _buildSectionContainer(
+                      buildSectionContainer(
                         context,
                         title: 'درجة التسوية والشطة',
                         child: Column(
@@ -484,7 +487,7 @@ class _DishDetailsViewState extends State<DishDetailsView> {
                       SizedBox(height: 16.h),
 
                       // Section 4: Add-ons
-                      _buildSectionContainer(
+                      buildSectionContainer(
                         context,
                         title: 'أطباق جانبية تكمّل الوجبة',
                         badge: 'اختياري',
@@ -507,7 +510,7 @@ class _DishDetailsViewState extends State<DishDetailsView> {
                       SizedBox(height: 16.h),
 
                       // Section 5: Chef Notes
-                      _buildSectionContainer(
+                      buildSectionContainer(
                         context,
                         title: 'ملاحظات خاصة لشيف المطبخ',
                         child: Column(
@@ -587,90 +590,6 @@ class _DishDetailsViewState extends State<DishDetailsView> {
       ),
     );
       },
-    );
-  }
-
-  Widget _buildNutrientChip(BuildContext context, IconData icon, String label, String value, Color iconColor) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Container(
-      padding: EdgeInsets.all(8.r),
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(8.r),
-      ),
-      child: Row(
-        children: [
-          Icon(icon, color: iconColor, size: 18.sp),
-          SizedBox(width: 6.w),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(label, style: textTheme.labelSmall?.copyWith(fontSize: 10.sp, color: colorScheme.outline)),
-              Text(value, style: textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold, color: colorScheme.onSurface)),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSectionContainer(BuildContext context, {required String title, String? badge, Color? badgeColor, required Widget child}) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Container(
-      padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [
-          BoxShadow(
-            color: colorScheme.shadow.withValues(alpha: 0.03),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: 8.w,
-                    height: 16.h,
-                    decoration: BoxDecoration(
-                      color: badgeColor ?? colorScheme.primary,
-                      borderRadius: BorderRadius.circular(4.r),
-                    ),
-                  ),
-                  SizedBox(width: 8.w),
-                  Text(title, style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: colorScheme.primary)),
-                ],
-              ),
-              if (badge != null)
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
-                  decoration: BoxDecoration(
-                    color: badgeColor?.withValues(alpha: 0.15) ?? colorScheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                  child: Text(
-                    badge,
-                    style: textTheme.labelSmall?.copyWith(fontSize: 10.sp, fontWeight: FontWeight.bold, color: badgeColor ?? colorScheme.primary),
-                  ),
-                ),
-            ],
-          ),
-          SizedBox(height: 12.h),
-          child,
-        ],
-      ),
     );
   }
 
