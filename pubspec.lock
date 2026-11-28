@@ -50,7 +50,7 @@ packages:
     source: hosted
     version: "2.0.3"
   archive:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: archive
       sha256: "2fda90592c0afd219c5e285618a98da835cd10df38372666093d25dfe457a2d0"
@@ -193,14 +193,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.1"
-  charcode:
-    dependency: transitive
-    description:
-      name: charcode
-      sha256: fb0f1107cac15a5ea6ef0a6ef71a807b9e4267c713bb93e00e92d737cc8dbd8a
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.4.0"
   checked_yaml:
     dependency: transitive
     description:
@@ -1134,14 +1126,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.6.2"
-  isolate_manager:
-    dependency: "direct main"
-    description:
-      name: isolate_manager
-      sha256: "806b6195a60f17bcb23e3c6d2f4da1f29e7376c4295b061d135f59613586ad1d"
-      url: "https://pub.dev"
-    source: hosted
-    version: "6.3.2"
   jni:
     dependency: transitive
     description:
@@ -1526,14 +1510,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.7.0"
-  pusher_channels_flutter:
-    dependency: "direct main"
-    description:
-      name: pusher_channels_flutter
-      sha256: "683e4cb7c1803b3358142be895f144ec9818c282630ce6476a0b4dd75faf56b6"
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.6.0"
   recase:
     dependency: transitive
     description:
@@ -1843,14 +1819,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.0"
-  universal_html:
-    dependency: "direct main"
-    description:
-      name: universal_html
-      sha256: c0bcae5c733c60f26c7dfc88b10b0fd27cbcc45cb7492311cdaa6067e21c9cd4
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.3.0"
   universal_io:
     dependency: "direct main"
     description:
