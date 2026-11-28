@@ -1,13 +1,7 @@
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'core/analytics/consent_service.dart';
 import 'core/update/present/bloc/update_bloc.dart';
 import 'elzefir.dart';
 import 'config/env_config.dart';
-import 'core/debug/utils/app_observer.dart';
-
-import 'package:hydrated_bloc/hydrated_bloc.dart';
-import 'package:path_provider/path_provider.dart';
 
 import 'dart:async';
 
@@ -16,7 +10,6 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:intl/intl_standalone.dart';
 
 import 'core/widgets/custom_error_widget.dart';
 import 'core/di/dependency_injection.dart';
@@ -32,8 +25,8 @@ Future<void> main() async {
     }
     if (Firebase.apps.isEmpty) {
       await Firebase.initializeApp(options: EnvConfig.config.firebaseOptions);
-      // await FirebaseMessagingService.initialize();
     }
+    // await FirebaseMessagingService.initialize();
     if (!kIsWeb && kReleaseMode) {
       FlutterError.onError =
           FirebaseCrashlytics.instance.recordFlutterFatalError;
@@ -42,16 +35,7 @@ Future<void> main() async {
         return true;
       };
     }
-    HydratedBloc.storage = await HydratedStorage.build(
-      storageDirectory: kIsWeb
-          ? HydratedStorageDirectory.web
-          : HydratedStorageDirectory((await getTemporaryDirectory()).path),
-    );
-    Bloc.observer = AppBlocObserver();
     configureDependencies();
-    await getIt<ConsentService>().applyStoredConsent();
-    await ScreenUtil.ensureScreenSize();
-    await findSystemLocale();
     intl.Intl.defaultLocale = 'ar';
     usePathUrlStrategy();
     if (kDebugMode) {
@@ -63,6 +47,8 @@ Future<void> main() async {
       // await SharedPrefHelper.clearAllSecuredData();
     }
     runApp(const Elzefir());
+    // لا تُؤجّر الواجهة على إعدادات التحليلات؛ تُطبَّق في الخلفية.
+    unawaited(getIt<ConsentService>().applyStoredConsent());
     final updateCompleter = Completer();
     getIt<UpdateBloc>().add(.check(onComplete: updateCompleter));
   } catch (e, st) {
