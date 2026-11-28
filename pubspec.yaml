@@ -21,7 +21,6 @@ dependencies:
   get_it: ^8.0.3
   injectable: ^3.0.0
   internet_connection_checker_plus: ^2.7.0
-  hydrated_bloc: ^10.0.0
   formz: ^0.8.0
   form_inputs:
     git:
@@ -50,7 +49,6 @@ dependencies:
   universal_io: ^2.3.1
   syncfusion_flutter_datepicker: ^33.2.7
   bloc_concurrency: ^0.3.0
-  path_provider: ^2.1.5
   easy_debounce: ^2.0.3
   date_time_picker_plus: ^1.0.2
   flutter_datetime_picker_plus: ^2.4.0

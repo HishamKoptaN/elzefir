@@ -2,10 +2,6 @@ import 'core/analytics/consent_service.dart';
 import 'core/update/present/bloc/update_bloc.dart';
 import 'elzefir.dart';
 import 'config/env_config.dart';
-import 'core/debug/utils/app_observer.dart';
-
-import 'package:hydrated_bloc/hydrated_bloc.dart';
-import 'package:path_provider/path_provider.dart';
 
 import 'dart:async';
 
@@ -27,16 +23,9 @@ Future<void> main() async {
     if (kIsWeb) {
       SemanticsBinding.instance.ensureSemantics();
     }
-    // التهيئتان مستقلتان؛ تشغيلهما معاً يقلّل زمن الانتظار قبل ظهور الواجهة.
-    final firebaseReady = Firebase.apps.isNotEmpty
-        ? Future.value()
-        : Firebase.initializeApp(options: EnvConfig.config.firebaseOptions);
-    final storageReady = HydratedStorage.build(
-      storageDirectory: kIsWeb
-          ? HydratedStorageDirectory.web
-          : HydratedStorageDirectory((await getTemporaryDirectory()).path),
-    );
-    await firebaseReady;
+    if (Firebase.apps.isEmpty) {
+      await Firebase.initializeApp(options: EnvConfig.config.firebaseOptions);
+    }
     // await FirebaseMessagingService.initialize();
     if (!kIsWeb && kReleaseMode) {
       FlutterError.onError =
@@ -46,8 +35,6 @@ Future<void> main() async {
         return true;
       };
     }
-    HydratedBloc.storage = await storageReady;
-    Bloc.observer = AppBlocObserver();
     configureDependencies();
     intl.Intl.defaultLocale = 'ar';
     usePathUrlStrategy();
