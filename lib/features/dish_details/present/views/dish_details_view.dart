@@ -8,6 +8,7 @@ import '../dish_options.dart';
 import '../dish_option_models.dart';
 import 'widgets/dish_details_nutrient_chip.dart';
 import 'widgets/dish_details_section_container.dart';
+import 'widgets/dish_details_weight_preset.dart';
 
 class DishDetailsView extends StatefulWidget {
   const DishDetailsView({super.key, this.product});
@@ -22,7 +23,7 @@ class DishDetailsView extends StatefulWidget {
 }
 
 class _DishDetailsViewState extends State<DishDetailsView>
-    with DishDetailsNutrientChip, DishDetailsSectionContainer {
+    with DishDetailsNutrientChip, DishDetailsSectionContainer, DishDetailsWeightPreset {
   static const double _demoUnitPrice = 180.0;
 
   // السعر والوحدة من بيانات المنتج؛ الكيلو هو الافتراضي للمنتجات القديمة.
@@ -352,13 +353,13 @@ class _DishDetailsViewState extends State<DishDetailsView>
                           children: [
                             Row(
                               children: [
-                                Expanded(child: _buildWeightPresetButton(context, 1.0, '1 كجم', '2-3 سمكات')),
+                                Expanded(child: buildWeightPresetButton(context, 1.0, '1 كجم', '2-3 سمكات')),
                                 SizedBox(width: 8.w),
-                                Expanded(child: _buildWeightPresetButton(context, 1.5, '1.5 كجم', '3-4 سمكات')),
+                                Expanded(child: buildWeightPresetButton(context, 1.5, '1.5 كجم', '3-4 سمكات')),
                                 SizedBox(width: 8.w),
-                                Expanded(child: _buildWeightPresetButton(context, 2.0, '2 كجم', '4-5 سمكات')),
+                                Expanded(child: buildWeightPresetButton(context, 2.0, '2 كجم', '4-5 سمكات')),
                                 SizedBox(width: 8.w),
-                                Expanded(child: _buildWeightPresetButton(context, 2.5, '2.5 كجم', 'وليمة عائلية')),
+                                Expanded(child: buildWeightPresetButton(context, 2.5, '2.5 كجم', 'وليمة عائلية')),
                               ],
                             ),
                             SizedBox(height: 12.h),
@@ -667,48 +668,6 @@ class _DishDetailsViewState extends State<DishDetailsView>
                   Text(desc, style: textTheme.labelSmall?.copyWith(color: colorScheme.onSurfaceVariant, height: 1.4)),
                 ],
               ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildWeightPresetButton(BuildContext context, double weight, String label, String sublabel) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    final isSelected = currentWeight == weight;
-
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          currentWeight = weight;
-        });
-      },
-      child: Container(
-        padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 4.w),
-        decoration: BoxDecoration(
-          color: isSelected ? colorScheme.primary : colorScheme.surfaceContainer,
-          borderRadius: BorderRadius.circular(8.r),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              label,
-              style: textTheme.labelMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: isSelected ? colorScheme.onPrimary : colorScheme.onSurface,
-              ),
-            ),
-            SizedBox(height: 2.h),
-            Text(
-              sublabel,
-              style: textTheme.labelSmall?.copyWith(
-                fontSize: 9.sp,
-                color: isSelected ? colorScheme.onPrimary.withValues(alpha: 0.8) : colorScheme.outline,
-              ),
-              textAlign: TextAlign.center,
             ),
           ],
         ),
