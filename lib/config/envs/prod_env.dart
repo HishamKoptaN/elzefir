@@ -36,7 +36,6 @@ class ProdEnv implements Env {
   String get vapidKey =>
       '';
   @override
-  @override
   PusherChannelsOptions get pusherChannelsOptions =>
       PusherChannelsOptions.fromCluster(
         scheme: 'wss',
