@@ -14,7 +14,6 @@ import '../../../auth_sizes.dart';
 import '../../../widgets/auth_page_layout.dart';
 import '../../../widgets/custom_auth_text_form_field.dart';
 import '../bloc/sign_up_bloc.dart';
-import '../../../widgets/debug_auto_fill.dart';
 import 'widgets/sign_up_actions.dart';
 
 class SignUpView extends StatefulWidget {
@@ -50,8 +49,7 @@ class _SignUpViewState extends State<SignUpView> {
 
   @override
   Widget build(BuildContext context) {
-    return DebugAutoFill(
-      child: Scaffold(
+    return Scaffold(
         body: BlocConsumer<SignUpBloc, SignUpState>(
           bloc: getIt<SignUpBloc>(),
           listener: (context, state) async {
@@ -486,7 +484,6 @@ class _SignUpViewState extends State<SignUpView> {
             );
           },
         ),
-      ),
     );
   }
 

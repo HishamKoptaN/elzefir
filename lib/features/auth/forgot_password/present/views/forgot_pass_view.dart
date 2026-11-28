@@ -11,15 +11,13 @@ import '../../../widgets/auth_page_layout.dart';
 import '../../../widgets/custom_auth_btn.dart';
 import '../../../widgets/custom_auth_text_form_field.dart';
 import '../bloc/forgot_pass_bloc.dart';
-import 'widgets/debug_auto_fill.dart';
 
 class ForgotPassView extends StatelessWidget {
   static const String routeName = 'forgot-password';
   const ForgotPassView({super.key});
   @override
   Widget build(BuildContext context) {
-    return DebugAutoFill(
-      child: CustomScaffold(
+    return CustomScaffold(
         title: 'نسيت كلمة المرور',
         body: BlocConsumer<ForgotPassBloc, ForgotPassState>(
           bloc: getIt<ForgotPassBloc>(),
@@ -94,7 +92,6 @@ class ForgotPassView extends StatelessWidget {
             );
           },
         ),
-      ),
     );
   }
 }

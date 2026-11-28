@@ -10,7 +10,6 @@ import '../../../sign_up/present/views/sign_up_view.dart';
 import '../../../widgets/auth_page_layout.dart';
 import '../../../widgets/custom_auth_btn.dart';
 import '../blocs/bloc/sign_in_bloc.dart';
-import 'sign_in_debug_auto_fill.dart';
 import 'widgets/sign_in_form.dart';
 
 class SignInView extends StatefulWidget {
@@ -24,8 +23,7 @@ class SignInView extends StatefulWidget {
 class _SignInViewState extends State<SignInView> {
   @override
   Widget build(BuildContext context) {
-    return SignInDebugAutoFill(
-      child: Scaffold(
+    return Scaffold(
         body: BlocConsumer<SignInBloc, SignInState>(
           bloc: getIt<SignInBloc>(),
           listener: (context, state) async {
@@ -128,7 +126,6 @@ class _SignInViewState extends State<SignInView> {
             );
           },
         ),
-      ),
     );
   }
 }
