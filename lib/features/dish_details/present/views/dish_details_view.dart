@@ -9,6 +9,9 @@ import '../dish_option_models.dart';
 import 'widgets/dish_details_nutrient_chip.dart';
 import 'widgets/dish_details_section_container.dart';
 import 'widgets/dish_details_weight_preset.dart';
+import 'widgets/dish_details_addon_checkbox.dart';
+import 'widgets/dish_details_doneness_option.dart';
+import 'widgets/dish_details_spice_option.dart';
 
 class DishDetailsView extends StatefulWidget {
   const DishDetailsView({super.key, this.product});
@@ -23,7 +26,8 @@ class DishDetailsView extends StatefulWidget {
 }
 
 class _DishDetailsViewState extends State<DishDetailsView>
-    with DishDetailsNutrientChip, DishDetailsSectionContainer, DishDetailsWeightPreset {
+    with DishDetailsNutrientChip, DishDetailsSectionContainer, DishDetailsWeightPreset,
+        DishDetailsDonenessOption, DishDetailsSpiceOption, DishDetailsAddonCheckbox {
   static const double _demoUnitPrice = 180.0;
 
   // السعر والوحدة من بيانات المنتج؛ الكيلو هو الافتراضي للمنتجات القديمة.
@@ -447,7 +451,7 @@ class _DishDetailsViewState extends State<DishDetailsView>
                             Row(
                               children: [
                                 Expanded(
-                                  child: _buildDonenessOption(
+                                  child: buildDonenessOption(
                                     context,
                                     value: 'standard',
                                     groupValue: selectedDoneness,
@@ -458,7 +462,7 @@ class _DishDetailsViewState extends State<DishDetailsView>
                                 ),
                                 SizedBox(width: 8.w),
                                 Expanded(
-                                  child: _buildDonenessOption(
+                                  child: buildDonenessOption(
                                     context,
                                     value: 'well_done',
                                     groupValue: selectedDoneness,
@@ -474,11 +478,11 @@ class _DishDetailsViewState extends State<DishDetailsView>
                             SizedBox(height: 8.h),
                             Row(
                               children: [
-                                Expanded(child: _buildSpiceOption(context, 'none', 'بدون شطة', 'بارد تماماً')),
+                                Expanded(child: buildSpiceOption(context, 'none', 'بدون شطة', 'بارد تماماً')),
                                 SizedBox(width: 8.w),
-                                Expanded(child: _buildSpiceOption(context, 'medium', 'شطة خفيفة 🌶️', 'تحبيشة متوازنة')),
+                                Expanded(child: buildSpiceOption(context, 'medium', 'شطة خفيفة 🌶️', 'تحبيشة متوازنة')),
                                 SizedBox(width: 8.w),
-                                Expanded(child: _buildSpiceOption(context, 'hot', 'حار سكندري 🌶️🌶️', 'حامي ومولع')),
+                                Expanded(child: buildSpiceOption(context, 'hot', 'حار سكندري 🌶️🌶️', 'حامي ومولع')),
                               ],
                             ),
                           ],
@@ -496,7 +500,7 @@ class _DishDetailsViewState extends State<DishDetailsView>
                           children: [
                             for (final addon in _addons) ...[
                               if (addon != _addons.first) SizedBox(height: 8.h),
-                              _buildAddonCheckbox(
+                              buildAddonCheckbox(
                                 context,
                                 addon.id,
                                 addon.title,
@@ -675,115 +679,4 @@ class _DishDetailsViewState extends State<DishDetailsView>
     );
   }
 
-  Widget _buildDonenessOption(BuildContext context, {required String value, required String groupValue, required String title, required String subtitle, required VoidCallback onTap}) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    final isSelected = value == groupValue;
-
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.all(10.r),
-        decoration: BoxDecoration(
-          color: isSelected ? colorScheme.surfaceContainerLow : colorScheme.surfaceContainer,
-          borderRadius: BorderRadius.circular(8.r),
-          border: Border.all(color: isSelected ? colorScheme.primary.withValues(alpha: 0.3) : Colors.transparent),
-        ),
-        child: Row(
-          children: [
-            Radio<String>(
-              value: value,
-              groupValue: groupValue,
-              onChanged: (_) => onTap(),
-            ),
-            SizedBox(width: 4.w),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: textTheme.labelMedium?.copyWith(fontWeight: FontWeight.bold, color: colorScheme.onSurface)),
-                Text(subtitle, style: textTheme.labelSmall?.copyWith(fontSize: 10.sp, color: colorScheme.outline)),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSpiceOption(BuildContext context, String value, String title, String subtitle) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    final isSelected = selectedSpicy == value;
-
-    return GestureDetector(
-      onTap: () => setState(() => selectedSpicy = value),
-      child: Container(
-        padding: EdgeInsets.all(10.r),
-        decoration: BoxDecoration(
-          color: isSelected ? colorScheme.surfaceContainerLow : colorScheme.surfaceContainer,
-          borderRadius: BorderRadius.circular(8.r),
-          border: Border.all(
-            color: isSelected ? colorScheme.primary.withValues(alpha: 0.4) : Colors.transparent,
-          ),
-        ),
-        child: Column(
-          children: [
-            Text(title, style: textTheme.labelMedium?.copyWith(fontWeight: FontWeight.bold, color: isSelected ? colorScheme.primary : colorScheme.onSurface)),
-            SizedBox(height: 2.h),
-            Text(subtitle, style: textTheme.labelSmall?.copyWith(fontSize: 9.sp, color: colorScheme.outline), textAlign: TextAlign.center),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAddonCheckbox(BuildContext context, String key, String title, String subtitle, double price) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    final isChecked = selectedAddons[key] ?? false;
-
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          final newState = !isChecked;
-          selectedAddons[key] = newState;
-          addonsFee += newState ? price : -price;
-        });
-      },
-      child: Container(
-        padding: EdgeInsets.all(12.r),
-        decoration: BoxDecoration(
-          color: colorScheme.surfaceContainer,
-          borderRadius: BorderRadius.circular(12.r),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                Checkbox(
-                  value: isChecked,
-                  onChanged: (val) {
-                    setState(() {
-                      selectedAddons[key] = val ?? false;
-                      addonsFee += (val ?? false) ? price : -price;
-                    });
-                  },
-                ),
-                SizedBox(width: 8.w),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold, color: colorScheme.primary)),
-                    Text(subtitle, style: textTheme.labelSmall?.copyWith(fontSize: 10.sp, color: colorScheme.onSurfaceVariant)),
-                  ],
-                ),
-              ],
-            ),
-            Text('+$price ج.م', style: textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold, color: colorScheme.secondary)),
-          ],
-        ),
-      ),
-    );
-  }
 }
