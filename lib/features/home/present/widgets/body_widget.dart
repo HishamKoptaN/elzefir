@@ -16,6 +16,7 @@ import 'menu_prices_section.dart';
 import 'orders/orders_teaser_section.dart';
 import 'products/products_auto_loader.dart';
 import 'products/products_list_section.dart';
+import 'products/settlement_section.dart';
 import 'products/products_section_header.dart';
 import 'quick_contact/quick_contact_buttons.dart';
 import 'restaurant_info_builder.dart';
@@ -127,7 +128,14 @@ class _BodyWidgetState extends State<BodyWidget> {
           ],
         ),
       ),
-      'prices': MenuPricesSection(key: widget.pricesKey),
+      'prices': Column(
+        key: widget.pricesKey,
+        spacing: 12.h,
+        children: [
+          const MenuPricesSection(),
+          const SettlementSection(),
+        ],
+      ),
       'orders': KeyedSubtree(
         key: widget.ordersKey,
         child: const OrdersTeaserSection(),

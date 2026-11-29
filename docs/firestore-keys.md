@@ -15,12 +15,15 @@
 
 `priceUnit` الفارغ يعني «كجم».
 
+### قسم تسوية السمك الخارجي
+المنتجات ذات `category_id = 4` (`categories/4` = «تسوية السمك الخارجي») تظهر في قسم مستقل أسفل منيو الأسعار عبر `SettlementSection`. أُضيفت الأسعار من صورة المنيو (50 / 60 / 60 / 70)، وعنوان القسم من `settings/general` → `settlement_title`. تم تحديث أسعار 36 منتجاً مطابقاً للمنيو في 2026-11-29.
+
 ## مفاتيح `settings/general` (77 مفتاحاً)
 
 كل مفتاح أدناه مكتوب في الداشبورد ويُقرأ في الموقع. القيمة الافتراضية في الداشبورد مطابقة لافتراض الموقع، فحفظ أي حقل لا يغيّر الحقول الأخرى.
 
 ### الهيرو والواجهة
-`hero_eyebrow_brand`، `hero_eyebrow_tagline`، `hero_headline_1`، `hero_headline_2`، `hero_headline_3`، `hero_cta_order`، `hero_cta_explore`، `hero_image_url`، `featured_title`، `featured_subtitle`، `chef_badge`، `prices_title`.
+`hero_eyebrow_brand`، `hero_eyebrow_tagline`، `hero_headline_1`، `hero_headline_2`، `hero_headline_3`، `hero_cta_order`، `hero_cta_explore`، `hero_image_url`، `featured_title`، `featured_subtitle`، `chef_badge`، `prices_title`، `settlement_title`.
 
 ### من نحن
 `about_title`، `about_body`، `about_feature_1..3`، `about_page_badge`، `about_page_title`، `about_page_subtitle`، `about_page_intro`، `about_sections_json`، `about_features_json`، `about_features_title`، `about_cta_title`، `about_cta_subtitle`، `about_cta_phone`.
