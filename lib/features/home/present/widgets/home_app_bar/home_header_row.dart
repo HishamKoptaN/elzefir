@@ -22,9 +22,9 @@ class HomeHeaderRow extends StatelessWidget {
     return Row(
       children: [
         Container(
-          height: 56.r,
-          width: 56.r,
-          padding: .all(6.r),
+          height: 66.r,
+          width: 66.r,
+          padding: .all(3.r),
           decoration: BoxDecoration(
             color: colors.brandSand,
             borderRadius: .circular(16.r),
