@@ -1,7 +1,7 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:formz/formz.dart';
+
 import '../../../../../../core/routing/utils/navigation_service.dart';
 import '../../../../../../core/di/dependency_injection.dart';
 import '../../../../../../core/utils/extensions/theme_ext.dart';
@@ -30,11 +30,7 @@ class SignUpActions extends StatelessWidget {
               ? () {
                   getIt<SignUpBloc>().add(const SignUpEvent.signUp());
                 }
-              : () {
-                  if (kDebugMode) {
-                    getIt<SignUpBloc>().add(const SignUpEvent.signUp());
-                  }
-                },
+              : null,
           formzSubmissionStatus: formzSubmissionStatus,
         ),
         const SizedBox(height: 12),

@@ -21,20 +21,24 @@ class ProfileActionButtons extends StatelessWidget {
     return updatedProfile != null;
   }
 
-  bool get _hasChanges {
-    return updatedProfile?.isEdited(original: profile) ?? false;
+  bool get _canSubmit {
+    return updatedProfile?.canSubmit(original: profile) ?? false;
   }
 
   bool get _isSaveDisabled {
-    return isSubmitting || (_isEditing && !_hasChanges);
+    return isSubmitting || (_isEditing && !_canSubmit);
   }
 
   void _onSubmit() {
-    if (_hasChanges) {
-      getIt<ProfileBloc>().add(const ProfileEvent.updateProfile());
+    if (!_isEditing) {
+      getIt<ProfileBloc>().add(
+        ProfileEvent.dataChanged(updatedProfile: profile),
+      );
       return;
     }
-    getIt<ProfileBloc>().add(ProfileEvent.dataChanged(updatedProfile: profile));
+    if (_canSubmit) {
+      getIt<ProfileBloc>().add(const ProfileEvent.updateProfile());
+    }
   }
 
   void _onCancel() {
