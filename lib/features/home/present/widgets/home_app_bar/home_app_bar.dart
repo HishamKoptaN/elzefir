@@ -45,7 +45,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
               ),
             ),
             Padding(
-              padding: .symmetric(vertical: 16.h, horizontal: 14.w),
+              padding: .symmetric(vertical: 12.h, horizontal: 8.w),
               child: HomeHeaderRow(
                 onMenu: onMenu,
                 onAbout: onAbout,
