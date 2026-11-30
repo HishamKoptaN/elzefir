@@ -44,7 +44,7 @@ class LandingHeroEyebrow extends StatelessWidget {
           ),
           SiteText(
             'hero_eyebrow_tagline',
-            'طازج يوميًا',
+            'السمك على أصوله • طازج يومياً • جودة عالية بأسعار اقتصادية',
             style: theme.bodySmall?.copyWith(color: colors.slateText),
           ),
         ],

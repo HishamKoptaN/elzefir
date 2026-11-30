@@ -60,6 +60,14 @@ class SettlementSection extends StatelessWidget {
                   ),
                 ],
               ),
+              SizedBox(height: 2.h),
+              SiteText(
+                'settlement_price_note',
+                'السعر للكيلو',
+                style: context.textTheme.bodySmall?.copyWith(
+                  color: context.colorScheme.slateText,
+                ),
+              ),
               SizedBox(height: 6.h),
               Wrap(
                 spacing: 4.w,
