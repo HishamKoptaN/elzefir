@@ -96,7 +96,7 @@ void main() {
     await getIt.reset();
   });
 
-  testWidgets('HomeView renders the seven-section shell on mobile', (tester) async {
+  testWidgets('HomeView renders the eight-section shell on mobile', (tester) async {
     final originalOnError = FlutterError.onError;
     FlutterError.onError = (details) {
       final isOverflow = details.toString().contains('overflowed');
@@ -126,7 +126,7 @@ void main() {
 
     expect(find.byType(HomeView), findsOneWidget);
     expect(find.byType(FloatingSectionNav), findsOneWidget);
-    expect(find.byType(NavButton), findsNWidgets(7));
+    expect(find.byType(NavButton), findsNWidgets(8));
     expect(find.bySemanticsLabel('الطلبات'), findsWidgets);
     expect(find.bySemanticsLabel('القائمة'), findsWidgets);
   });

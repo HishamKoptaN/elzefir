@@ -28,6 +28,7 @@ class _HomeViewState extends State<HomeView> {
   final pricesKey = GlobalKey();
   final ordersKey = GlobalKey();
   final aboutKey = GlobalKey();
+  final reviewsKey = GlobalKey();
   final contactKey = GlobalKey();
 
   Future<void> scrollToSection(GlobalKey key) async {
@@ -77,6 +78,11 @@ class _HomeViewState extends State<HomeView> {
         key: aboutKey,
       ),
       .new(
+        label: info.text('nav_reviews', 'آراء العملاء'),
+        icon: FontAwesomeIcons.commentDots,
+        key: reviewsKey,
+      ),
+      .new(
         label: info.text('nav_contact', 'تواصل'),
         icon: FontAwesomeIcons.phone,
         key: contactKey,
@@ -108,6 +114,7 @@ class _HomeViewState extends State<HomeView> {
             pricesKey: pricesKey,
             ordersKey: ordersKey,
             aboutKey: aboutKey,
+            reviewsKey: reviewsKey,
             contactKey: contactKey,
             onProcudcts: () {
               scrollToSection(productsKey);

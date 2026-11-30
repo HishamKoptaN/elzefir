@@ -17,6 +17,7 @@ import 'orders/orders_teaser_section.dart';
 import 'products/products_auto_loader.dart';
 import 'products/products_list_section.dart';
 import 'products/settlement_section.dart';
+import 'reviews/reviews_section.dart';
 import 'products/products_section_header.dart';
 import 'quick_contact/quick_contact_buttons.dart';
 import 'restaurant_info_builder.dart';
@@ -31,6 +32,7 @@ class BodyWidget extends StatefulWidget {
     required this.pricesKey,
     required this.ordersKey,
     required this.aboutKey,
+    required this.reviewsKey,
     required this.contactKey,
     required this.onProcudcts,
     required this.onAbout,
@@ -44,6 +46,7 @@ class BodyWidget extends StatefulWidget {
   final GlobalKey pricesKey;
   final GlobalKey ordersKey;
   final GlobalKey aboutKey;
+  final GlobalKey reviewsKey;
   final GlobalKey contactKey;
   final VoidCallback onProcudcts;
   final VoidCallback onAbout;
@@ -141,6 +144,10 @@ class _BodyWidgetState extends State<BodyWidget> {
         child: const OrdersTeaserSection(),
       ),
       'about': AboutSection(key: widget.aboutKey),
+      'reviews': KeyedSubtree(
+        key: widget.reviewsKey,
+        child: ReviewsSection(info: info),
+      ),
       'contact': FooterWidget(key: widget.contactKey, onAbout: widget.onAbout),
     };
 
