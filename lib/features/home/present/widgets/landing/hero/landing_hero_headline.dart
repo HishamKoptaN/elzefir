@@ -22,7 +22,7 @@ class LandingHeroHeadline extends StatelessWidget {
       children: [
         SiteText(
           'hero_headline_1',
-          'طعم البحر',
+          'جودة عالية',
           style: theme.displaySmall?.copyWith(
             color: colors.onPrimary,
             fontWeight: .w400,
@@ -31,20 +31,11 @@ class LandingHeroHeadline extends StatelessWidget {
         ),
         SiteText(
           'hero_headline_2',
-          'الأصيل',
+          'بأسعار اقتصادية',
           style: theme.displaySmall?.copyWith(
             color: colors.brandGold,
             fontWeight: .w600,
             height: 1.1,
-          ),
-        ),
-        SiteText(
-          'hero_headline_3',
-          'أجود ما في البحر',
-          style: theme.headlineSmall?.copyWith(
-            color: colors.brandGold,
-            fontWeight: .w300,
-            height: 1.3,
           ),
         ),
       ],
