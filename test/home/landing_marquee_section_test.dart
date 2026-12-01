@@ -59,7 +59,7 @@ void main() {
         designSize: const Size(360, 690),
         minTextAdapt: true,
         builder: (context, _) => MaterialApp(
-          theme: AppTheme.theme(context),
+          theme: AppTheme.light(),
           home: const Scaffold(body: LandingMarqueeSection()),
         ),
       ),

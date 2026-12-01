@@ -31,7 +31,7 @@ Widget _harness(Widget child) {
     designSize: const Size(360, 690),
     minTextAdapt: true,
     builder: (context, _) => MaterialApp(
-      theme: AppTheme.theme(context),
+      theme: AppTheme.light(),
       home: Scaffold(body: SingleChildScrollView(child: child)),
     ),
   );

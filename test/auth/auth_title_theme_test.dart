@@ -15,7 +15,7 @@ void main() {
         designSize: const Size(360, 690),
         minTextAdapt: true,
         builder: (context, _) {
-          final theme = AppTheme.theme(context);
+          final theme = AppTheme.light();
           expected = theme.colorScheme.primary;
           return MaterialApp(
             theme: theme,
