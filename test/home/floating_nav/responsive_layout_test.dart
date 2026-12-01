@@ -115,7 +115,7 @@ Future<void> _pumpNav(
         return MediaQuery(
           data: MediaQueryData(size: size),
           child: Theme(
-            data: AppTheme.theme(context),
+            data: AppTheme.light(),
             child: Directionality(
               textDirection: .rtl,
               child: Material(

@@ -1,15 +1,33 @@
-import 'package:elzefir/core/utils/extensions/theme_ext.dart';
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  AppTheme._({required BuildContext context});
-  static ThemeData theme(BuildContext context) {
+  AppTheme._();
+
+  static ThemeData light() {
+    final scheme = ColorScheme.fromSeed(
+      seedColor: const Color(0xFF124370),
+      brightness: Brightness.light,
+    );
     return ThemeData(
       useMaterial3: true,
-      brightness: .light,
+      brightness: Brightness.light,
       fontFamily: 'FreeSerif',
-      scaffoldBackgroundColor: context.colorScheme.surface,
-      colorScheme: ColorScheme.fromSeed(seedColor: Color(0x00124370)),
+      scaffoldBackgroundColor: scheme.surface,
+      colorScheme: scheme,
+    );
+  }
+
+  static ThemeData dark() {
+    final scheme = ColorScheme.fromSeed(
+      seedColor: const Color(0xFF124370),
+      brightness: Brightness.dark,
+    );
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.dark,
+      fontFamily: 'FreeSerif',
+      scaffoldBackgroundColor: scheme.surface,
+      colorScheme: scheme,
     );
   }
 }

@@ -63,7 +63,7 @@ Future<StreamController<WorkingHoursEntity?>> mountBadge(
       splitScreenMode: true,
       builder: (context, child) {
         return MaterialApp(
-          theme: AppTheme.theme(context),
+          theme: AppTheme.light(),
           home: Directionality(
             textDirection: .rtl,
             child: MediaQuery(

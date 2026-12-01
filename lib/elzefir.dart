@@ -30,8 +30,8 @@ class Elzefir extends StatelessWidget {
               title: 'الزفر',
               debugShowCheckedModeBanner: false,
               themeMode: themeMode,
-              theme: AppTheme.theme(context),
-              darkTheme: AppTheme.theme(context),
+              theme: AppTheme.light(),
+              darkTheme: AppTheme.dark(),
               locale: const Locale('ar'),
               supportedLocales: [Locale('ar', 'EG')],
               localizationsDelegates: const [
