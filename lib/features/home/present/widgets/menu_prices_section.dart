@@ -10,10 +10,23 @@ import '../../../products/present/blocs/bloc/products_bloc.dart';
 import 'price_item.dart';
 import 'site_text/site_text.dart';
 
-/// منيو مبسّط يعرض أسماء المنتجات وأسعارها الحالية من مجموعة `products`
-/// في فايرستور. يُستخدم أيضاً كمصدر لبيانات الـ SEO المرئية.
-class MenuPricesSection extends StatelessWidget {
+/// منيو مبسّط يعرض أسماء المنتجات وأسعارها مع بحث وتصفية حسب الفئة.
+class MenuPricesSection extends StatefulWidget {
   const MenuPricesSection({super.key});
+
+  @override
+  State<MenuPricesSection> createState() => _MenuPricesSectionState();
+}
+
+class _MenuPricesSectionState extends State<MenuPricesSection> {
+  final _search = TextEditingController();
+  String _categoryId = 'all';
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -21,16 +34,24 @@ class MenuPricesSection extends StatelessWidget {
       bloc: getIt<ProductsBloc>(),
       builder: (context, state) {
         final products = state.maybeMap(
-          loaded: (loaded) {
-            return loaded.products?.map((e) => e.toEntity()).toList() ?? [];
-          },
-          orElse: () {
-            return <ProductEntity>[];
-          },
+          loaded: (l) => l.products?.map((e) => e.toEntity()).toList() ?? [],
+          orElse: () => <ProductEntity>[],
         );
-        if (products.isEmpty) {
-          return const SizedBox.shrink();
+        if (products.isEmpty) return const SizedBox.shrink();
+        final categories = <String, String>{'all': 'الكل'};
+        for (final p in products) {
+          final id = p.category.id;
+          final name = p.category.name.trim();
+          if (id != 0 && name.isNotEmpty) categories['$id'] = name;
         }
+        final q = _search.text.trim().toLowerCase();
+        final filtered = products.where((p) {
+          final inCat = _categoryId == 'all' || '${p.category.id}' == _categoryId;
+          if (!inCat) return false;
+          if (q.isEmpty) return true;
+          final name = (p.name.isEmpty ? p.title : p.name).toLowerCase();
+          return name.contains(q);
+        }).toList();
         return Container(
           width: .infinity,
           padding: .all(10.r),
@@ -44,41 +65,108 @@ class MenuPricesSection extends StatelessWidget {
           child: Column(
             crossAxisAlignment: .start,
             children: [
-              Row(
-                mainAxisSize: .min,
-                spacing: 4.w,
-                children: [
-                  Icon(
-                    Icons.receipt_long_rounded,
-                    size: 14.r,
-                    color: context.colorScheme.brandGoldHover,
-                  ),
-                  SiteText(
-                    'prices_title',
-                    'منيو اليوم المختصر وأسعاره',
-                    style: context.textTheme.titleSmall?.copyWith(
-                      fontWeight: .w900,
-                      color: context.colorScheme.brandNavyDeep,
-                    ),
-                  ),
-                ],
+              _Header(query: _search, onChanged: (_) => setState(() {})),
+              SizedBox(height: 8.h),
+              _CategoryChips(
+                categories: categories,
+                selected: _categoryId,
+                onSelect: (id) => setState(() => _categoryId = id),
               ),
-              SizedBox(height: 6.h),
-              Wrap(
-                spacing: 4.w,
-                runSpacing: 4.h,
-                children: [
-                  for (final product in products)
-                    PriceItem(
-                      name: product.name.isEmpty ? product.title : product.name,
-                      price: product.price,
-                    ),
-                ],
-              ),
+              SizedBox(height: 8.h),
+              if (filtered.isEmpty)
+                Text(
+                  'لا توجد نتائج مطابقة',
+                  style: context.textTheme.bodySmall?.copyWith(
+                    color: context.colorScheme.slateText,
+                  ),
+                )
+              else
+                Wrap(
+                  spacing: 4.w,
+                  runSpacing: 4.h,
+                  children: [
+                    for (final p in filtered)
+                      PriceItem(
+                        name: p.name.isEmpty ? p.title : p.name,
+                        price: p.price,
+                      ),
+                  ],
+                ),
             ],
           ),
         );
       },
+    );
+  }
+}
+
+class _Header extends StatelessWidget {
+  const _Header({required this.query, required this.onChanged});
+  final TextEditingController query;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Icon(Icons.receipt_long_rounded, size: 14.r, color: context.colorScheme.brandGoldHover),
+        SizedBox(width: 4.w),
+        Expanded(
+          child: SiteText(
+            'prices_title',
+            'منيو اليوم المختصر وأسعاره',
+            style: context.textTheme.titleSmall?.copyWith(
+              fontWeight: .w900,
+              color: context.colorScheme.brandNavyDeep,
+            ),
+          ),
+        ),
+        SizedBox(width: 8.w),
+        SizedBox(
+          width: 160.w,
+          height: 34.h,
+          child: TextField(
+            controller: query,
+            onChanged: onChanged,
+            decoration: InputDecoration(
+              hintText: 'ابحث عن صنف',
+              isDense: true,
+              prefixIcon: Icon(Icons.search, size: 16.r),
+              contentPadding: .symmetric(vertical: 8.h, horizontal: 8.w),
+              border: OutlineInputBorder(borderRadius: .circular(999.r)),
+            ),
+            style: context.textTheme.bodySmall,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _CategoryChips extends StatelessWidget {
+  const _CategoryChips({required this.categories, required this.selected, required this.onSelect});
+  final Map<String, String> categories;
+  final String selected;
+  final ValueChanged<String> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      scrollDirection: .horizontal,
+      child: Row(
+        children: [
+          for (final e in categories.entries)
+            Padding(
+              padding: .only(left: 6.w),
+              child: ChoiceChip(
+                label: Text(e.value),
+                selected: selected == e.key,
+                onSelected: (_) => onSelect(e.key),
+                visualDensity: VisualDensity.compact,
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
