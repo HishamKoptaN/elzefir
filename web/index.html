@@ -221,7 +221,13 @@
       .shell-brand { font-size: 18px; }
       .shell-brand img { width: 44px; height: 44px; }
     }
-  </style>
+  
+    .publisher-footer { max-width: 1120px; margin: 32px auto 24px; padding: 18px 20px; background: #fff; border: 1px solid rgba(201,162,39,.25); border-radius: 16px; color: #001629; }
+    .publisher-footer h2 { font-size: 20px; margin: 0 0 8px; color: #0a2a45; }
+    .publisher-footer p { margin: 6px 0; font-size: 14px; line-height: 1.8; }
+    .publisher-footer nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+    .publisher-footer a { color: #8a6a00; font-weight: 700; text-decoration: none; }
+</style>
 
   <script id="splash-screen-script">
     function removeSplashFromWeb() {
@@ -260,6 +266,18 @@
     </div>
     <div class="shell-loading">جارٍ تحميل القائمة...</div>
   </div>
+
+  <section class="publisher-footer" aria-label="معلومات مطعم أسماك الزفر">
+    <h2>مطعم أسماك الزفر في العياط</h2>
+    <p>نقدم سمكاً طازجاً ومأكولات بحرية يومياً: بوري مشوي ومقلي، بلطي، ماكريل، فيليه، جمبري، وطواجن سي فود، مع أرز صيادية وشوربة حمراء. نلتزم بالنظافة والجودة، ونستقبل الطلبات والحجوزات على <a href="tel:+201008673836">01008673836</a>.</p>
+    <nav>
+      <a href="/about.html">من نحن</a>
+      <a href="/menu.html">المنيو</a>
+      <a href="/contact.html">اتصل بنا</a>
+      <a href="/privacy.html">سياسة الخصوصية</a>
+      <a href="/terms.html">الشروط والأحكام</a>
+    </nav>
+  </section>
   <!-- Legacy splash id kept for Flutter bootstrap compatibility -->
   <picture id="splash" style="display:none"></picture>
 
