@@ -67,7 +67,7 @@ class SettlementSection extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: context.colorScheme.brandCreamDark,
                     borderRadius: .circular(12.r),
-                    border: .all(color: context.colorScheme.brandGold.withValues(alpha: 0.25)),
+                    border: .all(color: context.colorScheme.brandGold.withValues(alpha: 0.45)),
                   ),
                   child: Row(
                     children: [
