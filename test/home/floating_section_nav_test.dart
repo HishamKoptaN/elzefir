@@ -83,7 +83,7 @@ class _NavHarness extends StatelessWidget {
       minTextAdapt: true,
       builder: (context, child) {
         return Theme(
-          data: AppTheme.theme(context),
+          data: AppTheme.light(),
           child: Directionality(
             textDirection: .rtl,
             child: Material(

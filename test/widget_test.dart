@@ -9,7 +9,7 @@ void main() {
       ScreenUtilInit(
         designSize: const Size(360, 690),
         builder: (context, _) => MaterialApp(
-          theme: AppTheme.theme(context),
+          theme: AppTheme.light(),
           locale: const Locale('ar'),
           home: const Directionality(
             textDirection: TextDirection.rtl,

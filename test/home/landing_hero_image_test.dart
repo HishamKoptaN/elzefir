@@ -81,7 +81,7 @@ class _HeroHarnessState extends State<_HeroHarness>
       minTextAdapt: true,
       builder: (context, child) {
         return Theme(
-          data: AppTheme.theme(context),
+          data: AppTheme.light(),
           child: Directionality(
             textDirection: .rtl,
             child: Center(child: LandingHeroImage(glow: controller)),

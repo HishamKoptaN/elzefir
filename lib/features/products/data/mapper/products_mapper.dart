@@ -18,6 +18,7 @@ extension ProductModelMapper on ProductModel {
       priceUnit: priceUnit ?? '',
       isFeatured: isFeatured ?? false,
       isMostRequested: isMostRequested ?? false,
+      available: available ?? true,
       image: ImageProvidersConfig.resolveImageUrl(image),
       category: category?.toEntity() ?? CategoryEntity(),
       cookingMethods:

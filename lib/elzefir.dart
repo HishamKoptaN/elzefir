@@ -10,58 +10,62 @@ import 'core/globals/global_variable.dart';
 import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
+import 'features/cart/present/cart_cubit.dart';
 
 class Elzefir extends StatelessWidget {
   const Elzefir({super.key});
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      designSize: Size(360, 690),
+      designSize: const Size(360, 690),
       minTextAdapt: true,
       splitScreenMode: true,
       ensureScreenSize: true,
       rebuildFactor: RebuildFactors.size,
       useInheritedMediaQuery: true,
       builder: (context, child) {
-        return BlocBuilder<ThemeCubit, ThemeMode>(
-          bloc: getIt<ThemeCubit>(),
-          builder: (context, themeMode) {
-            return MaterialApp.router(
-              title: 'الزفر',
-              debugShowCheckedModeBanner: false,
-              themeMode: themeMode,
-              theme: AppTheme.theme(context),
-              darkTheme: AppTheme.theme(context),
-              locale: const Locale('ar'),
-              supportedLocales: [Locale('ar', 'EG')],
-              localizationsDelegates: const [
-                CountryLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
-              ],
-              localeResolutionCallback: (locale, supportedLocales) {
-                if (locale != null) {
-                  for (final supportedLocale in supportedLocales) {
-                    if (supportedLocale.languageCode == locale.languageCode) {
-                      return supportedLocale;
+        return BlocProvider<CartCubit>(
+          create: (_) => CartCubit(),
+          child: BlocBuilder<ThemeCubit, ThemeMode>(
+            bloc: getIt<ThemeCubit>(),
+            builder: (context, themeMode) {
+              return MaterialApp.router(
+                title: 'الزفر',
+                debugShowCheckedModeBanner: false,
+                themeMode: themeMode,
+                theme: AppTheme.light(),
+                darkTheme: AppTheme.dark(),
+                locale: const Locale('ar'),
+                supportedLocales: const [Locale('ar', 'EG')],
+                localizationsDelegates: const [
+                  CountryLocalizations.delegate,
+                  GlobalMaterialLocalizations.delegate,
+                  GlobalWidgetsLocalizations.delegate,
+                  GlobalCupertinoLocalizations.delegate,
+                ],
+                localeResolutionCallback: (locale, supportedLocales) {
+                  if (locale != null) {
+                    for (final supportedLocale in supportedLocales) {
+                      if (supportedLocale.languageCode == locale.languageCode) {
+                        return supportedLocale;
+                      }
                     }
                   }
-                }
-                return const Locale('ar', 'EG');
-              },
-              builder: (context, child) {
-                return Directionality(
-                  textDirection: .rtl,
-                  child: ConsentGate(
-                    navigatorKey: GlobalVariable.navState,
-                    child: child!,
-                  ),
-                );
-              },
-              routerConfig: AppRouter.router,
-            );
-          },
+                  return const Locale('ar', 'EG');
+                },
+                builder: (context, child) {
+                  return Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: ConsentGate(
+                      navigatorKey: GlobalVariable.navState,
+                      child: child!,
+                    ),
+                  );
+                },
+                routerConfig: AppRouter.router,
+              );
+            },
+          ),
         );
       },
     );

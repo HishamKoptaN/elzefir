@@ -7,4 +7,4 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
-Sitemap: https://elzefir.vercel.app/sitemap.xml
+Sitemap: https://elzefir.web.app/sitemap.xml
