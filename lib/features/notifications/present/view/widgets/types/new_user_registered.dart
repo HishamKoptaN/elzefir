@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../../../../core/utils/extensions/theme_ext.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../domain/entities/notification_entity.dart';
 
@@ -19,27 +18,37 @@ class NewUserRegistered extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final unread = !notification.read;
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        color: notification.read
-            ? Theme.of(context).colorScheme.surface
-            : Theme.of(context).colorScheme.primary.withValues(alpha: 0.05),
+        margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: colorScheme.surface,
+          border: Border.all(
+            color: unread
+                ? colorScheme.primary.withValues(alpha: 0.35)
+                : colorScheme.outline.withValues(alpha: 0.2),
+          ),
+          borderRadius: BorderRadius.circular(16),
+        ),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: .all(16),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 45.w,
-                height: 45.w,
+                width: 48.w,
+                height: 48.w,
                 decoration: BoxDecoration(
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.primary.withValues(alpha: 0.15),
+                  color: colorScheme.primaryContainer,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.person_outline, color: colorScheme.primary),
+                child: Icon(
+                  Icons.person_outline,
+                  color: colorScheme.onPrimaryContainer,
+                  size: 24.sp,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -48,69 +57,59 @@ class NewUserRegistered extends StatelessWidget {
                   children: [
                     Text(
                       notification.title,
-                      style: textTheme.bodyLarge?.copyWith(
+                      style: textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
-                        fontSize: 18.sp,
+                        color: colorScheme.onSurface,
+                        fontSize: 16.sp,
                       ),
                       textAlign: TextAlign.right,
                     ),
+                    const SizedBox(height: 8),
                     RichText(
                       text: TextSpan(
-                        style: Theme.of(context).textTheme.bodyMedium,
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                          height: 1.6,
+                        ),
                         children: [
                           TextSpan(
-                            text: "قام ",
-                            style: TextStyle(
-                              color: context.colorScheme.onSurfaceVariant,
+                            text: 'قام ',
+                            style: textTheme.bodyMedium?.copyWith(
+                              color: colorScheme.onSurfaceVariant,
+                              fontWeight: FontWeight.w500,
+                              height: 1.6,
                             ),
                           ),
                           TextSpan(
                             text: '${notification.body} ',
-                            style: TextStyle(fontWeight: FontWeight.bold),
+                            style: textTheme.bodyMedium?.copyWith(
+                              color: colorScheme.onSurface,
+                              fontWeight: FontWeight.bold,
+                              height: 1.6,
+                            ),
                           ),
-                          TextSpan(text: "بتسجيل حساباً جديداً ."),
+                          TextSpan(
+                            text: 'بتسجيل حساباً جديداً.',
+                            style: textTheme.bodyMedium?.copyWith(
+                              color: colorScheme.onSurfaceVariant,
+                              height: 1.6,
+                            ),
+                          ),
                         ],
                       ),
                     ),
-                    const SizedBox(height: 7),
-                    Padding(
-                      padding: .all(8.r),
-                      child: SizedBox(
-                        height: 50.h,
-                        child: ElevatedButton.icon(
-                          style: ElevatedButton.styleFrom(
-                            enabledMouseCursor: SystemMouseCursors.click,
-                            disabledMouseCursor: SystemMouseCursors.forbidden,
-                          ),
-                          onPressed: () async {
-                            // NavigationService.goNamed(
-                            //   context: context,
-                            //   routeName: UserProfileView.routeName,
-                            //   pathParameters: {
-                            //     'id': notification.data['user_id'].toString(),
-                            //   },
-                            // );
-                          },
-                          icon: const Icon(Icons.open_in_new, size: 12),
-                          iconAlignment: .end,
-                          label: Text(
-                            'مراجعة وتعيين الصلاحية',
-                            style: TextStyle(
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
+                    if (unread) ...[
+                      const SizedBox(height: 14),
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: FilledButton.icon(
+                          onPressed: onTap,
+                          icon: const Icon(Icons.open_in_new, size: 16),
+                          iconAlignment: IconAlignment.end,
+                          label: const Text('مراجعة وتعيين الصلاحية'),
                         ),
                       ),
-                    ),
-                    // Text(
-                    //   notification.createdAt,
-                    //   style: textTheme.bodyMedium?.copyWith(
-                    //     color: colorScheme.onSurface.withValues(alpha: 0.6),
-                    //     fontSize: 18.sp,
-                    //   ),
-                    //   textAlign: TextAlign.right,
-                    // ),
+                    ],
                   ],
                 ),
               ),
