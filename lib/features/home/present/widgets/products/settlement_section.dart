@@ -2,15 +2,13 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../../core/utils/extensions/theme_ext.dart';
-import '../../../../products/data/mapper/products_mapper.dart';
-import '../../../../products/data/model/product_model.dart';
-import '../price_item.dart';
+import '../../../../../core/widgets/custom_image.dart';
 import '../site_text/site_text.dart';
 
-/// قسم «تسوية السمك الخارجي» — منتجات الفئة 4 من Firestore، accessible
-/// من الداشبورد عبر تحرير المنتجات. يظهر أسفل منيو الأسعار المختصر.
+/// قسم «تسوية السمك الخارجي» — خدمات (`services`) لا منتجات.
 class SettlementSection extends StatelessWidget {
   const SettlementSection({super.key});
 
@@ -19,17 +17,16 @@ class SettlementSection extends StatelessWidget {
     if (Firebase.apps.isEmpty) return const SizedBox.shrink();
     return FutureBuilder<QuerySnapshot<Map<String, dynamic>>>(
       future: FirebaseFirestore.instance
-          .collection('products')
-          .where('category_id', isEqualTo: FirebaseFirestore.instance.doc('categories/4'))
+          .collection('services')
+          .orderBy('order')
           .get(),
       builder: (context, snapshot) {
         final docs = snapshot.data?.docs ?? [];
-        if (docs.isEmpty) return const SizedBox.shrink();
-        final products = docs
-            .map((d) => ProductModel.fromJson(Map<String, dynamic>.from(d.data())).toEntity())
-            .where((p) => p.priceValue != null)
+        final services = docs
+            .map((d) => d.data())
+            .where((s) => (s['available'] ?? true) == true)
             .toList();
-        if (products.isEmpty) return const SizedBox.shrink();
+        if (services.isEmpty) return const SizedBox.shrink();
         return Container(
           width: .infinity,
           padding: .all(10.r),
@@ -41,44 +38,67 @@ class SettlementSection extends StatelessWidget {
           child: Column(
             crossAxisAlignment: .start,
             children: [
-              Row(
-                mainAxisSize: .min,
-                spacing: 4.w,
-                children: [
-                  Icon(
-                    Icons.restaurant_menu_rounded,
-                    size: 14.r,
-                    color: context.colorScheme.brandGoldHover,
-                  ),
-                  SiteText(
-                    'settlement_title',
-                    'تسوية السمك الخارجي',
-                    style: context.textTheme.titleSmall?.copyWith(
-                      fontWeight: .w900,
-                      color: context.colorScheme.brandNavyDeep,
-                    ),
-                  ),
-                ],
+              SiteText(
+                'settlement_title',
+                'تسوية السمك الخارجي',
+                style: context.textTheme.titleSmall?.copyWith(fontWeight: .w900, color: context.colorScheme.brandNavyDeep),
               ),
-              SizedBox(height: 2.h),
               SiteText(
                 'settlement_price_note',
                 'السعر للكيلو',
-                style: context.textTheme.bodySmall?.copyWith(
-                  color: context.colorScheme.slateText,
-                ),
+                style: context.textTheme.bodySmall?.copyWith(color: context.colorScheme.slateText),
               ),
-              SizedBox(height: 6.h),
-              Wrap(
-                spacing: 4.w,
-                runSpacing: 4.h,
-                children: [
-                  for (final product in products)
-                    PriceItem(
-                      name: product.name.isEmpty ? product.title : product.name,
-                      price: product.price,
-                    ),
-                ],
+              SizedBox(height: 8.h),
+              if ((services.first['image']?.toString() ?? '').isNotEmpty)
+                ClipRRect(
+                  borderRadius: .circular(12.r),
+                  child: SizedBox(
+                    height: 120.h,
+                    width: .infinity,
+                    child: CustomImage(image: services.first['image'].toString(), fit: .cover),
+                  ),
+                ),
+              SizedBox(height: 8.h),
+              for (final s in services)
+                Container(
+                  width: .infinity,
+                  margin: .only(top: 6.h),
+                  padding: .all(8.r),
+                  decoration: BoxDecoration(
+                    color: context.colorScheme.brandCreamDark,
+                    borderRadius: .circular(12.r),
+                    border: .all(color: context.colorScheme.brandGold.withValues(alpha: 0.45)),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: .start,
+                          children: [
+                            Text(s['name']?.toString() ?? '', style: context.textTheme.bodyMedium?.copyWith(fontWeight: .w700)),
+                            Text(s['description']?.toString() ?? '', style: context.textTheme.bodySmall?.copyWith(color: context.colorScheme.slateText)),
+                          ],
+                        ),
+                      ),
+                      Text('${s['price'] ?? ''} ج.م', style: context.textTheme.bodyMedium?.copyWith(fontWeight: .w900, color: context.colorScheme.brandNavyDeep)),
+                    ],
+                  ),
+                ),
+              SizedBox(height: 8.h),
+              SizedBox(
+                width: .infinity,
+                child: FilledButton.icon(
+                  onPressed: () {
+                    final msg = Uri.encodeComponent('طلب خدمة تسوية السمك الخارجي من مطعم أسماك الزفر');
+                    launchUrl(Uri.parse('https://wa.me/201124497981?text=$msg'), mode: LaunchMode.externalApplication);
+                  },
+                  icon: const Icon(Icons.chat, size: 16),
+                  style: FilledButton.styleFrom(
+                  backgroundColor: context.colorScheme.brandGold,
+                  foregroundColor: context.colorScheme.brandNavyDeep,
+                ),
+                label: const Text('طلب الخدمة عبر الواتساب'),
+                ),
               ),
             ],
           ),
