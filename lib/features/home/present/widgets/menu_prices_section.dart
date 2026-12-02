@@ -84,6 +84,11 @@ class _MenuPricesSectionState extends State<MenuPricesSection> {
                     child: Row(
                       children: [
                         Expanded(child: Text('السلة: ${cart.totalItems} صنف', style: context.textTheme.bodySmall)),
+                        IconButton(
+                          tooltip: 'حذف آخر صنف',
+                          icon: const Icon(Icons.remove_shopping_cart, size: 16),
+                          onPressed: () => context.read<CartCubit>().removeLast(),
+                        ),
                         FilledButton.icon(
                           onPressed: () => launchUrl(cart.whatsAppUri, mode: LaunchMode.externalApplication),
                           icon: const Icon(Icons.chat, size: 16),
@@ -111,14 +116,16 @@ class _MenuPricesSectionState extends State<MenuPricesSection> {
                         mainAxisSize: .min,
                         children: [
                           PriceItem(
-                            name: p.name.isEmpty ? p.title : p.name,
+                            name: '${p.name.isEmpty ? p.title : p.name}${p.available ? '' : ' (نفد)'}',
                             price: p.price,
                           ),
                           IconButton(
                             visualDensity: VisualDensity.compact,
                             tooltip: 'إضافة للسلة',
                             icon: Icon(Icons.add_shopping_cart, size: 16.r),
-                            onPressed: () => context.read<CartCubit>().addProduct(p),
+                            onPressed: p.available
+                                ? () => context.read<CartCubit>().addProduct(p)
+                                : null,
                           ),
                         ],
                       ),

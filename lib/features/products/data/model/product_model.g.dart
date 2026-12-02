@@ -17,6 +17,7 @@ _ProductModel _$ProductModelFromJson(Map<String, dynamic> json) =>
       priceUnit: json['priceUnit'] as String?,
       isFeatured: json['isFeatured'] as bool?,
       isMostRequested: json['isMostRequested'] as bool?,
+      available: json['available'] as bool?,
       category: json['category'] == null
           ? null
           : CategoryModel.fromJson(json['category'] as Map<String, dynamic>),
@@ -36,6 +37,7 @@ Map<String, dynamic> _$ProductModelToJson(_ProductModel instance) =>
       'priceUnit': instance.priceUnit,
       'isFeatured': instance.isFeatured,
       'isMostRequested': instance.isMostRequested,
+      'available': instance.available,
       'category': instance.category,
       'cookingMethods': instance.cookingMethods,
     };
