@@ -23,7 +23,7 @@ class ProductsColumn extends StatelessWidget {
           return state.maybeMap(
             loaded: (state) {
               final products =
-                  state.products?.map((e) => e.toEntity()).toList() ?? [];
+                  state.products?.map((e) => e.toEntity()).where((p) => p.available).toList() ?? [];
               final bloc = getIt<ProductsBloc>();
               return ProductsSection(
                 products: products,

@@ -36,7 +36,7 @@ class _MenuPricesSectionState extends State<MenuPricesSection> {
       bloc: getIt<ProductsBloc>(),
       builder: (context, state) {
         final products = state.maybeMap(
-          loaded: (l) => l.products?.map((e) => e.toEntity()).toList() ?? [],
+          loaded: (l) => l.products?.map((e) => e.toEntity()).where((p) => p.available).toList() ?? [],
           orElse: () => <ProductEntity>[],
         );
         if (products.isEmpty) return const SizedBox.shrink();

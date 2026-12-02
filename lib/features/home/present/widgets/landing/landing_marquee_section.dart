@@ -27,7 +27,7 @@ class LandingMarqueeSection extends StatelessWidget {
 
   List<String> _namesFrom(ProductsState state) {
     final products = state.maybeMap(
-      loaded: (s) => s.products?.map((e) => e.toEntity()).toList() ?? [],
+      loaded: (s) => s.products?.map((e) => e.toEntity()).where((p) => p.available).toList() ?? [],
       orElse: () => <ProductEntity>[],
     );
     final withNames = products.where((p) => p.name.trim().isNotEmpty).toList();

@@ -44,7 +44,7 @@ class LandingFoodStrip extends StatelessWidget {
       bloc: getIt<ProductsBloc>(),
       builder: (context, state) {
         final products = state.maybeMap(
-          loaded: (s) => s.products?.map((e) => e.toEntity()).toList() ?? [],
+          loaded: (s) => s.products?.map((e) => e.toEntity()).where((p) => p.available).toList() ?? [],
           orElse: () => <ProductEntity>[],
         );
         final withImages = products.where((p) => p.image.isNotEmpty).toList();
