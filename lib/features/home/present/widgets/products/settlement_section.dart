@@ -65,7 +65,7 @@ class SettlementSection extends StatelessWidget {
                   margin: .only(top: 6.h),
                   padding: .all(8.r),
                   decoration: BoxDecoration(
-                    color: context.colorScheme.surface,
+                    color: context.colorScheme.brandCreamDark,
                     borderRadius: .circular(12.r),
                     border: .all(color: context.colorScheme.brandGold.withValues(alpha: 0.25)),
                   ),
@@ -80,7 +80,7 @@ class SettlementSection extends StatelessWidget {
                           ],
                         ),
                       ),
-                      Text('${s['price'] ?? ''} ج.م', style: context.textTheme.bodyMedium?.copyWith(fontWeight: .w900, color: context.colorScheme.brandGoldHover)),
+                      Text('${s['price'] ?? ''} ج.م', style: context.textTheme.bodyMedium?.copyWith(fontWeight: .w900, color: context.colorScheme.brandNavyDeep)),
                     ],
                   ),
                 ),
@@ -93,7 +93,11 @@ class SettlementSection extends StatelessWidget {
                     launchUrl(Uri.parse('https://wa.me/201124497981?text=$msg'), mode: LaunchMode.externalApplication);
                   },
                   icon: const Icon(Icons.chat, size: 16),
-                  label: const Text('طلب الخدمة عبر الواتساب'),
+                  style: FilledButton.styleFrom(
+                  backgroundColor: context.colorScheme.brandGold,
+                  foregroundColor: context.colorScheme.brandNavyDeep,
+                ),
+                label: const Text('طلب الخدمة عبر الواتساب'),
                 ),
               ),
             ],
