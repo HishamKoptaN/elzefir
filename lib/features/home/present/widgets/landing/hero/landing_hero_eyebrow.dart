@@ -45,7 +45,9 @@ class LandingHeroEyebrow extends StatelessWidget {
           SiteText(
             'hero_eyebrow_tagline',
             'السمك على أصوله • طازج يومياً',
-            style: theme.bodySmall?.copyWith(color: colors.slateText),
+            style: theme.bodySmall?.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
           ),
         ],
       ),
