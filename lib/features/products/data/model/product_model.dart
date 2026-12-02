@@ -16,6 +16,7 @@ abstract class ProductModel with _$ProductModel {
     String? priceUnit,
     bool? isFeatured,
     bool? isMostRequested,
+    bool? available,
     CategoryModel? category,
     List<CookingMethodModel>? cookingMethods,
   }) = _ProductModel;

@@ -30,8 +30,20 @@ class CartCubit extends Cubit<List<CartItem>> {
 
   int get totalItems => state.fold(0, (sum, e) => sum + e.quantity);
 
+  void removeLast() {
+    if (state.isEmpty) return;
+    final items = [...state];
+    final last = items.last;
+    if (last.quantity > 1) {
+      items[items.length - 1] = last.copyWith(quantity: last.quantity - 1);
+    } else {
+      items.removeLast();
+    }
+    emit(items);
+  }
+
   String get whatsAppMessage {
-    final lines = <String>['طلب من مطعم أسماك الزفر:'];
+    final lines = <String>['طلب من مطعم أسماك الزفر:', 'عدد الأصناف: $totalItems', ''];
     for (final item in state) {
       final price = item.price.isEmpty ? '' : ' — ${item.price}';
       lines.add('${item.quantity}× ${item.name}$price');
