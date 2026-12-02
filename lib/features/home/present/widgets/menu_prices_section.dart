@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/di/dependency_injection.dart';
 import '../../../../core/utils/extensions/theme_ext.dart';
 import '../../../products/data/mapper/products_mapper.dart';
 import '../../../products/domain/entities/product_entity.dart';
 import '../../../products/present/blocs/bloc/products_bloc.dart';
+import '../../../cart/present/cart_cubit.dart';
 import 'price_item.dart';
 import 'site_text/site_text.dart';
 
@@ -73,6 +75,25 @@ class _MenuPricesSectionState extends State<MenuPricesSection> {
                 onSelect: (id) => setState(() => _categoryId = id),
               ),
               SizedBox(height: 8.h),
+              Builder(
+                builder: (context) {
+                  final cart = context.watch<CartCubit>();
+                  if (cart.state.isEmpty) return const SizedBox.shrink();
+                  return Padding(
+                    padding: .only(bottom: 8.h),
+                    child: Row(
+                      children: [
+                        Expanded(child: Text('السلة: ${cart.totalItems} صنف', style: context.textTheme.bodySmall)),
+                        FilledButton.icon(
+                          onPressed: () => launchUrl(cart.whatsAppUri, mode: LaunchMode.externalApplication),
+                          icon: const Icon(Icons.chat, size: 16),
+                          label: const Text('أرسل طلب واتساب'),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
               if (filtered.isEmpty)
                 Text(
                   'لا توجد نتائج مطابقة',
@@ -86,9 +107,20 @@ class _MenuPricesSectionState extends State<MenuPricesSection> {
                   runSpacing: 4.h,
                   children: [
                     for (final p in filtered)
-                      PriceItem(
-                        name: p.name.isEmpty ? p.title : p.name,
-                        price: p.price,
+                      Row(
+                        mainAxisSize: .min,
+                        children: [
+                          PriceItem(
+                            name: p.name.isEmpty ? p.title : p.name,
+                            price: p.price,
+                          ),
+                          IconButton(
+                            visualDensity: VisualDensity.compact,
+                            tooltip: 'إضافة للسلة',
+                            icon: Icon(Icons.add_shopping_cart, size: 16.r),
+                            onPressed: () => context.read<CartCubit>().addProduct(p),
+                          ),
+                        ],
                       ),
                   ],
                 ),
