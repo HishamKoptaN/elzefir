@@ -117,14 +117,6 @@ class _ContentSection extends StatelessWidget {
                 ),
               ),
               _AboutFeature(
-                icon: Icons.delivery_dining_rounded,
-                label: SiteText(
-                  'about_feature_2',
-                  'توصيل سريع',
-                  style: chipStyle,
-                ),
-              ),
-              _AboutFeature(
                 icon: Icons.verified_rounded,
                 label: SiteText(
                   'about_feature_3',
