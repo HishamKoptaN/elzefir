@@ -51,7 +51,9 @@ extension ColorSchemeStitchExt on ColorScheme {
   }
 
   Color get slateText {
-    return const Color(0xFF64748B);
+    return brightness == Brightness.dark
+        ? const Color(0xFF9FB3C8)
+        : const Color(0xFF64748B);
   }
 
   Color get statusBadgeBg {
