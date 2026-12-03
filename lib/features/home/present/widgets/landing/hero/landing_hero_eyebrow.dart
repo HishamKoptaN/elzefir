@@ -21,9 +21,9 @@ class LandingHeroEyebrow extends StatelessWidget {
     return Container(
       padding: .symmetric(horizontal: 12.w, vertical: 6.h),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHigh.withValues(alpha: 0.8),
+        color: colors.brandCream.withValues(alpha: 0.96),
         borderRadius: .circular(999),
-        border: .all(color: colors.brandGold.withValues(alpha: 0.35)),
+        border: .all(color: colors.brandGold.withValues(alpha: 0.55)),
       ),
       child: Row(
         mainAxisSize: .min,
@@ -37,16 +37,16 @@ class LandingHeroEyebrow extends StatelessWidget {
           SiteText(
             'hero_eyebrow_brand',
             'مطعم أسماك الزفر',
-            style: theme.labelMedium?.copyWith(
-              color: colors.brandGold,
-              fontWeight: .w700,
+            style: theme.labelLarge?.copyWith(
+              color: colors.brandNavyDeep,
+              fontWeight: .w800,
             ),
           ),
           SiteText(
             'hero_eyebrow_tagline',
             'السمك على أصوله • طازج يومياً',
-            style: theme.bodySmall?.copyWith(
-              color: colors.onSurfaceVariant,
+            style: theme.bodyMedium?.copyWith(
+              color: colors.slateText,
             ),
           ),
         ],
