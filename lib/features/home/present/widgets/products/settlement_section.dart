@@ -25,7 +25,8 @@ class SettlementSection extends StatelessWidget {
         final services = docs
             .map((d) => d.data())
             .where((s) => (s['available'] ?? true) == true)
-            .toList();
+            .toList()
+          ..sort((a, b) => (a['order'] ?? 0).compareTo(b['order'] ?? 0));
         if (services.isEmpty) return const SizedBox.shrink();
         return Container(
           width: .infinity,
