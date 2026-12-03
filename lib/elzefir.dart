@@ -32,9 +32,8 @@ class Elzefir extends StatelessWidget {
               return MaterialApp.router(
                 title: 'الزفر',
                 debugShowCheckedModeBanner: false,
-                themeMode: themeMode,
+                themeMode: ThemeMode.light,
                 theme: AppTheme.light(),
-                darkTheme: AppTheme.dark(),
                 locale: const Locale('ar'),
                 supportedLocales: const [Locale('ar', 'EG')],
                 localizationsDelegates: const [
