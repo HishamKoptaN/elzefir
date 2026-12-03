@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../../core/utils/extensions/theme_ext.dart';
-import '../../../../../core/widgets/custom_image.dart';
 import '../site_text/site_text.dart';
 
 /// قسم «تسوية السمك الخارجي» — خدمات (`services`) لا منتجات.
@@ -49,16 +48,6 @@ class SettlementSection extends StatelessWidget {
                 'السعر للكيلو',
                 style: context.textTheme.bodySmall?.copyWith(color: context.colorScheme.slateText),
               ),
-              SizedBox(height: 8.h),
-              if ((services.first['image']?.toString() ?? '').isNotEmpty)
-                ClipRRect(
-                  borderRadius: .circular(12.r),
-                  child: SizedBox(
-                    height: 120.h,
-                    width: .infinity,
-                    child: CustomImage(image: services.first['image'].toString(), fit: .cover),
-                  ),
-                ),
               SizedBox(height: 8.h),
               for (final s in services)
                 Container(
