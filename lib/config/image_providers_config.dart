@@ -2,8 +2,10 @@ import 'env_config.dart';
 
 class ImageProvidersConfig {
   static const _assetsVersion = 2;
-  static const _cloudName =
-      String.fromEnvironment('CLOUDINARY_CLOUD_NAME');
+  static const _cloudName = String.fromEnvironment(
+    'CLOUDINARY_CLOUD_NAME',
+    defaultValue: 'code16',
+  );
   static const _devFolder = String.fromEnvironment(
     'CLOUDINARY_DEV_FOLDER',
     defaultValue: 'elzefir-dev',
