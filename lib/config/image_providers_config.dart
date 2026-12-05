@@ -8,11 +8,11 @@ class ImageProvidersConfig {
   );
   static const _devFolder = String.fromEnvironment(
     'CLOUDINARY_DEV_FOLDER',
-    defaultValue: 'elzefir/dev',
+    defaultValue: 'elzefir/assets/dev',
   );
   static const _prodFolder = String.fromEnvironment(
     'CLOUDINARY_PROD_FOLDER',
-    defaultValue: 'elzefir/prod',
+    defaultValue: 'elzefir/assets/prod',
   );
 
   static String get publicUrl {
