@@ -4,9 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'core/analytics/consent_gate.dart';
 import 'core/di/dependency_injection.dart';
-import 'core/globals/global_variable.dart';
 import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
@@ -55,10 +53,7 @@ class Elzefir extends StatelessWidget {
                 builder: (context, child) {
                   return Directionality(
                     textDirection: TextDirection.rtl,
-                    child: ConsentGate(
-                      navigatorKey: GlobalVariable.navState,
-                      child: child!,
-                    ),
+                    child: child!,
                   );
                 },
                 routerConfig: AppRouter.router,
