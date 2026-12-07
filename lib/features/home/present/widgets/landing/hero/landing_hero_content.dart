@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../core/utils/extensions/theme_ext.dart';
 import 'landing_hero_actions.dart';
-import 'landing_hero_headline.dart';
 import 'landing_hero_eyebrow.dart';
 import 'landing_hero_image.dart';
 import 'landing_food_strip.dart';
@@ -43,10 +42,6 @@ class LandingHeroContent extends StatelessWidget {
         _fadeSlide(
           _entry(0.2),
           LandingHeroEyebrow(context: context, colors: colors),
-        ),
-        _fadeSlide(
-          _entry(0.35),
-          LandingHeroHeadline(context: context, colors: colors),
         ),
         _fadeSlide(
           _entry(0.65),
