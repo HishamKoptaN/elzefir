@@ -23,7 +23,7 @@ class LandingHeroEyebrow extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.brandNavyDeep,
         borderRadius: .circular(999),
-        border: .all(color: colors.brandGold.withValues(alpha: 0.45)),
+        border: .all(color: colors.brandCream.withValues(alpha: 0.25)),
       ),
       child: Row(
         mainAxisSize: .min,
@@ -32,7 +32,7 @@ class LandingHeroEyebrow extends StatelessWidget {
           Container(
             width: 8,
             height: 8,
-            decoration: BoxDecoration(shape: .circle, color: colors.brandGold),
+            decoration: BoxDecoration(shape: .circle, color: colors.brandCream),
           ),
           SiteText(
             'hero_eyebrow_brand',
@@ -42,11 +42,15 @@ class LandingHeroEyebrow extends StatelessWidget {
               fontWeight: .w800,
             ),
           ),
-          SiteText(
-            'hero_eyebrow_tagline',
-            'السمك على أصوله • طازج يومياً',
-            style: theme.bodyMedium?.copyWith(
-              color: colors.brandCream.withValues(alpha: 0.85),
+          Flexible(
+            child: SiteText(
+              'hero_eyebrow_tagline',
+              'جودة عالية بأسعار اقتصادية',
+              maxLines: 1,
+              overflow: .ellipsis,
+              style: theme.bodyMedium?.copyWith(
+                color: colors.brandCream.withValues(alpha: 0.9),
+              ),
             ),
           ),
         ],
