@@ -42,17 +42,6 @@ class LandingHeroEyebrow extends StatelessWidget {
               fontWeight: .w800,
             ),
           ),
-          Flexible(
-            child: SiteText(
-              'hero_eyebrow_tagline',
-              'جودة عالية بأسعار اقتصادية',
-              maxLines: 1,
-              overflow: .ellipsis,
-              style: theme.bodyMedium?.copyWith(
-                color: colors.brandCream.withValues(alpha: 0.9),
-              ),
-            ),
-          ),
         ],
       ),
     );
