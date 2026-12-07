@@ -172,6 +172,9 @@
       document.getElementById("splash-branding")?.remove();
       document.body.style.background = "transparent";
     }
+    // Flutter 3.50 does not call removeSplashFromWeb automatically.
+    // Remove the HTML splash when the first Flutter frame is ready.
+    window.addEventListener('flutter-first-frame', () => removeSplashFromWeb(), { once: true });
   </script>
 </head>
 
