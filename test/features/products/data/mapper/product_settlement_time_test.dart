@@ -1,0 +1,47 @@
+import 'package:elzefir/core/theme/app_theme.dart';
+import 'package:elzefir/features/home/present/widgets/price_item.dart';
+import 'package:elzefir/features/products/data/mapper/products_mapper.dart';
+import 'package:elzefir/features/products/data/model/product_model.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:to_arabic_number/to_arabic_number.dart';
+
+void main() {
+  group('settlementTime', () {
+    test('يُقرأ من Firestore ويُترجم إلى الكيان', () {
+      final product = ProductModel(
+        id: 7,
+        price: '120',
+        settlementTime: 25,
+      ).toEntity();
+
+      expect(product.settlementTime, 25);
+    });
+
+    test('المنتجات القديمة بدون حقل تحصل على صفر', () {
+      expect(ProductModel(id: 7).toEntity().settlementTime, 0);
+    });
+
+    testWidgets('يظهر في منيو الأسعار كمدة بالدقائق', (tester) async {
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(360, 690),
+          builder: (context, _) => MaterialApp(
+            theme: AppTheme.light(),
+            home: Scaffold(
+              body: PriceItem(
+                name: 'بوري مشوي',
+                price: '120',
+                durationLabel: 'مدة التسوية ${Arabic.number('25')} دقيقة',
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('مدة التسوية ${Arabic.number('25')} دقيقة'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
+}

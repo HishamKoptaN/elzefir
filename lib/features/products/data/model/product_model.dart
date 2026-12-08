@@ -14,6 +14,7 @@ abstract class ProductModel with _$ProductModel {
     String? description,
     String? price,
     String? priceUnit,
+    int? settlementTime,
     bool? isFeatured,
     bool? isMostRequested,
     bool? available,

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'elzefir-v4';
+const CACHE_NAME = 'elzefir-v5';
 const OFFLINE_URL = '/offline.html';
 const CORE_ASSETS = [
   '/',
