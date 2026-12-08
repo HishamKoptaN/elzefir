@@ -40,7 +40,39 @@ void main() {
         ),
       );
 
-      expect(find.text('مدة التسوية ${Arabic.number('25')} دقيقة'), findsOneWidget);
+      expect(
+        find.text('مدة التسوية ${Arabic.number('25')} دقيقة'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('لا يتجاوز عرض 320 بكسل مع اسم ومدة طويلين', (tester) async {
+      tester.view.physicalSize = const Size(320, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(360, 690),
+          builder: (context, _) => MaterialApp(
+            theme: AppTheme.light(),
+            home: const Scaffold(
+              body: Center(
+                child: SizedBox(
+                  width: 320,
+                  child: PriceItem(
+                    name: 'بوري مشوي بلدي فاخر كبير الحجم',
+                    price: '1250',
+                    durationLabel: 'مدة التسوية ٢٥ دقيقة',
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
       expect(tester.takeException(), isNull);
     });
   });

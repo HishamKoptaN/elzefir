@@ -38,13 +38,20 @@ class PriceItem extends StatelessWidget {
           color: context.colorScheme.brandGold.withValues(alpha: 0.25),
         ),
       ),
-      child: Row(
-        mainAxisSize: .min,
+      child: Wrap(
         spacing: 4.w,
+        runSpacing: 2.h,
+        crossAxisAlignment: .center,
         children: [
-          Text(name.trim(), style: labelStyle),
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: 160.w),
+            child: Text(name.trim(), style: labelStyle),
+          ),
           if (durationLabel != null && durationLabel!.isNotEmpty)
-            Text(durationLabel!, style: labelStyle),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: 120.w),
+              child: Text(durationLabel!, style: labelStyle),
+            ),
           if (price.isNotEmpty)
             Row(
               mainAxisSize: .min,
