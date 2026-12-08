@@ -6,17 +6,18 @@
 
 | المسار | الكاتب | القارئ | الحقول |
 |---|---|---|---|
-| `products/{id}` | الداشبورد | الموقع | `id`, `name`, `title`, `description`, `price`, `priceUnit`, `image`, `category_id`, `isFeatured`, `isMostRequested` |
+| `products/{id}` | الداشبورد | الموقع | `id`, `name`, `title`, `description`, `price`, `priceUnit`, `settlementTime`, `image`, `category_id`, `isFeatured`, `isMostRequested`, `available` |
 | `categories/{id}` | الداشبورد | الموقع | `id`, `name`, `image` |
+| `services/{id}` | الداشبورد | الموقع | `id`, `name`, `title`, `description`, `price`, `priceUnit`, `image`, `available`, `order`, `type` |
 | `settings/working_hours` | الداشبورد | الموقع | `days`, `open`, `close`, `updatedAt` |
 | `settings/general` | الداشبورد | الموقع | مفاتيح المحتوى أدناه |
 | `stats/visitors` | الموقع | الداشبورد | `firstSeenAt`, `lastSeenAt`, `visits` |
 | `visitors/{id}` | الموقع | الداشبورد | `firstSeenAt`, `lastSeenAt`, `visits` |
 
-`priceUnit` الفارغ يعني «كجم».
+`priceUnit` الفارغ يعني «كجم». `settlementTime` بالدقائق، و`0` أو غيابه يعني عدم عرض شارة المدة. `available=false` يخفي المنتج من المنيو والمنتجات المميزة.
 
 ### قسم تسوية السمك الخارجي
-المنتجات ذات `category_id = 4` (`categories/4` = «تسوية السمك الخارجي») تظهر في قسم مستقل أسفل منيو الأسعار عبر `SettlementSection`. أُضيفت الأسعار من صورة المنيو (50 / 60 / 60 / 70)، وعنوان القسم من `settings/general` → `settlement_title`. تم تحديث أسعار 36 منتجاً مطابقاً للمنيو في 2026-11-29.
+يقرأ `SettlementSection` مجموعة `services` مباشرة، مرتبة حسب `order` تصاعدياً، ويعرض منها الاسم والسعر و`priceUnit` فقط. `categories/4` والمنتجات `44–47` عناصر قديمة معطّلة ولا تُستخدم للعرض. عنوان القسم وملاحظة السعر من `settings/general` → `settlement_title` و`settlement_price_note`.
 
 ## مفاتيح `settings/general` (77 مفتاحاً)
 

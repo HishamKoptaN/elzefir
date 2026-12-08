@@ -37,7 +37,12 @@ class _MenuPricesSectionState extends State<MenuPricesSection> {
       bloc: getIt<ProductsBloc>(),
       builder: (context, state) {
         final products = state.maybeMap(
-          loaded: (l) => l.products?.map((e) => e.toEntity()).where((p) => p.available).toList() ?? [],
+          loaded: (l) =>
+              l.products
+                  ?.map((e) => e.toEntity())
+                  .where((p) => p.available)
+                  .toList() ??
+              [],
           orElse: () => <ProductEntity>[],
         );
         if (products.isEmpty) return const SizedBox.shrink();
@@ -49,7 +54,8 @@ class _MenuPricesSectionState extends State<MenuPricesSection> {
         }
         final q = _search.text.trim().toLowerCase();
         final filtered = products.where((p) {
-          final inCat = _categoryId == 'all' || '${p.category.id}' == _categoryId;
+          final inCat =
+              _categoryId == 'all' || '${p.category.id}' == _categoryId;
           if (!inCat) return false;
           if (q.isEmpty) return true;
           final name = (p.name.isEmpty ? p.title : p.name).toLowerCase();
@@ -84,14 +90,26 @@ class _MenuPricesSectionState extends State<MenuPricesSection> {
                     padding: .only(bottom: 8.h),
                     child: Row(
                       children: [
-                        Expanded(child: Text('السلة: ${cart.totalItems} صنف', style: context.textTheme.bodySmall)),
+                        Expanded(
+                          child: Text(
+                            'السلة: ${cart.totalItems} صنف',
+                            style: context.textTheme.bodySmall,
+                          ),
+                        ),
                         IconButton(
                           tooltip: 'حذف آخر صنف',
-                          icon: const Icon(Icons.remove_shopping_cart, size: 16),
-                          onPressed: () => context.read<CartCubit>().removeLast(),
+                          icon: const Icon(
+                            Icons.remove_shopping_cart,
+                            size: 16,
+                          ),
+                          onPressed: () =>
+                              context.read<CartCubit>().removeLast(),
                         ),
                         FilledButton.icon(
-                          onPressed: () => launchUrl(cart.whatsAppUri, mode: LaunchMode.externalApplication),
+                          onPressed: () => launchUrl(
+                            cart.whatsAppUri,
+                            mode: LaunchMode.externalApplication,
+                          ),
                           icon: const Icon(Icons.chat, size: 16),
                           label: const Text('أرسل طلب واتساب'),
                         ),
@@ -113,11 +131,14 @@ class _MenuPricesSectionState extends State<MenuPricesSection> {
                   runSpacing: 4.h,
                   children: [
                     for (final p in filtered)
-                      Row(
-                        mainAxisSize: .min,
+                      Wrap(
+                        spacing: 4.w,
+                        runSpacing: 2.h,
+                        crossAxisAlignment: .center,
                         children: [
                           PriceItem(
-                            name: '${p.name.isEmpty ? p.title : p.name}${p.available ? '' : ' (نفد)'}',
+                            name:
+                                '${p.name.isEmpty ? p.title : p.name}${p.available ? '' : ' (نفد)'}',
                             price: p.price,
                             durationLabel: p.settlementTime > 0
                                 ? 'مدة التسوية ${Arabic.number('${p.settlementTime}')} دقيقة'
@@ -152,7 +173,11 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(Icons.receipt_long_rounded, size: 14.r, color: context.colorScheme.brandGoldHover),
+        Icon(
+          Icons.receipt_long_rounded,
+          size: 14.r,
+          color: context.colorScheme.brandGoldHover,
+        ),
         SizedBox(width: 4.w),
         Expanded(
           child: SiteText(
@@ -187,7 +212,11 @@ class _Header extends StatelessWidget {
 }
 
 class _CategoryChips extends StatelessWidget {
-  const _CategoryChips({required this.categories, required this.selected, required this.onSelect});
+  const _CategoryChips({
+    required this.categories,
+    required this.selected,
+    required this.onSelect,
+  });
   final Map<String, String> categories;
   final String selected;
   final ValueChanged<String> onSelect;
