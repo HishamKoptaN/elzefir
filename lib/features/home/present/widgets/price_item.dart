@@ -4,10 +4,16 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/utils/extensions/theme_ext.dart';
 
 class PriceItem extends StatelessWidget {
-  const PriceItem({super.key, required this.name, required this.price});
+  const PriceItem({
+    super.key,
+    required this.name,
+    required this.price,
+    this.durationLabel,
+  });
 
   final String name;
   final String price;
+  final String? durationLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +43,8 @@ class PriceItem extends StatelessWidget {
         spacing: 4.w,
         children: [
           Text(name.trim(), style: labelStyle),
+          if (durationLabel != null && durationLabel!.isNotEmpty)
+            Text(durationLabel!, style: labelStyle),
           if (price.isNotEmpty)
             Row(
               mainAxisSize: .min,
