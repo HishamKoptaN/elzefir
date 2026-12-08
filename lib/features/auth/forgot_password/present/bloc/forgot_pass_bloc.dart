@@ -52,7 +52,7 @@ class ForgotPassBloc extends Bloc<ForgotPassEvent, ForgotPassState> {
       );
     });
   }
-  customLoaded({required Emitter<ForgotPassState> emit}) {
+  void customLoaded({required Emitter<ForgotPassState> emit}) {
     emit(
       ForgotPassState.loaded(
         email: email!,

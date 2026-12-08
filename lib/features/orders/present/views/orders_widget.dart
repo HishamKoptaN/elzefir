@@ -19,10 +19,8 @@ import 'widgets/orders/orders_table_header_widget.dart';
 
 class ScaleProvider extends InheritedWidget {
   final double scale;
-  final Widget child;
 
-  const ScaleProvider({super.key, required this.scale, required this.child})
-    : super(child: child);
+  const ScaleProvider({super.key, required this.scale, required super.child});
 
   static ScaleProvider? of(BuildContext context) {
     return context.dependOnInheritedWidgetOfExactType<ScaleProvider>();
