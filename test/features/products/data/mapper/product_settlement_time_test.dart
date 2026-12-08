@@ -1,4 +1,5 @@
 import 'package:elzefir/core/theme/app_theme.dart';
+import 'package:elzefir/features/home/present/widgets/menu_prices_section.dart';
 import 'package:elzefir/features/home/present/widgets/price_item.dart';
 import 'package:elzefir/features/products/data/mapper/products_mapper.dart';
 import 'package:elzefir/features/products/data/model/product_model.dart';
@@ -9,6 +10,15 @@ import 'package:to_arabic_number/to_arabic_number.dart';
 
 void main() {
   group('settlementTime', () {
+    test('يصيغ المدة العربية والصيغ المفردة والجمع', () {
+      expect(formatSettlementTime(0), '');
+      expect(formatSettlementTime(1), 'مدة التسوية دقيقة واحدة');
+      expect(formatSettlementTime(2), 'مدة التسوية دقيقتان');
+      expect(formatSettlementTime(3), 'مدة التسوية ٣ دقائق');
+      expect(formatSettlementTime(11), 'مدة التسوية ١١ دقيقة');
+      expect(formatSettlementTime(25), 'مدة التسوية ٢٥ دقيقة');
+    });
+
     test('يُقرأ من Firestore ويُترجم إلى الكيان', () {
       final product = ProductModel(
         id: 7,

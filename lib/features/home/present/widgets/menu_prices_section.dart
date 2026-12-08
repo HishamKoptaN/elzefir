@@ -13,6 +13,16 @@ import '../../../cart/present/cart_cubit.dart';
 import 'price_item.dart';
 import 'site_text/site_text.dart';
 
+String formatSettlementTime(int minutes) {
+  if (minutes <= 0) return '';
+  const prefix = 'مدة التسوية ';
+  if (minutes == 1) return '${prefix}دقيقة واحدة';
+  if (minutes == 2) return '${prefix}دقيقتان';
+  final number = Arabic.number('$minutes');
+  if (minutes <= 10) return '$prefix$number دقائق';
+  return '$prefix$number دقيقة';
+}
+
 /// منيو مبسّط يعرض أسماء المنتجات وأسعارها مع بحث وتصفية حسب الفئة.
 class MenuPricesSection extends StatefulWidget {
   const MenuPricesSection({super.key});
@@ -141,7 +151,7 @@ class _MenuPricesSectionState extends State<MenuPricesSection> {
                                 '${p.name.isEmpty ? p.title : p.name}${p.available ? '' : ' (نفد)'}',
                             price: p.price,
                             durationLabel: p.settlementTime > 0
-                                ? 'مدة التسوية ${Arabic.number('${p.settlementTime}')} دقيقة'
+                                ? formatSettlementTime(p.settlementTime)
                                 : null,
                           ),
                           IconButton(
