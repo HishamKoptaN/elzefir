@@ -1,4 +1,4 @@
-import 'package:elzefir/features/home/present/widgets/site_text/site_text.dart';
+import 'package:elzefir/features/home/present/widgets/site_text/site_text_cache.dart';
 import 'package:elzefir/features/products/domain/entities/product_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -41,8 +41,7 @@ class WhatsAppOrderButton extends StatelessWidget {
     );
 
     try {
-      final number = await _whatsAppNumber();
-      if (!context.mounted) return;
+      final number = _whatsAppNumber();
       final uri = Uri.https('wa.me', '/$number', {'text': message});
       final launched = await launchUrl(
         uri,
@@ -59,9 +58,9 @@ class WhatsAppOrderButton extends StatelessWidget {
     return product.title.trim();
   }
 
-  Future<String> _whatsAppNumber() async {
+  String _whatsAppNumber() {
     try {
-      final raw = await siteTextValue(
+      final raw = SiteTextCache.cachedValue(
         'whatsapp_number',
         fallbackWhatsAppNumber,
       );
