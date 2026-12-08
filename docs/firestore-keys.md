@@ -50,7 +50,7 @@
 |---|---|
 | `about_sections_json`, `privacy_sections_json`, `terms_sections_json` | `[{id?, title, paragraphs: [..], bullets: [..], linkUrl?, linkLabel?}]` — `id` يُستخدم في «من نحن» بالقيم `mission / services / menu / quality` |
 | `about_features_json` | `[{title, description}]` |
-| `gallery_items_json` | `[{image, title, caption}]` |
+| `gallery_items_json` | `[{image, title}]`; حقول `caption` القديمة يتم تجاهلها |
 | `cooking_methods_json` | `[{id, title, priceText, cost, badge, description}]` — `badge` تُعرض شارة «الأكثر طلباً 🔥» |
 | `addons_json` | `[{id, title, subtitle, cost}]` |
 | `section_order_json` | معرّفات مفصولة بفاصلة أو سطر جديد: `hero / gallery / products / prices / about / contact` |

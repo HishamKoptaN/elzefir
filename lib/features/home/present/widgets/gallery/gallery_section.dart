@@ -34,7 +34,7 @@ class _GallerySectionState extends State<GallerySection> {
   }
 
   void _goToNextSlide() {
-    if (!_controller.hasClients) {
+    if (!_controller.hasClients || _items.isEmpty) {
       return;
     }
     final nextIndex = _currentIndex + 1;
@@ -67,6 +67,13 @@ class _GallerySectionState extends State<GallerySection> {
     return RestaurantInfoBuilder(
       builder: (context, info) {
         _items = GalleryItem.fromSite(info);
+        if (_items.isEmpty) {
+          _currentIndex = 0;
+        } else if (_currentIndex >= _items.length) {
+          _currentIndex = _items.length - 1;
+        } else if (_currentIndex < 0) {
+          _currentIndex = 0;
+        }
         return Column(
           crossAxisAlignment: .stretch,
           spacing: 10.h,
