@@ -5,7 +5,6 @@ import '../../../../core/di/dependency_injection.dart';
 import '../../../../core/utils/extensions/device_type_extension.dart';
 import '../../domain/entities/restaurant_info_entity.dart';
 import '../../../products/present/blocs/bloc/products_bloc.dart';
-import 'about/about.dart';
 import 'footer/footer_widget.dart';
 import 'gallery/gallery_section.dart';
 import 'home_app_bar/home_app_bar.dart';
@@ -31,7 +30,6 @@ class BodyWidget extends StatefulWidget {
     required this.productsKey,
     required this.pricesKey,
     required this.ordersKey,
-    required this.aboutKey,
     required this.reviewsKey,
     required this.contactKey,
     required this.onProcudcts,
@@ -45,7 +43,6 @@ class BodyWidget extends StatefulWidget {
   final GlobalKey productsKey;
   final GlobalKey pricesKey;
   final GlobalKey ordersKey;
-  final GlobalKey aboutKey;
   final GlobalKey reviewsKey;
   final GlobalKey contactKey;
   final VoidCallback onProcudcts;
@@ -143,7 +140,7 @@ class _BodyWidgetState extends State<BodyWidget> {
         key: widget.ordersKey,
         child: const OrdersTeaserSection(),
       ),
-      'about': AboutSection(key: widget.aboutKey),
+      // 'about' section hidden on home landing per product request.
       'reviews': KeyedSubtree(
         key: widget.reviewsKey,
         child: ReviewsSection(info: info),

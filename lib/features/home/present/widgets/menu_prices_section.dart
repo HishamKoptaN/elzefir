@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:to_arabic_number/to_arabic_number.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/di/dependency_injection.dart';
@@ -118,6 +119,9 @@ class _MenuPricesSectionState extends State<MenuPricesSection> {
                           PriceItem(
                             name: '${p.name.isEmpty ? p.title : p.name}${p.available ? '' : ' (نفد)'}',
                             price: p.price,
+                            durationLabel: p.settlementTime > 0
+                                ? 'مدة التسوية ${Arabic.number('${p.settlementTime}')} دقيقة'
+                                : null,
                           ),
                           IconButton(
                             visualDensity: VisualDensity.compact,

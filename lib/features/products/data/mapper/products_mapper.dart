@@ -16,6 +16,7 @@ extension ProductModelMapper on ProductModel {
       description: description ?? '',
       price: Arabic.number(price ?? ''),
       priceUnit: priceUnit ?? '',
+      settlementTime: settlementTime ?? 0,
       isFeatured: isFeatured ?? false,
       isMostRequested: isMostRequested ?? false,
       available: available ?? true,
