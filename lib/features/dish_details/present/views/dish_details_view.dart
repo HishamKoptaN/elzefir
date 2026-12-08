@@ -40,6 +40,7 @@ class _DishDetailsViewState extends State<DishDetailsView>
       _priceUnit.contains('كيلو') ||
       _priceUnit.contains('جرام');
 
+  @override
   double currentWeight = 1.0;
   List<CookingOption> _methods =
       DishOptions.cooking(RestaurantInfoEntity.fallback);
@@ -59,12 +60,15 @@ class _DishDetailsViewState extends State<DishDetailsView>
     }
     return 0;
   }
+  @override
   double addonsFee = 0.0;
   
   String selectedCookingMethod = 'singari';
   String selectedDoneness = 'standard';
+  @override
   String selectedSpicy = 'medium';
   
+  @override
   final Map<String, bool> selectedAddons = {
     'rice': false,
     'tahini': false,

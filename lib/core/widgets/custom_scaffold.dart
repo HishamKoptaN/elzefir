@@ -14,7 +14,7 @@ class CustomScaffold extends StatelessWidget {
   final FloatingActionButtonLocation? floatingActionButtonLocation;
   final Widget? bottomNavigationBar;
   final Widget? endDrawer;
-  CustomScaffold({
+  const CustomScaffold({
     super.key,
     required this.body,
     this.showAppBar = true,

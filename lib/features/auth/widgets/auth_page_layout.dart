@@ -35,7 +35,7 @@ class AuthPageLayout extends StatelessWidget {
               AuthTitleWidget(title: title),
               Gap(50.h),
               form,
-              if (bottomWidget != null) bottomWidget!,
+              ?bottomWidget,
             ],
           ),
         ),
