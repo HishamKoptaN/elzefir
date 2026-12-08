@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../../core/utils/extensions/theme_ext.dart';
 import '../restaurant_info_builder.dart';
 import 'gallery_indicator.dart';
 import 'gallery_item.dart';
@@ -72,13 +71,6 @@ class _GallerySectionState extends State<GallerySection> {
           crossAxisAlignment: .stretch,
           spacing: 10.h,
           children: [
-            Text(
-              'معرض الصور',
-              style: context.textTheme.headlineSmall?.copyWith(
-                color: context.colorScheme.brandNavyDeep,
-                fontWeight: .w800,
-              ),
-            ),
             SizedBox(
               height: 220.h,
               child: PageView.builder(
