@@ -18,7 +18,7 @@ void main() {
   test('رسالة الطلب تجمع كل اختيارات الصفحة', () {
     final message = buildDishOrderMessage(
       productName: 'سمك بوري بلدي',
-      quantity: WhatsAppOrderQuantity.presets[2],
+      quantity: WhatsAppOrderQuantity.defaults[2],
       weightKg: 1.5,
       cookingMethod: 'سنجاري إسكندراني بالفرن',
       doneness: 'مظبوطة طرية',
@@ -40,7 +40,7 @@ void main() {
   test('رسالة الطلب تكتب «بدون» عند غياب الإضافات', () {
     final message = buildDishOrderMessage(
       productName: 'نقل',
-      quantity: WhatsAppOrderQuantity.presets.first,
+      quantity: WhatsAppOrderQuantity.defaults.first,
       weightKg: 1,
       cookingMethod: 'مشوي',
       doneness: 'كاملة',

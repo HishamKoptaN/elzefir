@@ -1,10 +1,13 @@
+import 'package:elzefir/core/utils/extensions/theme_ext.dart';
 import 'package:elzefir/features/home/present/widgets/site_text/site_text_cache.dart';
 import 'package:elzefir/features/products/domain/entities/product_entity.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'whatsapp_order_dialog.dart';
+import 'whatsapp_order_options.dart';
 import 'whatsapp_order_quantity.dart';
 
 /// زر طلب المنتج عبر واتساب.
@@ -19,25 +22,41 @@ class WhatsAppOrderButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
       child: FilledButton.icon(
+        style: FilledButton.styleFrom(
+          visualDensity: .compact,
+          padding: .symmetric(horizontal: 14.w, vertical: 4.h),
+          minimumSize: Size(0, 34.h),
+          tapTargetSize: .shrinkWrap,
+        ),
         onPressed: () {
           _openWhatsAppOrder(context);
         },
-        icon: const FaIcon(FontAwesomeIcons.whatsapp, size: 16),
-        label: const Text('الطلب عبر واتساب'),
+        icon: const FaIcon(FontAwesomeIcons.whatsapp, size: 14),
+        label: Text(
+          'الطلب عبر واتساب',
+          style: context.textTheme.labelMedium,
+        ),
       ),
     );
   }
 
   Future<void> _openWhatsAppOrder(BuildContext context) async {
-    final quantity = await WhatsAppOrderDialog.show(context);
+    final options = quantityOptionsFor(
+      product,
+      SiteTextCache.cachedValue(whatsAppQuantitiesSettingKey, ''),
+    );
+    final quantity = await WhatsAppOrderDialog.show(
+      context,
+      options: options,
+    );
     if (quantity == null || !context.mounted) return;
 
     final message = buildWhatsAppOrderMessage(
       productName: _productName,
-      quantity: quantity,
+      quantityLabel: quantity.label,
     );
 
     try {
