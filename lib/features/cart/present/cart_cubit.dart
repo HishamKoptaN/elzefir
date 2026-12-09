@@ -131,11 +131,16 @@ class CartCubit extends Cubit<List<CartItem>> {
       '',
     ];
     for (final item in state) {
-      final priceSuffix = item.price.isEmpty
-          ? ''
-          : renderWhatsAppTemplate(template('cart_whatsapp_item_price'), {
-              'price': item.price,
-            });
+      var priceSuffix = '';
+      if (item.price.isNotEmpty) {
+        final renderedPrice = renderWhatsAppTemplate(
+          template('cart_whatsapp_item_price'),
+          {'price': item.price},
+        );
+        priceSuffix = renderedPrice.isEmpty || renderedPrice.startsWith(' ')
+            ? renderedPrice
+            : ' $renderedPrice';
+      }
       lines.add(
         renderWhatsAppTemplate(template('cart_whatsapp_item'), {
           'quantity': '${item.quantity}',

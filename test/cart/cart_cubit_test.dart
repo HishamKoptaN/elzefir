@@ -71,6 +71,21 @@ void main() {
     expect(uri.queryParameters['text'], contains('طلب جديد'));
   });
 
+  test(
+    'price suffix keeps spacing when a saved template loses leading space',
+    () {
+      final cubit = CartCubit();
+      const product = ProductEntity(id: '1', name: 'بوري مشوي', price: '330');
+      cubit.addProduct(product);
+
+      final message = cubit.whatsAppMessageWithTemplates(const {
+        'cart_whatsapp_item_price': '— {price}',
+      });
+
+      expect(message, contains('بوري مشوي — 330'));
+    },
+  );
+
   test('موعد استلام محدد اختياري داخل رسالة الطلب', () {
     final cubit = CartCubit();
     const product = ProductEntity(id: '1', name: 'بوري مشوي', price: '330');
