@@ -383,12 +383,14 @@ class _DishDetailsViewState extends State<DishDetailsView>
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text('الوزن الصافي المختار', style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold, color: colorScheme.primary)),
-                                      Text('الوزن التقريبي قبل التنظيف', style: textTheme.labelSmall?.copyWith(color: colorScheme.onSurfaceVariant)),
-                                    ],
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text('الوزن الصافي المختار', maxLines: 1, overflow: TextOverflow.ellipsis, style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold, color: colorScheme.primary)),
+                                        Text('الوزن التقريبي قبل التنظيف', maxLines: 1, overflow: TextOverflow.ellipsis, style: textTheme.labelSmall?.copyWith(color: colorScheme.onSurfaceVariant)),
+                                      ],
+                                    ),
                                   ),
                                   Row(
                                     children: [
@@ -656,22 +658,32 @@ class _DishDetailsViewState extends State<DishDetailsView>
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        children: [
-                          Text(title, style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold, color: colorScheme.primary)),
-                          if (badge != null) ...[
-                            SizedBox(width: 6.w),
-                            Container(
-                              padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
-                              decoration: BoxDecoration(
-                                color: colorScheme.tertiaryContainer.withValues(alpha: 0.2),
-                                borderRadius: BorderRadius.circular(10.r),
+                      Expanded(
+                        child: Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold, color: colorScheme.primary),
                               ),
-                              child: Text(badge, style: textTheme.labelSmall?.copyWith(fontSize: 9.sp, color: colorScheme.tertiaryContainer)),
                             ),
+                            if (badge != null) ...[
+                              SizedBox(width: 6.w),
+                              Container(
+                                padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+                                decoration: BoxDecoration(
+                                  color: colorScheme.tertiaryContainer.withValues(alpha: 0.2),
+                                  borderRadius: BorderRadius.circular(10.r),
+                                ),
+                                child: Text(badge, maxLines: 1, overflow: TextOverflow.ellipsis, style: textTheme.labelSmall?.copyWith(fontSize: 9.sp, color: colorScheme.tertiaryContainer)),
+                              ),
+                            ],
                           ],
-                        ],
+                        ),
                       ),
+                      SizedBox(width: 6.w),
                       Text(priceText, style: textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold, color: colorScheme.secondary)),
                     ],
                   ),

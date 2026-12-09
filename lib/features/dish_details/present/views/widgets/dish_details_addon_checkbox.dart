@@ -37,39 +37,48 @@ mixin DishDetailsAddonCheckbox on State<DishDetailsView> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                Checkbox(
-                  value: isChecked,
-                  onChanged: (val) {
-                    setState(() {
-                      selectedAddons[key] = val ?? false;
-                      addonsFee += (val ?? false) ? price : -price;
-                    });
-                  },
-                ),
-                SizedBox(width: 8.w),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: colorScheme.primary,
-                      ),
+            Expanded(
+              child: Row(
+                children: [
+                  Checkbox(
+                    value: isChecked,
+                    onChanged: (val) {
+                      setState(() {
+                        selectedAddons[key] = val ?? false;
+                        addonsFee += (val ?? false) ? price : -price;
+                      });
+                    },
+                  ),
+                  SizedBox(width: 8.w),
+                  Flexible(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: textTheme.bodySmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: colorScheme.primary,
+                          ),
+                        ),
+                        Text(
+                          subtitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: textTheme.labelSmall?.copyWith(
+                            fontSize: 10.sp,
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
                     ),
-                    Text(
-                      subtitle,
-                      style: textTheme.labelSmall?.copyWith(
-                        fontSize: 10.sp,
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+                  ),
+                ],
+              ),
             ),
+            SizedBox(width: 8.w),
             Text(
               '+$price ج.م',
               style: textTheme.bodySmall?.copyWith(
