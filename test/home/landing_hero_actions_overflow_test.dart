@@ -10,8 +10,15 @@ import 'package:elzefir/features/home/present/widgets/landing/hero/landing_hero_
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class _FakeHomeRepo implements HomeRepo {
+  _FakeHomeRepo({RestaurantInfoEntity? info})
+    : _info = info ?? RestaurantInfoEntity.fallback;
+
+  final RestaurantInfoEntity _info;
+
   @override
   Future<ApiResult<HomeResEntity>> get() async =>
       ApiResult.success(data: HomeResEntity());
@@ -20,12 +27,13 @@ class _FakeHomeRepo implements HomeRepo {
   Stream<WorkingHoursEntity?> watchWorkingHours() => Stream.value(null);
 
   @override
-  Stream<RestaurantInfoEntity> watchRestaurantInfo() =>
-      Stream.value(RestaurantInfoEntity.fallback);
+  Stream<RestaurantInfoEntity> watchRestaurantInfo() => Stream.value(_info);
 }
 
 class _Host extends StatelessWidget {
-  const _Host();
+  const _Host({this.launchUrlFn});
+
+  final Future<bool> Function(Uri, {LaunchMode mode})? launchUrlFn;
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +44,7 @@ class _Host extends StatelessWidget {
           context: context,
           colors: Theme.of(context).colorScheme,
           onExplore: () {},
+          launchUrlFn: launchUrlFn,
         ),
       ),
     );
@@ -77,5 +86,52 @@ void main() {
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('hero order sends editable whatsapp message', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await getIt.unregister<HomeUseCases>();
+    getIt.registerSingleton<HomeUseCases>(
+      HomeUseCases(
+        homeRepo: _FakeHomeRepo(
+          info: RestaurantInfoEntity.fromFirestore(const {
+            'whatsapp_number': '201124497981',
+            'hero_order_whatsapp_message':
+                'مرحباً، طلب من زر الواجهة من الداشبورد',
+          }),
+        ),
+      ),
+    );
+
+    Uri? launchedUri;
+    LaunchMode? launchedMode;
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(360, 690),
+        builder: (context, _) => MaterialApp(
+          home: Scaffold(
+            body: _Host(
+              launchUrlFn: (uri, {LaunchMode? mode}) async {
+                launchedUri = uri;
+                launchedMode = mode;
+                return true;
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    await tester.tap(find.byType(FilledButton).first);
+    await tester.pumpAndSettle();
+
+    expect(launchedUri?.host, 'wa.me');
+    expect(launchedUri?.path, '/201124497981');
+    expect(launchedMode, LaunchMode.externalApplication);
+    expect(
+      launchedUri?.queryParameters['text'],
+      'مرحباً، طلب من زر الواجهة من الداشبورد',
+    );
   });
 }
