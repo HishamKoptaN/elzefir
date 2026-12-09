@@ -19,7 +19,15 @@ jobs:
       pull-requests: write
     uses: HishamKoptaN/ci_cd_pipeline/.github/workflows/auto-pr.yml@prod
     secrets: inherit
+  # فرع المهمة لا ينشر مباشرة: بيئته لا تحمل سر النشر، والنشر المباشر من فرع
+  # غير مدموج يطمس موقع dev. فروع النشر لا تبدأ ببادئات المهام هذه.
   web_pipeline:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (!startsWith(github.ref_name, 'feature/') &&
+       !startsWith(github.ref_name, 'fix/') &&
+       !startsWith(github.ref_name, 'chore/') &&
+       !startsWith(github.ref_name, 'docs/'))
     permissions:
       contents: write
       checks: write

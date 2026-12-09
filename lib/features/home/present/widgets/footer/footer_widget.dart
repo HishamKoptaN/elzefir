@@ -10,6 +10,7 @@ import '../../../../../core/utils/extensions/theme_ext.dart';
 import '../../../../info_pages/present/views/contact_view.dart';
 import '../../../../info_pages/present/views/privacy_view.dart';
 import '../../../../info_pages/present/views/terms_view.dart';
+import '../app_download/google_play_coming_soon_card.dart';
 import '../restaurant_info_builder.dart';
 import '../site_text/site_text.dart';
 import '../store_status_builder.dart';
@@ -53,6 +54,8 @@ class FooterWidget extends StatelessWidget {
           Center(child: FooterLegalLinks(onAbout: onAbout)),
           SizedBox(height: 16.h),
           CopyRightWidget(),
+          SizedBox(height: 16.h),
+          const GooglePlayComingSoonCard(),
         ],
       ),
     );
