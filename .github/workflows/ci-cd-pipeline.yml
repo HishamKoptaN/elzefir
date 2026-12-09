@@ -27,7 +27,13 @@ jobs:
       (!startsWith(github.ref_name, 'feature/') &&
        !startsWith(github.ref_name, 'fix/') &&
        !startsWith(github.ref_name, 'chore/') &&
-       !startsWith(github.ref_name, 'docs/'))
+       !startsWith(github.ref_name, 'docs/') &&
+       !startsWith(github.ref_name, 'test/') &&
+       !startsWith(github.ref_name, 'ci/') &&
+       !startsWith(github.ref_name, 'build/') &&
+       !startsWith(github.ref_name, 'refactor/') &&
+       !startsWith(github.ref_name, 'perf/') &&
+       !startsWith(github.ref_name, 'style/'))
     permissions:
       contents: write
       checks: write
