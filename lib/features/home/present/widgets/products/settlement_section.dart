@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../../core/utils/extensions/theme_ext.dart';
 import '../../../../../core/utils/whatsapp_template.dart';
 import '../site_text/site_text.dart';
+import 'settlement_service_tile.dart';
 
 /// قسم «تسوية السمك الخارجي» — خدمات (`services`) لا منتجات.
 class SettlementSection extends StatefulWidget {
@@ -71,66 +72,11 @@ class _SettlementSectionState extends State<SettlementSection> {
               ),
               SizedBox(height: 8.h),
               for (final s in services)
-                Container(
-                  width: .infinity,
-                  margin: .only(top: 6.h),
-                  padding: .all(8.r),
-                  decoration: BoxDecoration(
-                    color: context.colorScheme.brandCreamDark,
-                    borderRadius: .circular(12.r),
-                    border: .all(
-                      color: context.colorScheme.brandGold.withValues(
-                        alpha: 0.45,
-                      ),
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: .stretch,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: .start,
-                              children: [
-                                Text(
-                                  s['name']?.toString() ?? '',
-                                  style: context.textTheme.bodyMedium?.copyWith(
-                                    fontWeight: .w700,
-                                  ),
-                                ),
-                                Text(
-                                  s['description']?.toString() ?? '',
-                                  style: context.textTheme.bodySmall?.copyWith(
-                                    color: context.colorScheme.slateText,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Text(
-                            '${s['price'] ?? ''} ج.م',
-                            style: context.textTheme.bodyMedium?.copyWith(
-                              fontWeight: .w900,
-                              color: context.colorScheme.brandNavyDeep,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 6.h),
-                      FilledButton.icon(
-                        onPressed: () async {
-                          await _launchServiceOrder(context, s);
-                        },
-                        icon: const Icon(Icons.chat, size: 16),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: context.colorScheme.brandGold,
-                          foregroundColor: context.colorScheme.brandNavyDeep,
-                        ),
-                        label: const Text('طلب الخدمة عبر الواتساب'),
-                      ),
-                    ],
-                  ),
+                SettlementServiceTile(
+                  service: s,
+                  onOrder: () {
+                    _launchServiceOrder(context, s);
+                  },
                 ),
             ],
           ),
