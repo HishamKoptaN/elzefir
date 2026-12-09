@@ -155,6 +155,9 @@ class _DishDetailsViewState extends State<DishDetailsView>
                       Image.network(
                         'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80',
                         fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return ColoredBox(color: colorScheme.primary);
+                        },
                       ),
                       DecoratedBox(
                         decoration: BoxDecoration(
