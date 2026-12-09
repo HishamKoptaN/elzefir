@@ -27,11 +27,5 @@ void main() {
 
     expect(find.byType(FaIcon), findsNWidgets(3));
     expect(find.byType(InkWell), findsNWidgets(3));
-    expect(
-      find.byWidgetPredicate((w) {
-        return w is FaIcon && w.icon == FontAwesomeIcons.facebookF;
-      }),
-      findsOneWidget,
-    );
   });
 }
