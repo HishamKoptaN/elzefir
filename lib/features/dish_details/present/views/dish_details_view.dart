@@ -7,6 +7,7 @@ import '../../../home/domain/entities/restaurant_info_entity.dart';
 import '../../../home/present/widgets/restaurant_info_builder.dart';
 import '../../../products/domain/entities/product_entity.dart';
 import '../dish_options.dart';
+import '../dish_order.dart';
 import '../dish_option_models.dart';
 import 'widgets/dish_details_nutrient_chip.dart';
 import 'widgets/dish_details_section_container.dart';
@@ -98,6 +99,27 @@ class _DishDetailsViewState extends State<DishDetailsView>
 
   String get _priceUnitNote =>
       _sellsByWeight ? 'لكل 1 كجم نيء' : 'لكل $_priceUnit';
+
+  String get _cookingMethodTitle {
+    for (final method in _methods) {
+      if (method.id == _effectiveMethodId) return method.title;
+    }
+    return '';
+  }
+
+  String get _donenessLabel =>
+      selectedDoneness == 'well_done' ? 'تسوية كاملة' : 'مظبوطة طرية';
+
+  String get _spiceLabel => switch (selectedSpicy) {
+    'none' => 'بدون شطة',
+    'hot' => 'حار',
+    _ => 'شطة خفيفة',
+  };
+
+  List<String> get _selectedAddonTitles => [
+    for (final addon in _addons)
+      if (selectedAddons[addon.id] ?? false) addon.title,
+  ];
 
   String get _productTitle {
     final product = widget.product;
@@ -604,6 +626,25 @@ class _DishDetailsViewState extends State<DishDetailsView>
                         ],
                       ),
                     ],
+                  ),
+                  SizedBox(width: 12.w),
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: () {
+                        openDishWhatsAppOrder(
+                          context: context,
+                          productName: _productTitle,
+                          weightKg: currentWeight,
+                          cookingMethod: _cookingMethodTitle,
+                          doneness: _donenessLabel,
+                          spice: _spiceLabel,
+                          addons: _selectedAddonTitles,
+                          total: total,
+                        );
+                      },
+                      icon: const Icon(Icons.chat, size: 16),
+                      label: const Text('اطلب الطبق'),
+                    ),
                   ),
                 ],
               ),
