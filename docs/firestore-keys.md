@@ -17,14 +17,14 @@
 `priceUnit` الفارغ يعني «كجم». `settlementTime` بالدقائق، و`0` أو غيابه يعني عدم عرض شارة المدة. `available=false` يخفي المنتج من المنيو والمنتجات المميزة.
 
 ### قسم تسوية السمك الخارجي
-يقرأ `SettlementSection` مجموعة `services` مباشرة، مرتبة حسب `order` تصاعدياً، ويعرض منها الاسم والسعر و`priceUnit` فقط. `categories/4` والمنتجات `44–47` عناصر قديمة معطّلة ولا تُستخدم للعرض. عنوان القسم وملاحظة السعر من `settings/general` → `settlement_title` و`settlement_price_note`.
+يقرأ `SettlementSection` مجموعة `services` حياً عبر `StreamBuilder`. `order` تصاعدياً وتقبل أرقاماً أو نصوصاً صحيحة والقيمة `0` الافتراضية، و`available=false` يخفي الخدمة. يعرض الاسم والوصف والسعر، وزر واتساب لكل خدمة يرسل `name`, `description`, `price`, `priceUnit`, `type`. `categories/4` والمنتجات `44–47` عناصر قديمة معطّلة. عنوان القسم وملاحظة السعر ونص واتساب من `settings/general` → `settlement_title`, `settlement_price_note`, `settlement_whatsapp_message`.
 
-## مفاتيح `settings/general` (77 مفتاحاً)
+## مفاتيح `settings/general` (93 مفتاحاً)
 
 كل مفتاح أدناه مكتوب في الداشبورد ويُقرأ في الموقع. القيمة الافتراضية في الداشبورد مطابقة لافتراض الموقع، فحفظ أي حقل لا يغيّر الحقول الأخرى.
 
 ### الهيرو والواجهة
-`hero_eyebrow_brand`، `hero_eyebrow_tagline`، `hero_headline_1`، `hero_headline_2`، `hero_headline_3`، `hero_cta_order`، `hero_cta_explore`، `hero_image_url`، `featured_title`، `featured_subtitle`، `chef_badge`، `prices_title`، `settlement_title`، `settlement_price_note`.
+`hero_eyebrow_brand`، `hero_eyebrow_tagline`، `hero_headline_1`، `hero_headline_2`، `hero_headline_3`، `hero_cta_order`، `hero_cta_explore`، `hero_order_whatsapp_message`، `hero_image_url`، `featured_title`، `featured_subtitle`، `chef_badge`، `prices_title`، `settlement_title`، `settlement_price_note`.
 
 ### من نحن
 `about_title`، `about_body`، `about_feature_1..3`، `about_page_badge`، `about_page_title`، `about_page_subtitle`، `about_page_intro`، `about_sections_json`، `about_features_json`، `about_features_title`، `about_cta_title`، `about_cta_subtitle`، `about_cta_phone`.
@@ -42,7 +42,11 @@
 `nav_home`، `nav_gallery`، `nav_products`، `nav_prices`، `nav_about`، `nav_contact`، `nav_orders`، `section_order_json`.
 
 ### بطاقة عرض اليوم
-`offer_badge`، `offer_savings`، `offer_title`، `offer_description`، `offer_price`، `offer_before_price`، `offer_cta`، `offer_call_label`، `offer_image`، `offer_feature_1..3`.
+`offer_badge`، `offer_savings`، `offer_title`، `offer_description`، `offer_price`، `offer_before_price`، `offer_cta`، `offer_call_label`، `offer_whatsapp_message`، `offer_image`، `offer_feature_1..3`.
+
+### قوالب واتساب الطلب
+`cart_whatsapp_header`، `cart_whatsapp_item_count` (`{count}`)، `cart_whatsapp_item` (`{quantity}`, `{name}`, `{price_suffix}`)، `cart_whatsapp_item_price` (`{price}`)، `cart_whatsapp_requested_pickup` (`{datetime}`)، `cart_whatsapp_price_note`.
+قالب `settlement_whatsapp_message` يدعم `{name}`, `{description}`, `{price}`, `{priceUnit}`, `{type}`؛ `offer_whatsapp_message` يدعم `{offer_title}`.
 
 ## صيغ الحقول المنظّمة (JSON)
 

@@ -27,7 +27,10 @@ class LandingHeroActions extends StatelessWidget {
     final info = await getIt<HomeUseCases>().watchRestaurantInfo().first;
     final number = info.text('whatsapp_number', '201124497981');
     final uri = Uri.https('wa.me', '/$number', {
-      'text': 'مرحباً، أريد طلب من مطعم أسماك الزفر',
+      'text': info.text(
+        'hero_order_whatsapp_message',
+        'مرحباً، أريد طلب من مطعم أسماك الزفر',
+      ),
     });
     await launchUrl(uri, mode: .externalApplication);
   }
