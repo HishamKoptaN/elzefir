@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/utils/extensions/theme_ext.dart';
+import '../../home/present/widgets/site_text/site_text.dart';
 import 'cart_cubit.dart';
 
 class CartPanel extends StatelessWidget {
@@ -44,6 +45,32 @@ class CartPanel extends StatelessWidget {
     }
 
     context.read<CartCubit>().setRequestedPickupAt(picked);
+  }
+
+  Future<void> _sendWhatsApp(BuildContext context) async {
+    final cart = context.read<CartCubit>();
+    final templates = <String, String>{};
+    for (final entry in cartWhatsAppTemplateFallbacks.entries) {
+      templates[entry.key] = await siteTextValue(entry.key, entry.value);
+    }
+    if (!context.mounted) return;
+
+    try {
+      final launched = await launchUrl(
+        cart.whatsAppUriWithTemplates(templates),
+        mode: LaunchMode.externalApplication,
+      );
+      if (!launched) _showLaunchFailure(context);
+    } catch (_) {
+      _showLaunchFailure(context);
+    }
+  }
+
+  void _showLaunchFailure(BuildContext context) {
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('تعذر فتح واتساب. حاول مرة أخرى.')),
+    );
   }
 
   @override
@@ -118,10 +145,9 @@ class CartPanel extends StatelessWidget {
               style: context.textTheme.bodySmall,
             ),
           FilledButton.icon(
-            onPressed: () => launchUrl(
-              cart.whatsAppUri,
-              mode: LaunchMode.externalApplication,
-            ),
+            onPressed: () async {
+              await _sendWhatsApp(context);
+            },
             icon: const Icon(Icons.chat, size: 16),
             label: const Text('أرسل طلب واتساب'),
           ),
