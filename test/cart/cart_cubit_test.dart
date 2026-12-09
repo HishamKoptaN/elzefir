@@ -41,6 +41,36 @@ void main() {
     expect(cubit.requestedPickupAt, isNull);
   });
 
+  test('renders dashboard templates for every generated whatsapp line', () {
+    final cubit = CartCubit();
+    const product = ProductEntity(id: '1', name: 'بوري مشوي', price: '330');
+    cubit
+      ..addProduct(product)
+      ..addProduct(product)
+      ..setRequestedPickupAt(DateTime(2026, 12, 9, 14, 30));
+
+    final message = cubit.whatsAppMessageWithTemplates(const {
+      'cart_whatsapp_header': 'طلب جديد',
+      'cart_whatsapp_item_count': 'العدد {count}',
+      'cart_whatsapp_item': '{quantity} {name}{price_suffix}',
+      'cart_whatsapp_item_price': ' بسعر {price}',
+      'cart_whatsapp_requested_pickup': 'الاستلام {datetime}',
+      'cart_whatsapp_price_note': 'أكّد السعر',
+    });
+
+    expect(message, contains('طلب جديد'));
+    expect(message, contains('العدد 2'));
+    expect(message, contains('2 بوري مشوي بسعر 330'));
+    expect(message, contains('الاستلام 2026-12-09 14:30'));
+    expect(message, contains('أكّد السعر'));
+    expect(message, isNot(contains('مطعم أسماك الزفر')));
+
+    final uri = cubit.whatsAppUriWithTemplates(const {
+      'cart_whatsapp_header': 'طلب جديد',
+    });
+    expect(uri.queryParameters['text'], contains('طلب جديد'));
+  });
+
   test('موعد استلام محدد اختياري داخل رسالة الطلب', () {
     final cubit = CartCubit();
     const product = ProductEntity(id: '1', name: 'بوري مشوي', price: '330');

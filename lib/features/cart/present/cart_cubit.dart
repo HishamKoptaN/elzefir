@@ -1,15 +1,36 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/utils/whatsapp_template.dart';
 import '../../products/domain/entities/product_entity.dart';
 
 class CartItem {
-  const CartItem({required this.id, required this.name, required this.price, required this.quantity});
+  const CartItem({
+    required this.id,
+    required this.name,
+    required this.price,
+    required this.quantity,
+  });
   final String id;
   final String name;
   final String price;
   final int quantity;
-  CartItem copyWith({int? quantity}) => CartItem(id: id, name: name, price: price, quantity: quantity ?? this.quantity);
+  CartItem copyWith({int? quantity}) => CartItem(
+    id: id,
+    name: name,
+    price: price,
+    quantity: quantity ?? this.quantity,
+  );
 }
+
+const cartWhatsAppTemplateFallbacks = <String, String>{
+  'cart_whatsapp_header': 'طلب من مطعم أسماك الزفر:',
+  'cart_whatsapp_item_count': 'عدد الأصناف: {count}',
+  'cart_whatsapp_item': '{quantity}× {name}{price_suffix}',
+  'cart_whatsapp_item_price': ' — {price}',
+  'cart_whatsapp_requested_pickup': 'الموعد المطلوب للاستلام: {datetime}',
+  'cart_whatsapp_price_note':
+      'السعر تقديري، يرجى تأكيد السعر وساعات العمل قبل التجهيز.',
+};
 
 class CartCubit extends Cubit<List<CartItem>> {
   CartCubit() : super(const []);
@@ -32,8 +53,14 @@ class CartCubit extends Cubit<List<CartItem>> {
   }
 
   void addProduct(ProductEntity product) {
-    final id = product.id.trim().isEmpty ? (product.name.trim().isEmpty ? product.title.trim() : product.name.trim()) : product.id.trim();
-    final name = (product.name.trim().isEmpty ? product.title.trim() : product.name.trim());
+    final id = product.id.trim().isEmpty
+        ? (product.name.trim().isEmpty
+              ? product.title.trim()
+              : product.name.trim())
+        : product.id.trim();
+    final name = (product.name.trim().isEmpty
+        ? product.title.trim()
+        : product.name.trim());
     final price = product.price.trim();
     final items = [...state];
     final index = items.indexWhere((e) => e.id == id);
@@ -87,24 +114,56 @@ class CartCubit extends Cubit<List<CartItem>> {
     setQuantity(id, 0);
   }
 
-  String get whatsAppMessage {
-    final lines = <String>['طلب من مطعم أسماك الزفر:', 'عدد الأصناف: $totalItems', ''];
+  String get whatsAppMessage => whatsAppMessageWithTemplates(const {});
+
+  String whatsAppMessageWithTemplates(Map<String, String> templates) {
+    String template(String key) {
+      final value = templates[key];
+      if (value != null && value.trim().isNotEmpty) return value;
+      return cartWhatsAppTemplateFallbacks[key]!;
+    }
+
+    final lines = <String>[
+      template('cart_whatsapp_header'),
+      renderWhatsAppTemplate(template('cart_whatsapp_item_count'), {
+        'count': '$totalItems',
+      }),
+      '',
+    ];
     for (final item in state) {
-      final price = item.price.isEmpty ? '' : ' — ${item.price}';
-      lines.add('${item.quantity}× ${item.name}$price');
+      final priceSuffix = item.price.isEmpty
+          ? ''
+          : renderWhatsAppTemplate(template('cart_whatsapp_item_price'), {
+              'price': item.price,
+            });
+      lines.add(
+        renderWhatsAppTemplate(template('cart_whatsapp_item'), {
+          'quantity': '${item.quantity}',
+          'name': item.name,
+          'price_suffix': priceSuffix,
+        }),
+      );
     }
     lines.add('');
     final requestedPickupAt = _requestedPickupAt;
     if (requestedPickupAt != null) {
       lines.add(
-        'الموعد المطلوب للاستلام: ${formatRequestedPickupAt(requestedPickupAt)}',
+        renderWhatsAppTemplate(template('cart_whatsapp_requested_pickup'), {
+          'datetime': formatRequestedPickupAt(requestedPickupAt),
+        }),
       );
     }
-    lines.add('السعر تقديري، يرجى تأكيد السعر وساعات العمل قبل التجهيز.');
+    lines.add(template('cart_whatsapp_price_note'));
     return lines.join('\n');
   }
 
-  Uri get whatsAppUri => Uri.parse('https://wa.me/201124497981?text=${Uri.encodeComponent(whatsAppMessage)}');
+  Uri get whatsAppUri => whatsAppUriWithTemplates(const {});
+
+  Uri whatsAppUriWithTemplates(Map<String, String> templates) {
+    return Uri.https('wa.me', '/201124497981', {
+      'text': whatsAppMessageWithTemplates(templates),
+    });
+  }
 }
 
 String formatRequestedPickupAt(DateTime value) {
