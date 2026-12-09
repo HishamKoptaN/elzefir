@@ -7,6 +7,20 @@ import '../../../core/utils/extensions/theme_ext.dart';
 import '../../home/present/widgets/site_text/site_text.dart';
 import 'cart_cubit.dart';
 
+const scheduledPickupMaxDays = 60;
+
+DateTime scheduledPickupInitialDate(
+  DateTime? existing, {
+  required DateTime now,
+}) {
+  final firstDate = DateTime(now.year, now.month, now.day);
+  final lastDate = now.add(const Duration(days: scheduledPickupMaxDays));
+  var initialDate = existing ?? now;
+  if (initialDate.isBefore(firstDate)) return firstDate;
+  if (initialDate.isAfter(lastDate)) return lastDate;
+  return initialDate;
+}
+
 class CartPanel extends StatelessWidget {
   const CartPanel({super.key, this.launchUrlFn});
 
@@ -16,13 +30,13 @@ class CartPanel extends StatelessWidget {
     final cart = context.read<CartCubit>();
     final now = DateTime.now();
     final existing = cart.requestedPickupAt;
-    final initialDate = existing ?? now;
     final firstDate = DateTime(now.year, now.month, now.day);
+    final lastDate = now.add(const Duration(days: scheduledPickupMaxDays));
     final date = await showDatePicker(
       context: context,
-      initialDate: initialDate.isBefore(firstDate) ? firstDate : initialDate,
+      initialDate: scheduledPickupInitialDate(existing, now: now),
       firstDate: firstDate,
-      lastDate: now.add(const Duration(days: 60)),
+      lastDate: lastDate,
     );
     if (date == null || !context.mounted) return;
 
@@ -42,6 +56,12 @@ class CartPanel extends StatelessWidget {
     if (picked.isBefore(DateTime.now())) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('اختر موعداً قادماً للاستلام')),
+      );
+      return;
+    }
+    if (picked.isAfter(lastDate)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('اختر موعداً خلال 60 يوماً')),
       );
       return;
     }
@@ -117,7 +137,17 @@ class CartPanel extends StatelessWidget {
                   icon: Icon(Icons.add, size: 16.r),
                   onPressed: () => context.read<CartCubit>().increment(item.id),
                 ),
+                if (item.unitPrice != null)
+                  Text(
+                    '${formatCartNumber(item.unitPrice!)} × ${item.quantity} = ${formatCartNumber(item.unitTotal)} ج.م',
+                    style: context.textTheme.bodySmall,
+                  ),
               ],
+            ),
+          if (cart.grandTotal > 0)
+            Text(
+              'الإجمالي: ${formatCartNumber(cart.orderTotal)} ج.م',
+              style: context.textTheme.bodySmall?.copyWith(fontWeight: .w800),
             ),
           Wrap(
             spacing: 4.w,
