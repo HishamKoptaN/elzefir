@@ -14,6 +14,17 @@ class CartItem {
   final String name;
   final String price;
   final int quantity;
+
+  num? get unitPrice {
+    final value = price.replaceAll(',', '').trim();
+    if (value.isEmpty) return null;
+    final parsed = num.tryParse(value);
+    if (parsed == null || !parsed.isFinite) return null;
+    return parsed;
+  }
+
+  num get unitTotal => (unitPrice ?? 0) * quantity;
+
   CartItem copyWith({int? quantity}) => CartItem(
     id: id,
     name: name,
@@ -27,6 +38,8 @@ const cartWhatsAppTemplateFallbacks = <String, String>{
   'cart_whatsapp_item_count': 'عدد الأصناف: {count}',
   'cart_whatsapp_item': '{quantity}× {name}{price_suffix}',
   'cart_whatsapp_item_price': ' — {price}',
+  'cart_whatsapp_item_total': 'إجمالي الصنف: {unitTotal} ج.م',
+  'cart_whatsapp_totals': 'الإجمالي: {orderTotal} ج.م',
   'cart_whatsapp_requested_pickup': 'الموعد المطلوب للاستلام: {datetime}',
   'cart_whatsapp_price_note':
       'السعر تقديري، يرجى تأكيد السعر وساعات العمل قبل التجهيز.',
@@ -48,6 +61,11 @@ class CartCubit extends Cubit<List<CartItem>> {
   }
 
   void setRequestedPickupAt(DateTime? value) {
+    if (value != null) {
+      final now = DateTime.now();
+      final lastDate = now.add(const Duration(days: 60));
+      if (value.isBefore(now) || value.isAfter(lastDate)) return;
+    }
     _requestedPickupAt = value;
     _emitCopy();
   }
@@ -73,6 +91,9 @@ class CartCubit extends Cubit<List<CartItem>> {
   }
 
   int get totalItems => state.fold(0, (sum, e) => sum + e.quantity);
+
+  num get orderTotal => state.fold<num>(0, (sum, e) => sum + e.unitTotal);
+  num get grandTotal => orderTotal;
 
   void removeLast() {
     if (state.isEmpty) return;
@@ -141,14 +162,34 @@ class CartCubit extends Cubit<List<CartItem>> {
             ? renderedPrice
             : ' $renderedPrice';
       }
-      lines.add(
-        renderWhatsAppTemplate(template('cart_whatsapp_item'), {
+      final renderedItem = renderWhatsAppTemplate(
+        template('cart_whatsapp_item'),
+        {
           'quantity': '${item.quantity}',
           'name': item.name,
           'price_suffix': priceSuffix,
+          'unit_price': formatCartNumber(item.unitPrice ?? 0),
+          'unitPrice': formatCartNumber(item.unitPrice ?? 0),
+          'unit_total': formatCartNumber(item.unitTotal),
+          'unitTotal': formatCartNumber(item.unitTotal),
+        },
+      );
+      lines.add(renderedItem);
+      lines.add(
+        renderWhatsAppTemplate(template('cart_whatsapp_item_total'), {
+          'unit_total': formatCartNumber(item.unitTotal),
+          'unitTotal': formatCartNumber(item.unitTotal),
         }),
       );
     }
+    lines.add(
+      renderWhatsAppTemplate(template('cart_whatsapp_totals'), {
+        'order_total': formatCartNumber(orderTotal),
+        'orderTotal': formatCartNumber(orderTotal),
+        'grand_total': formatCartNumber(grandTotal),
+        'grandTotal': formatCartNumber(grandTotal),
+      }),
+    );
     lines.add('');
     final requestedPickupAt = _requestedPickupAt;
     if (requestedPickupAt != null) {
@@ -169,6 +210,11 @@ class CartCubit extends Cubit<List<CartItem>> {
       'text': whatsAppMessageWithTemplates(templates),
     });
   }
+}
+
+String formatCartNumber(num value) {
+  if (value == value.truncate()) return value.truncate().toString();
+  return value.toString();
 }
 
 String formatRequestedPickupAt(DateTime value) {
