@@ -13,7 +13,9 @@ import '../../domain/entities/restaurant_info_entity.dart';
 import 'site_text/site_text.dart';
 
 class OfferWidget extends StatelessWidget {
-  const OfferWidget({super.key});
+  const OfferWidget({super.key, this.launchUrlFn});
+
+  final Future<bool> Function(Uri, {LaunchMode mode})? launchUrlFn;
 
   @override
   Widget build(BuildContext context) {
@@ -168,7 +170,8 @@ class OfferWidget extends StatelessWidget {
                                   'offer_title': info.offerTitle,
                                 }),
                               });
-                              await launchUrl(uri, mode: .externalApplication);
+                              final launcher = launchUrlFn ?? launchUrl;
+                              await launcher(uri, mode: .externalApplication);
                             },
                             style: FilledButton.styleFrom(
                               backgroundColor: colors.brandGold,

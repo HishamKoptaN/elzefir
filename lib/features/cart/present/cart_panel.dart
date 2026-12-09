@@ -8,7 +8,9 @@ import '../../home/present/widgets/site_text/site_text.dart';
 import 'cart_cubit.dart';
 
 class CartPanel extends StatelessWidget {
-  const CartPanel({super.key});
+  const CartPanel({super.key, this.launchUrlFn});
+
+  final Future<bool> Function(Uri, {LaunchMode mode})? launchUrlFn;
 
   Future<void> _pickRequestedPickupAt(BuildContext context) async {
     final cart = context.read<CartCubit>();
@@ -55,14 +57,15 @@ class CartPanel extends StatelessWidget {
     }
     if (!context.mounted) return;
 
+    final launcher = launchUrlFn ?? launchUrl;
     try {
-      final launched = await launchUrl(
+      final launched = await launcher(
         cart.whatsAppUriWithTemplates(templates),
         mode: LaunchMode.externalApplication,
       );
-      if (!launched) _showLaunchFailure(context);
+      if (!launched && context.mounted) _showLaunchFailure(context);
     } catch (_) {
-      _showLaunchFailure(context);
+      if (context.mounted) _showLaunchFailure(context);
     }
   }
 
