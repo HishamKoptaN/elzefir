@@ -1,3 +1,4 @@
+import 'package:elzefir/core/widgets/custom_image.dart';
 import 'package:elzefir/features/dish_details/present/views/dish_details_view.dart';
 import 'package:elzefir/features/products/domain/entities/product_entity.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ const _product = ProductEntity(
   name: 'سمك بوري بلدي',
   price: '180',
   priceUnit: 'كجم',
+  image: 'images/placeholder.png',
 );
 
 Future<void> _scrollTo(
@@ -32,6 +34,10 @@ void main() {
     await pumpDishDetails(tester, product: _product);
 
     expect(find.text('سمك بوري بلدي'), findsOneWidget);
+    expect(
+      tester.widget<CustomImage>(find.byType(CustomImage)).image,
+      'images/placeholder.png',
+    );
     expect(find.text('180'), findsOneWidget);
     expect(find.text('لكل 1 كجم نيء'), findsOneWidget);
     expect(find.text('195'), findsOneWidget);
@@ -69,7 +75,7 @@ void main() {
               onPressed: () => Navigator.push(
                 context,
                 MaterialPageRoute<void>(
-                  builder: (_) => const DishDetailsView(),
+                  builder: (_) => const DishDetailsView(product: _product),
                 ),
               ),
               child: const Text('فتح'),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/widgets/custom_image.dart';
+
 import '../../../home/domain/entities/restaurant_info_entity.dart';
 import '../../../home/present/widgets/restaurant_info_builder.dart';
 import '../../../products/domain/entities/product_entity.dart';
@@ -29,6 +31,15 @@ class _DishDetailsViewState extends State<DishDetailsView>
     with DishDetailsNutrientChip, DishDetailsSectionContainer, DishDetailsWeightPreset,
         DishDetailsDonenessOption, DishDetailsSpiceOption, DishDetailsAddonCheckbox {
   static const double _demoUnitPrice = 180.0;
+
+  /// صورة افتراضية تظهر فقط عندما لا يحمل المنتج صورة.
+  static const String _fallbackHeroImage =
+      'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80';
+
+  String get _heroImage {
+    final image = widget.product?.image.trim() ?? '';
+    return image.isEmpty ? _fallbackHeroImage : image;
+  }
 
   // السعر والوحدة من بيانات المنتج؛ الكيلو هو الافتراضي للمنتجات القديمة.
   late final String _priceUnit = widget.product?.priceUnitLabel ?? 'كجم';
@@ -152,12 +163,10 @@ class _DishDetailsViewState extends State<DishDetailsView>
                   background: Stack(
                     fit: StackFit.expand,
                     children: [
-                      Image.network(
-                        'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80',
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) {
-                          return ColoredBox(color: colorScheme.primary);
-                        },
+                      CustomImage(
+                        image: _heroImage,
+                        fit: .cover,
+                        borderRadius: .zero,
                       ),
                       DecoratedBox(
                         decoration: BoxDecoration(
