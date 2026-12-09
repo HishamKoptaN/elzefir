@@ -19,17 +19,6 @@ Future<void> loadCairoFont() async {
   await loader.load();
 }
 
-/// يتجاهل تجاوزات RenderFlex (مشكلة تخطيط معروفة على العروض الضيقة) مع
-/// إبقاء أي خطأ آخر فاشلاً للاختبار.
-void ignoreOverflowErrors() {
-  final original = FlutterError.onError;
-  FlutterError.onError = (details) {
-    if (details.exceptionAsString().contains('overflowed')) return;
-    original?.call(details);
-  };
-  addTearDown(() => FlutterError.onError = original);
-}
-
 MaterialApp dishDetailsApp({required Widget home}) {
   return MaterialApp(
     theme: ThemeData(fontFamily: 'Cairo'),
@@ -41,7 +30,6 @@ Future<void> pumpDishDetails(
   WidgetTester tester, {
   ProductEntity? product,
 }) async {
-  ignoreOverflowErrors();
   SharedPreferences.setMockInitialValues({});
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 3;

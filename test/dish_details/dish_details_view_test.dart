@@ -61,7 +61,6 @@ void main() {
   });
 
   testWidgets('زر الرجوع يعود للشاشة السابقة', (tester) async {
-    ignoreOverflowErrors();
     await tester.pumpWidget(
       dishDetailsApp(
         home: Builder(
