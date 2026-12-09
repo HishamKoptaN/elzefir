@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:to_arabic_number/to_arabic_number.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/di/dependency_injection.dart';
 import '../../../../core/utils/extensions/theme_ext.dart';
@@ -10,8 +9,19 @@ import '../../../products/data/mapper/products_mapper.dart';
 import '../../../products/domain/entities/product_entity.dart';
 import '../../../products/present/blocs/bloc/products_bloc.dart';
 import '../../../cart/present/cart_cubit.dart';
+import '../../../cart/present/cart_panel.dart';
 import 'price_item.dart';
 import 'site_text/site_text.dart';
+
+String formatSettlementTime(int minutes) {
+  if (minutes <= 0) return '';
+  const prefix = 'مدة التسوية ';
+  if (minutes == 1) return '${prefix}دقيقة واحدة';
+  if (minutes == 2) return '${prefix}دقيقتان';
+  final number = Arabic.number('$minutes');
+  if (minutes <= 10) return '$prefix$number دقائق';
+  return '$prefix$number دقيقة';
+}
 
 /// منيو مبسّط يعرض أسماء المنتجات وأسعارها مع بحث وتصفية حسب الفئة.
 class MenuPricesSection extends StatefulWidget {
@@ -82,42 +92,7 @@ class _MenuPricesSectionState extends State<MenuPricesSection> {
                 onSelect: (id) => setState(() => _categoryId = id),
               ),
               SizedBox(height: 8.h),
-              Builder(
-                builder: (context) {
-                  final cart = context.watch<CartCubit>();
-                  if (cart.state.isEmpty) return const SizedBox.shrink();
-                  return Padding(
-                    padding: .only(bottom: 8.h),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            'السلة: ${cart.totalItems} صنف',
-                            style: context.textTheme.bodySmall,
-                          ),
-                        ),
-                        IconButton(
-                          tooltip: 'حذف آخر صنف',
-                          icon: const Icon(
-                            Icons.remove_shopping_cart,
-                            size: 16,
-                          ),
-                          onPressed: () =>
-                              context.read<CartCubit>().removeLast(),
-                        ),
-                        FilledButton.icon(
-                          onPressed: () => launchUrl(
-                            cart.whatsAppUri,
-                            mode: LaunchMode.externalApplication,
-                          ),
-                          icon: const Icon(Icons.chat, size: 16),
-                          label: const Text('أرسل طلب واتساب'),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
+              const CartPanel(),
               if (filtered.isEmpty)
                 Text(
                   'لا توجد نتائج مطابقة',
@@ -141,7 +116,7 @@ class _MenuPricesSectionState extends State<MenuPricesSection> {
                                 '${p.name.isEmpty ? p.title : p.name}${p.available ? '' : ' (نفد)'}',
                             price: p.price,
                             durationLabel: p.settlementTime > 0
-                                ? 'مدة التسوية ${Arabic.number('${p.settlementTime}')} دقيقة'
+                                ? formatSettlementTime(p.settlementTime)
                                 : null,
                           ),
                           IconButton(

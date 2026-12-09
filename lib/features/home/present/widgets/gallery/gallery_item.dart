@@ -7,12 +7,10 @@ class GalleryItem {
   const GalleryItem({
     required this.image,
     required this.title,
-    required this.caption,
   });
 
   final String image;
   final String title;
-  final String caption;
 
   /// الشرائح التي حرّرها المشرف، والقيم الافتراضية عند غيابها.
   static List<GalleryItem> fromSite(RestaurantInfoEntity info) {
@@ -28,7 +26,6 @@ class GalleryItem {
             GalleryItem(
               image: item['image']?.toString() ?? '',
               title: item['title']?.toString() ?? '',
-              caption: item['caption']?.toString() ?? '',
             ),
           );
         }
@@ -44,22 +41,18 @@ class GalleryItem {
       GalleryItem(
         image: Assets.images.galleryExperience10y.path,
         title: 'خبرة أكثر من 15 عاماً',
-        caption: 'خبرة حقيقية في طهو الأسماك الطازجة',
       ),
       GalleryItem(
         image: Assets.images.galleryCleanliness.path,
         title: 'النظافة أولويتنا',
-        caption: 'مطبخ نظيف ومُعدّ بعناية لكل طلب',
       ),
       GalleryItem(
         image: Assets.images.galleryRealBetter.path,
         title: 'الأصل أحلى من الصورة',
-        caption: 'طعم حقيقي من المطبخ إلى طاولةك',
       ),
       GalleryItem(
         image: Assets.images.galleryFreshDaily.path,
         title: 'طازج يومياً',
-        caption: 'أسماك طازجة كل يوم من البحر',
       ),
     ];
   }

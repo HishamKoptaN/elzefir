@@ -16,20 +16,26 @@ class LandingHeroActions extends StatelessWidget {
     required this.context,
     required this.colors,
     required this.onExplore,
+    this.launchUrlFn,
   });
 
   final BuildContext context;
   final ColorScheme colors;
   final VoidCallback onExplore;
+  final Future<bool> Function(Uri, {LaunchMode mode})? launchUrlFn;
 
   Future<void> _order() async {
     await _logEvent(AnalyticsEvents.clickOrderNow);
     final info = await getIt<HomeUseCases>().watchRestaurantInfo().first;
     final number = info.text('whatsapp_number', '201124497981');
     final uri = Uri.https('wa.me', '/$number', {
-      'text': 'مرحباً، أريد طلب من مطعم أسماك الزفر',
+      'text': info.text(
+        'hero_order_whatsapp_message',
+        'مرحباً، أريد طلب من مطعم أسماك الزفر',
+      ),
     });
-    await launchUrl(uri, mode: .externalApplication);
+    final launcher = launchUrlFn ?? launchUrl;
+    await launcher(uri, mode: .externalApplication);
   }
 
   void _handleExplore() {

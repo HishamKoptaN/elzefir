@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/widgets/custom_image.dart';
+
 import '../../../home/domain/entities/restaurant_info_entity.dart';
 import '../../../home/present/widgets/restaurant_info_builder.dart';
 import '../../../products/domain/entities/product_entity.dart';
 import '../dish_options.dart';
+import '../dish_order.dart';
 import '../dish_option_models.dart';
 import 'widgets/dish_details_nutrient_chip.dart';
 import 'widgets/dish_details_section_container.dart';
@@ -29,6 +32,15 @@ class _DishDetailsViewState extends State<DishDetailsView>
     with DishDetailsNutrientChip, DishDetailsSectionContainer, DishDetailsWeightPreset,
         DishDetailsDonenessOption, DishDetailsSpiceOption, DishDetailsAddonCheckbox {
   static const double _demoUnitPrice = 180.0;
+
+  /// صورة افتراضية تظهر فقط عندما لا يحمل المنتج صورة.
+  static const String _fallbackHeroImage =
+      'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80';
+
+  String get _heroImage {
+    final image = widget.product?.image.trim() ?? '';
+    return image.isEmpty ? _fallbackHeroImage : image;
+  }
 
   // السعر والوحدة من بيانات المنتج؛ الكيلو هو الافتراضي للمنتجات القديمة.
   late final String _priceUnit = widget.product?.priceUnitLabel ?? 'كجم';
@@ -87,6 +99,27 @@ class _DishDetailsViewState extends State<DishDetailsView>
 
   String get _priceUnitNote =>
       _sellsByWeight ? 'لكل 1 كجم نيء' : 'لكل $_priceUnit';
+
+  String get _cookingMethodTitle {
+    for (final method in _methods) {
+      if (method.id == _effectiveMethodId) return method.title;
+    }
+    return '';
+  }
+
+  String get _donenessLabel =>
+      selectedDoneness == 'well_done' ? 'تسوية كاملة' : 'مظبوطة طرية';
+
+  String get _spiceLabel => switch (selectedSpicy) {
+    'none' => 'بدون شطة',
+    'hot' => 'حار',
+    _ => 'شطة خفيفة',
+  };
+
+  List<String> get _selectedAddonTitles => [
+    for (final addon in _addons)
+      if (selectedAddons[addon.id] ?? false) addon.title,
+  ];
 
   String get _productTitle {
     final product = widget.product;
@@ -152,9 +185,10 @@ class _DishDetailsViewState extends State<DishDetailsView>
                   background: Stack(
                     fit: StackFit.expand,
                     children: [
-                      Image.network(
-                        'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80',
-                        fit: BoxFit.cover,
+                      CustomImage(
+                        image: _heroImage,
+                        fit: .cover,
+                        borderRadius: .zero,
                       ),
                       DecoratedBox(
                         decoration: BoxDecoration(
@@ -380,12 +414,14 @@ class _DishDetailsViewState extends State<DishDetailsView>
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text('الوزن الصافي المختار', style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold, color: colorScheme.primary)),
-                                      Text('الوزن التقريبي قبل التنظيف', style: textTheme.labelSmall?.copyWith(color: colorScheme.onSurfaceVariant)),
-                                    ],
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text('الوزن الصافي المختار', maxLines: 1, overflow: TextOverflow.ellipsis, style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold, color: colorScheme.primary)),
+                                        Text('الوزن التقريبي قبل التنظيف', maxLines: 1, overflow: TextOverflow.ellipsis, style: textTheme.labelSmall?.copyWith(color: colorScheme.onSurfaceVariant)),
+                                      ],
+                                    ),
                                   ),
                                   Row(
                                     children: [
@@ -591,6 +627,25 @@ class _DishDetailsViewState extends State<DishDetailsView>
                       ),
                     ],
                   ),
+                  SizedBox(width: 12.w),
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: () {
+                        openDishWhatsAppOrder(
+                          context: context,
+                          productName: _productTitle,
+                          weightKg: currentWeight,
+                          cookingMethod: _cookingMethodTitle,
+                          doneness: _donenessLabel,
+                          spice: _spiceLabel,
+                          addons: _selectedAddonTitles,
+                          total: total,
+                        );
+                      },
+                      icon: const Icon(Icons.chat, size: 16),
+                      label: const Text('اطلب الطبق'),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -653,22 +708,32 @@ class _DishDetailsViewState extends State<DishDetailsView>
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        children: [
-                          Text(title, style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold, color: colorScheme.primary)),
-                          if (badge != null) ...[
-                            SizedBox(width: 6.w),
-                            Container(
-                              padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
-                              decoration: BoxDecoration(
-                                color: colorScheme.tertiaryContainer.withValues(alpha: 0.2),
-                                borderRadius: BorderRadius.circular(10.r),
+                      Expanded(
+                        child: Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold, color: colorScheme.primary),
                               ),
-                              child: Text(badge, style: textTheme.labelSmall?.copyWith(fontSize: 9.sp, color: colorScheme.tertiaryContainer)),
                             ),
+                            if (badge != null) ...[
+                              SizedBox(width: 6.w),
+                              Container(
+                                padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+                                decoration: BoxDecoration(
+                                  color: colorScheme.tertiaryContainer.withValues(alpha: 0.2),
+                                  borderRadius: BorderRadius.circular(10.r),
+                                ),
+                                child: Text(badge, maxLines: 1, overflow: TextOverflow.ellipsis, style: textTheme.labelSmall?.copyWith(fontSize: 9.sp, color: colorScheme.tertiaryContainer)),
+                              ),
+                            ],
                           ],
-                        ],
+                        ),
                       ),
+                      SizedBox(width: 6.w),
                       Text(priceText, style: textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold, color: colorScheme.secondary)),
                     ],
                   ),

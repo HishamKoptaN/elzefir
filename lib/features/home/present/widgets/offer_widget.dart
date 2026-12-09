@@ -5,13 +5,17 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/utils/extensions/device_type_extension.dart';
 import '../../../../core/utils/extensions/theme_ext.dart';
+import '../../../../core/utils/whatsapp_template.dart';
 import '../../../../core/widgets/custom_image.dart';
 
 import '../../../../generated/assets.gen.dart';
 import '../../domain/entities/restaurant_info_entity.dart';
+import 'site_text/site_text.dart';
 
 class OfferWidget extends StatelessWidget {
-  const OfferWidget({super.key});
+  const OfferWidget({super.key, this.launchUrlFn});
+
+  final Future<bool> Function(Uri, {LaunchMode mode})? launchUrlFn;
 
   @override
   Widget build(BuildContext context) {
@@ -157,10 +161,17 @@ class OfferWidget extends StatelessWidget {
                           ),
                           FilledButton.icon(
                             onPressed: () async {
+                              final template = await siteTextValue(
+                                'offer_whatsapp_message',
+                                'مرحباً، أريد طلب {offer_title}',
+                              );
                               final uri = Uri.https('wa.me', '/201124497981', {
-                                'text': 'مرحباً، أريد طلب ${info.offerTitle}',
+                                'text': renderWhatsAppTemplate(template, {
+                                  'offer_title': info.offerTitle,
+                                }),
                               });
-                              await launchUrl(uri, mode: .externalApplication);
+                              final launcher = launchUrlFn ?? launchUrl;
+                              await launcher(uri, mode: .externalApplication);
                             },
                             style: FilledButton.styleFrom(
                               backgroundColor: colors.brandGold,
