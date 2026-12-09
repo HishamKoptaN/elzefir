@@ -9,19 +9,35 @@ import '../../../../../core/utils/whatsapp_template.dart';
 import '../site_text/site_text.dart';
 
 /// قسم «تسوية السمك الخارجي» — خدمات (`services`) لا منتجات.
-class SettlementSection extends StatelessWidget {
-  const SettlementSection({super.key, this.servicesStream, this.launchUrlFn});
+class SettlementSection extends StatefulWidget {
+  const SettlementSection({
+    super.key,
+    this.servicesStream,
+    this.servicesStreamFactory,
+    this.launchUrlFn,
+  });
 
   final Stream<List<Map<String, dynamic>>>? servicesStream;
+  final Stream<List<Map<String, dynamic>>> Function()? servicesStreamFactory;
   final Future<bool> Function(Uri, {LaunchMode mode})? launchUrlFn;
 
   @override
+  State<SettlementSection> createState() => _SettlementSectionState();
+}
+
+class _SettlementSectionState extends State<SettlementSection> {
+  late final Stream<List<Map<String, dynamic>>> _servicesStream =
+      (widget.servicesStreamFactory ?? _firestoreServicesStream)();
+
+  @override
   Widget build(BuildContext context) {
-    if (Firebase.apps.isEmpty && servicesStream == null) {
+    if (Firebase.apps.isEmpty &&
+        widget.servicesStream == null &&
+        widget.servicesStreamFactory == null) {
       return const SizedBox.shrink();
     }
     return StreamBuilder<List<Map<String, dynamic>>>(
-      stream: servicesStream ?? _firestoreServicesStream(),
+      stream: widget.servicesStream ?? _servicesStream,
       builder: (context, snapshot) {
         final services = visibleSettlementServices(snapshot.data ?? const []);
         if (services.isEmpty) return const SizedBox.shrink();
@@ -136,15 +152,15 @@ class SettlementSection extends StatelessWidget {
   }
 
   Future<void> _launchWhatsApp(BuildContext context, Uri uri) async {
-    final launcher = launchUrlFn ?? launchUrl;
+    final launcher = widget.launchUrlFn ?? launchUrl;
     try {
       final launched = await launcher(
         uri,
         mode: LaunchMode.externalApplication,
       );
-      if (!launched) _showLaunchFailure(context);
+      if (!launched && context.mounted) _showLaunchFailure(context);
     } catch (_) {
-      _showLaunchFailure(context);
+      if (context.mounted) _showLaunchFailure(context);
     }
   }
 
