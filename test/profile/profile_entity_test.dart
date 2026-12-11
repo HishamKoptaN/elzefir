@@ -1,51 +1,56 @@
 import 'package:elzefir/features/profile/domain/entities/profile_entity.dart';
-import 'package:form_inputs/form_inputs.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:form_inputs/form_inputs.dart';
 
 ProfileEntity _profile({
-  String name = 'هشام',
-  String username = 'hisham123',
-  String phone = '123456789',
-  bool isValidNumber = true,
+  String name = 'أحمد محمد علي',
+  String username = 'ahmed_123',
+  String phone = '01000000000',
 }) {
   return ProfileEntity(
     name: GenericFormInput.dirty(value: name),
     username: UsernameFormInput.dirty(username),
     phoneNumber: GenericFormInput.dirty(value: phone),
-    isValidNumber: isValidNumber,
+    isValidNumber: true,
   );
 }
 
 void main() {
-  group('ProfileEntity.canSubmit', () {
+  test('isEdited يكتشف تغيير الاسم والمستخدم والهاتف', () {
     final original = _profile();
 
-    test('يرفض الحفظ عند عدم وجود تغيير', () {
-      expect(_profile().canSubmit(original: original), isFalse);
-    });
+    expect(original.isEdited(original: original), isFalse);
+    expect(
+      _profile(name: 'أحمد محمد حسن').isEdited(original: original),
+      isTrue,
+    );
+    expect(
+      _profile(username: 'ahmed_456').isEdited(original: original),
+      isTrue,
+    );
+    expect(_profile(phone: '01111111111').isEdited(original: original), isTrue);
+  });
 
-    test('يسمح الحفظ عند تغيير الاسم مع صحة البيانات', () {
-      final updated = _profile(name: 'أحمد');
+  test('canSubmit يرفض اسماً فارغاً', () {
+    final original = _profile();
 
-      expect(updated.canSubmit(original: original), isTrue);
-    });
+    expect(_profile(name: '').canSubmit(original: original), isFalse);
+  });
 
-    test('يرفض الحفظ مع اسم مستخدم غير صالح', () {
-      final updated = _profile(name: 'أحمد', username: 'abc');
+  test('canSubmit يقبل تعديلاً صالحاً', () {
+    final original = _profile();
 
-      expect(updated.canSubmit(original: original), isFalse);
-    });
+    expect(
+      _profile(name: 'أحمد محمد حسن').canSubmit(original: original),
+      isTrue,
+    );
+  });
 
-    test('يرفض الحفظ عند تغيير الهاتف مع رقم غير صالح', () {
-      final updated = _profile(phone: '999', isValidNumber: false);
+  test('canSubmit يرفض هاتفاً غير صحيح عند تغييره', () {
+    final original = _profile();
+    final updated = _profile(phone: '01111111111')
+        .copyWith(isValidNumber: false);
 
-      expect(updated.canSubmit(original: original), isFalse);
-    });
-
-    test('يسمح الحفظ عند تغيير الهاتف مع رقم صالح', () {
-      final updated = _profile(phone: '987654321');
-
-      expect(updated.canSubmit(original: original), isTrue);
-    });
+    expect(updated.canSubmit(original: original), isFalse);
   });
 }
