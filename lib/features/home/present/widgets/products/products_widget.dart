@@ -45,7 +45,10 @@ class ProductsSection extends StatelessWidget {
                   for (final product in products)
                     SizedBox(
                       width: itemWidth,
-                      child: ProductCard(product: product),
+                      // عزل إعادة رسم كل كارت بعيداً عن بقية القائمة أثناء التمرير.
+                      child: RepaintBoundary(
+                        child: ProductCard(product: product),
+                      ),
                     ),
                 ],
               ),
