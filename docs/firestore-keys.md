@@ -10,6 +10,7 @@
 - بعد منح الـ claim يجب تحديث توكن المستخدم (إعادة تسجيل الدخول) حتى يظهر في `request.auth.token`.
 - لا تُغيَّر القواعد إلى `isSignedIn()` لتعميم الحفظ؛ الصلاحية تُمنح حسابياً عبر Firebase Admin SDK.
 - لا توجد أسرار في المستودع؛ مفاتيح الخدمة تُستخدم محلياً فقط ولا تُكتب في أي commit.
+- التحقق من الحسابات يتم عبر Firebase Admin SDK/API؛ حقل النتيجة هو `userInfo` و`recordsCount` (ليس `records`). حسابا `heshamkoptan@gmail.com` و`admin@gmail.com` موجودان في `elzefir-dev` ويحملان `customAttributes: {admin: true}`.
 
 ## المستندات والمجموعات
 
