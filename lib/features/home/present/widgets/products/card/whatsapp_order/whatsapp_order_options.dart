@@ -23,7 +23,18 @@ List<WhatsAppOrderQuantity> quantityOptionsFor(
 ) {
   final unit = product.priceUnitLabel;
   if (isWeightUnit(unit)) {
-    return WhatsAppOrderQuantity.parse(rawSetting);
+    final options = WhatsAppOrderQuantity.parse(rawSetting);
+    final allowed = product.availableWeights;
+    if (allowed.isEmpty) return options;
+    final filtered = options
+        .where(
+          (option) => allowed.any(
+            (weight) => (weight - option.kilograms).abs() < 0.001,
+          ),
+        )
+        .toList();
+    // إعداد خاطئ أو وزن غير معروف لا يجب أن يترك المنتج بلا خيارات.
+    return filtered.isEmpty ? options : filtered;
   }
   return [
     for (final count in const [1, 2, 3, 4])
