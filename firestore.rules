@@ -31,6 +31,32 @@ service cloud.firestore {
         && request.resource.data.daily is map;
     }
 
+    // Anyone may submit one prediction; only admins read or delete them.
+    function isValidPrediction() {
+      return request.resource.data.keys().hasOnly([
+          'match_id', 'match_title', 'team1_score', 'team2_score',
+          'name', 'phone', 'created_at'
+        ])
+        && request.resource.data.match_id is string
+        && request.resource.data.match_id.size() > 0
+        && request.resource.data.match_id.size() <= 100
+        && request.resource.data.match_title is string
+        && request.resource.data.match_title.size() <= 200
+        && request.resource.data.team1_score is int
+        && request.resource.data.team1_score >= 0
+        && request.resource.data.team1_score <= 99
+        && request.resource.data.team2_score is int
+        && request.resource.data.team2_score >= 0
+        && request.resource.data.team2_score <= 99
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 8
+        && request.resource.data.phone.size() <= 30
+        && request.resource.data.created_at == request.time;
+    }
+
     function isValidVisitorHit() {
       return request.resource.data.keys().hasOnly([
           'firstSeenAt', 'lastSeenAt', 'visits'
@@ -75,6 +101,12 @@ service cloud.firestore {
       allow read: if isAdmin();
       allow create, update: if isValidVisitorStats();
       allow delete: if false;
+    }
+
+    // Predict-and-win entries: temporary until the prize is delivered.
+    match /predictions/{predictionId} {
+      allow create: if isValidPrediction();
+      allow read, update, delete: if isAdmin();
     }
 
     match /visitors/{visitorId} {
