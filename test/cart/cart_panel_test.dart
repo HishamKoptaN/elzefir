@@ -6,17 +6,20 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'pickup_fixture.dart';
+
 void main() {
   testWidgets('يعرض المنتجات والكميات ويتيح الموعد + إرسال واتساب', (
     tester,
   ) async {
     const first = ProductEntity(id: '1', name: 'بوري مشوي', price: '330');
     const second = ProductEntity(id: '2', name: 'بلطي', price: '280');
+    final pickup = futurePickup();
     final cart = CartCubit()
       ..addProduct(first)
       ..addProduct(second)
       ..addProduct(first)
-      ..setRequestedPickupAt(DateTime(2026, 12, 9, 14, 30));
+      ..setRequestedPickupAt(pickup);
 
     await tester.pumpWidget(
       ScreenUtilInit(
@@ -39,7 +42,7 @@ void main() {
     expect(find.text('تغيير موعد الاستلام'), findsOneWidget);
     expect(find.text('بدون موعد محدد'), findsOneWidget);
     expect(
-      find.text('الموعد المطلوب للاستلام: 2026-12-09 14:30'),
+      find.text('الموعد المطلوب للاستلام: ${formatRequestedPickupAt(pickup)}'),
       findsOneWidget,
     );
     expect(find.text('أرسل طلب واتساب'), findsOneWidget);

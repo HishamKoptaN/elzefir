@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/di/dependency_injection.dart';
 import '../../../../core/utils/extensions/device_type_extension.dart';
 import '../../domain/entities/restaurant_info_entity.dart';
+import '../../../predictions/present/widgets/predict_and_win_section.dart';
 import '../../../products/present/blocs/bloc/products_bloc.dart';
 import 'footer/footer_widget.dart';
 import 'gallery/gallery_section.dart';
@@ -145,6 +146,7 @@ class _BodyWidgetState extends State<BodyWidget> {
         key: widget.reviewsKey,
         child: ReviewsSection(info: info),
       ),
+      'predictions': const PredictAndWinSection(),
       'contact': FooterWidget(key: widget.contactKey, onAbout: widget.onAbout),
     };
 

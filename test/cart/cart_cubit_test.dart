@@ -2,6 +2,8 @@ import 'package:elzefir/features/cart/present/cart_cubit.dart';
 import 'package:elzefir/features/products/domain/entities/product_entity.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'pickup_fixture.dart';
+
 void main() {
   test('addProduct increments quantity and builds whatsapp uri', () {
     final cubit = CartCubit();
@@ -44,10 +46,11 @@ void main() {
   test('renders dashboard templates for every generated whatsapp line', () {
     final cubit = CartCubit();
     const product = ProductEntity(id: '1', name: 'بوري مشوي', price: '330');
+    final pickup = futurePickup();
     cubit
       ..addProduct(product)
       ..addProduct(product)
-      ..setRequestedPickupAt(DateTime(2026, 12, 9, 14, 30));
+      ..setRequestedPickupAt(pickup);
 
     final message = cubit.whatsAppMessageWithTemplates(const {
       'cart_whatsapp_header': 'طلب جديد',
@@ -61,7 +64,7 @@ void main() {
     expect(message, contains('طلب جديد'));
     expect(message, contains('العدد 2'));
     expect(message, contains('2 بوري مشوي بسعر 330'));
-    expect(message, contains('الاستلام 2026-12-09 14:30'));
+    expect(message, contains('الاستلام ${formatRequestedPickupAt(pickup)}'));
     expect(message, contains('أكّد السعر'));
     expect(message, isNot(contains('مطعم أسماك الزفر')));
 
@@ -92,10 +95,11 @@ void main() {
     cubit.addProduct(product);
     expect(cubit.whatsAppMessage, isNot(contains('الموعد المطلوب للاستلام')));
 
-    cubit.setRequestedPickupAt(DateTime(2026, 12, 9, 14, 30));
-    expect(cubit.requestedPickupAt, DateTime(2026, 12, 9, 14, 30));
+    final pickup = futurePickup();
+    cubit.setRequestedPickupAt(pickup);
+    expect(cubit.requestedPickupAt, pickup);
     expect(cubit.whatsAppMessage, contains('الموعد المطلوب للاستلام'));
-    expect(cubit.whatsAppMessage, contains('2026-12-09 14:30'));
+    expect(cubit.whatsAppMessage, contains(formatRequestedPickupAt(pickup)));
 
     cubit.setRequestedPickupAt(null);
     expect(cubit.whatsAppMessage, isNot(contains('الموعد المطلوب للاستلام')));

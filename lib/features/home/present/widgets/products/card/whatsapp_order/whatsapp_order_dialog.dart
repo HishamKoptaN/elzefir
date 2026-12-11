@@ -5,6 +5,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 
 import 'whatsapp_order_quantity.dart';
+import 'quantity/whatsapp_quantity_option.dart';
 
 /// ديالوج اختيار كمية المنتج قبل فتح واتساب.
 class WhatsAppOrderDialog extends StatefulWidget {
@@ -33,7 +34,7 @@ class WhatsAppOrderDialog extends StatefulWidget {
 }
 
 class _WhatsAppOrderDialogState extends State<WhatsAppOrderDialog> {
-  late WhatsAppOrderQuantity _selected = widget.options.first;
+  int _selectedIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -57,14 +58,14 @@ class _WhatsAppOrderDialogState extends State<WhatsAppOrderDialog> {
               spacing: 8.w,
               runSpacing: 8.h,
               children: [
-                for (final quantity in widget.options)
-                  ChoiceChip(
-                    label: Text(quantity.label),
-                    selected: _selected == quantity,
-                    showCheckmark: false,
-                    onSelected: (_) {
+                for (final (index, quantity) in widget.options.indexed)
+                  WhatsAppQuantityOption(
+                    key: ValueKey('whatsapp-quantity-$index'),
+                    label: quantity.label,
+                    selected: _selectedIndex == index,
+                    onTap: () {
                       setState(() {
-                        _selected = quantity;
+                        _selectedIndex = index;
                       });
                     },
                   ),
@@ -82,7 +83,7 @@ class _WhatsAppOrderDialogState extends State<WhatsAppOrderDialog> {
         ),
         FilledButton.icon(
           onPressed: () {
-            Navigator.of(context).pop(_selected);
+            Navigator.of(context).pop(widget.options[_selectedIndex]);
           },
           icon: const FaIcon(FontAwesomeIcons.whatsapp, size: 16),
           label: const Text('تأكيد وإرسال'),

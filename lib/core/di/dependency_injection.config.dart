@@ -67,7 +67,7 @@ import '../../features/categories/data/data_sources/categories_api.dart'
 import '../../features/categories/data/data_sources/categories_data_src.dart'
     as _i289;
 import '../../features/categories/data/data_sources/categories_data_src_imp.dart'
-    as _i1055;
+    as _i926;
 import '../../features/categories/data/data_sources/categories_mock_data_src.dart'
     as _i895;
 import '../../features/categories/data/repo/categories_repo.dart' as _i298;
@@ -79,7 +79,7 @@ import '../../features/categories/present/blocs/bloc/categories_bloc.dart'
     as _i332;
 import '../../features/home/data/data_sources/home_api.dart' as _i927;
 import '../../features/home/data/data_sources/home_data_src.dart' as _i861;
-import '../../features/home/data/data_sources/home_data_src_imp.dart' as _i105;
+import '../../features/home/data/data_sources/home_data_src_imp.dart' as _i630;
 import '../../features/home/data/repo_impl/home_repo_impl.dart' as _i886;
 import '../../features/home/domain/repo/home_repo.dart' as _i280;
 import '../../features/home/domain/use_cases/home_use_cases.dart' as _i357;
@@ -118,6 +118,10 @@ import '../../features/orders_statuses/domain/use_cases/orders_statuses_use_case
     as _i606;
 import '../../features/orders_statuses/present/blocs/bloc/orders_statuses_bloc.dart'
     as _i205;
+import '../../features/predictions/data/prediction_data_src.dart' as _i792;
+import '../../features/predictions/data/prediction_repository_impl.dart'
+    as _i617;
+import '../../features/predictions/domain/prediction_repository.dart' as _i962;
 import '../../features/products/data/data_sources/products_api.dart' as _i832;
 import '../../features/products/data/repo_impl/products_repo_impl.dart'
     as _i249;
@@ -126,7 +130,7 @@ import '../../features/products/domain/use_cases/products_use_cases.dart'
     as _i956;
 import '../../features/products/present/blocs/bloc/products_bloc.dart' as _i340;
 import '../../features/products/present/blocs/products_mapping_bloc/products_mapping_bloc.dart'
-    as _i617;
+    as _i618;
 import '../../features/profile/data/datasources/profile_api.dart' as _i192;
 import '../../features/profile/data/repo/profile_repo_impl.dart' as _i256;
 import '../../features/profile/domain/repo/profile_repo.dart' as _i364;
@@ -228,6 +232,9 @@ _i174.GetIt init(
   gh.singleton<_i482.ProductsRepo>(
     () => _i249.ProductsRepoImpl(gh<_i974.FirebaseFirestore>()),
   );
+  gh.singleton<_i792.PredictionDataSrc>(
+    () => _i792.PredictionDataSrc(gh<_i974.FirebaseFirestore>()),
+  );
   gh.singleton<_i829.VisitorDataSrc>(
     () => _i829.VisitorDataSrc(gh<_i974.FirebaseFirestore>()),
   );
@@ -242,6 +249,9 @@ _i174.GetIt init(
   );
   gh.singleton<_i180.UpdateApi>(
     () => _i180.UpdateApi(gh<_i361.Dio>(instanceName: 'webDio')),
+  );
+  gh.singleton<_i962.PredictionRepository>(
+    () => _i617.PredictionRepositoryImpl(gh<_i792.PredictionDataSrc>()),
   );
   gh.singleton<_i41.PusherService>(
     () => _i41.PusherService(
@@ -325,8 +335,8 @@ _i174.GetIt init(
   gh.singleton<_i340.ProductsBloc>(
     () => _i340.ProductsBloc(productsUseCases: gh<_i956.ProductsUseCase>()),
   );
-  gh.singleton<_i617.ProductsMappingBloc>(
-    () => _i617.ProductsMappingBloc(
+  gh.singleton<_i618.ProductsMappingBloc>(
+    () => _i618.ProductsMappingBloc(
       productsUseCases: gh<_i956.ProductsUseCase>(),
     ),
   );
@@ -348,17 +358,8 @@ _i174.GetIt init(
   gh.factory<_i154.ForgotPassBloc>(
     () => _i154.ForgotPassBloc(gh<_i629.SendPassResetEmailUseCase>()),
   );
-  gh.singleton<_i861.HomeDataSrc>(
-    () => _i105.HomeDataSrcImpl(api: gh<_i927.HomeApi>()),
-  );
   gh.lazySingleton<_i942.SignInUseCases>(
     () => _i942.SignInUseCases(gh<_i305.SignInRepo>()),
-  );
-  gh.singleton<_i280.HomeRepo>(
-    () => _i886.HomeRepoImpl(
-      gh<_i861.HomeDataSrc>(),
-      gh<_i974.FirebaseFirestore>(),
-    ),
   );
   gh.singleton<_i151.AuthUseCases>(
     () => _i151.AuthUseCases(authRepo: gh<_i610.AuthRepo>()),
@@ -376,11 +377,14 @@ _i174.GetIt init(
     () => _i450.OrdersRepoImpl(gh<_i165.OrdersApi>()),
   );
   gh.singleton<_i711.AuthBloc>(() => _i711.AuthBloc(gh<_i151.AuthUseCases>()));
+  gh.singleton<_i861.HomeDataSrc>(
+    () => _i630.HomeDataSrcImpl(api: gh<_i927.HomeApi>()),
+  );
   gh.singleton<_i967.NotificationsRepo>(
     () => _i666.NotificationsRepoImpl(gh<_i352.NotificationsApi>()),
   );
   gh.singleton<_i289.CategoriesDataSrc>(
-    () => _i1055.CategoriesDataSrcImpl(
+    () => _i926.CategoriesDataSrcImpl(
       api: gh<_i680.CategoriesApi>(),
       mock: gh<_i895.CategoriesMockDataSource>(),
     ),
@@ -397,17 +401,17 @@ _i174.GetIt init(
       ordersStatusesRepo: gh<_i155.OrdersStatusesRepo>(),
     ),
   );
-  gh.singleton<_i357.HomeUseCases>(
-    () => _i357.HomeUseCases(homeRepo: gh<_i280.HomeRepo>()),
-  );
   gh.singleton<_i995.ProfileUseCases>(
     () => _i995.ProfileUseCases(gh<_i364.ProfileRepo>()),
   );
   gh.singleton<_i298.CategoriesRepo>(
     () => _i773.SallaOptionCategoriesRepoImpl(gh<_i289.CategoriesDataSrc>()),
   );
-  gh.singleton<_i481.HomeBloc>(
-    () => _i481.HomeBloc(homeUseCases: gh<_i357.HomeUseCases>()),
+  gh.singleton<_i280.HomeRepo>(
+    () => _i886.HomeRepoImpl(
+      gh<_i861.HomeDataSrc>(),
+      gh<_i974.FirebaseFirestore>(),
+    ),
   );
   gh.singleton<_i475.ProfileBloc>(
     () => _i475.ProfileBloc(gh<_i995.ProfileUseCases>()),
@@ -424,11 +428,17 @@ _i174.GetIt init(
   gh.singleton<_i900.CategoriesUseCase>(
     () => _i900.CategoriesUseCase(categoriesRepo: gh<_i298.CategoriesRepo>()),
   );
+  gh.singleton<_i357.HomeUseCases>(
+    () => _i357.HomeUseCases(homeRepo: gh<_i280.HomeRepo>()),
+  );
   gh.singleton<_i569.FiltersBloc>(
     () => _i569.FiltersBloc(gh<_i802.OrdersUseCases>()),
   );
   gh.singleton<_i1026.OrdersBloc>(
     () => _i1026.OrdersBloc(gh<_i802.OrdersUseCases>()),
+  );
+  gh.singleton<_i481.HomeBloc>(
+    () => _i481.HomeBloc(homeUseCases: gh<_i357.HomeUseCases>()),
   );
   gh.singleton<_i205.OrdersStatusesBloc>(
     () => _i205.OrdersStatusesBloc(
