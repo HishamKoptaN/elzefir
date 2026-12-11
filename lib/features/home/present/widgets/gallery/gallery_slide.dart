@@ -51,16 +51,6 @@ class GallerySlide extends StatelessWidget {
                     fontWeight: .w800,
                   ),
                 ),
-                Text(
-                  item.caption,
-                  textAlign: .center,
-                  maxLines: 2,
-                  style: context.textTheme.bodySmall?.copyWith(
-                    color: context.colorScheme.onPrimary.withValues(
-                      alpha: 0.85,
-                    ),
-                  ),
-                ),
               ],
             ),
           ),

@@ -11,7 +11,7 @@ extension DeviceTypeExtension on BuildContext {
 
 extension IconSizeExtension on BuildContext {
   double iconSize({required double size}) {
-    return this.responsive(
+    return responsive(
       mobile: size * 0.8,
       tablet: size,
       desktop: size,

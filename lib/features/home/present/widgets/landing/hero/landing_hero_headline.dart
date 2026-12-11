@@ -17,28 +17,19 @@ class LandingHeroHeadline extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = context.textTheme;
 
-    return Column(
-      crossAxisAlignment: .start,
-      children: [
-        SiteText(
-          'hero_headline_1',
-          'جودة عالية',
-          style: theme.displaySmall?.copyWith(
-            color: colors.onPrimary,
-            fontWeight: .w400,
-            height: 1.1,
-          ),
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: AlignmentDirectional.centerStart,
+      child: SiteText(
+        'hero_eyebrow_tagline',
+        'جودة عالية بأسعار اقتصادية',
+        maxLines: 1,
+        style: theme.displaySmall?.copyWith(
+          color: colors.onPrimary,
+          fontWeight: .w600,
+          height: 1.1,
         ),
-        SiteText(
-          'hero_headline_2',
-          'بأسعار اقتصادية',
-          style: theme.displaySmall?.copyWith(
-            color: colors.brandGold,
-            fontWeight: .w600,
-            height: 1.1,
-          ),
-        ),
-      ],
+      ),
     );
   }
 }

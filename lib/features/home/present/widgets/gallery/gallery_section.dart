@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../../core/utils/extensions/theme_ext.dart';
 import '../restaurant_info_builder.dart';
 import 'gallery_indicator.dart';
 import 'gallery_item.dart';
@@ -35,7 +34,7 @@ class _GallerySectionState extends State<GallerySection> {
   }
 
   void _goToNextSlide() {
-    if (!_controller.hasClients) {
+    if (!_controller.hasClients || _items.isEmpty) {
       return;
     }
     final nextIndex = _currentIndex + 1;
@@ -68,17 +67,17 @@ class _GallerySectionState extends State<GallerySection> {
     return RestaurantInfoBuilder(
       builder: (context, info) {
         _items = GalleryItem.fromSite(info);
+        if (_items.isEmpty) {
+          _currentIndex = 0;
+        } else if (_currentIndex >= _items.length) {
+          _currentIndex = _items.length - 1;
+        } else if (_currentIndex < 0) {
+          _currentIndex = 0;
+        }
         return Column(
           crossAxisAlignment: .stretch,
           spacing: 10.h,
           children: [
-            Text(
-              'معرض الصور',
-              style: context.textTheme.headlineSmall?.copyWith(
-                color: context.colorScheme.brandNavyDeep,
-                fontWeight: .w800,
-              ),
-            ),
             SizedBox(
               height: 220.h,
               child: PageView.builder(

@@ -4,6 +4,7 @@ import 'elzefir.dart';
 import 'config/env_config.dart';
 
 import 'dart:async';
+import 'dart:js_interop';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
@@ -16,6 +17,9 @@ import 'core/di/dependency_injection.dart';
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
+
+@JS('removeSplashFromWeb')
+external void _removeSplashFromWeb();
 
 Future<void> main() async {
   try {
@@ -47,6 +51,15 @@ Future<void> main() async {
       // await SharedPrefHelper.clearAllSecuredData();
     }
     runApp(const Elzefir());
+    if (kIsWeb) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        try {
+          _removeSplashFromWeb();
+        } catch (_) {
+          // الدالة قد تكون غائبة في بناءات قديمة؛ تجاهل بأمان.
+        }
+      });
+    }
     // لا تُؤجّر الواجهة على إعدادات التحليلات؛ تُطبَّق في الخلفية.
     unawaited(getIt<ConsentService>().applyStoredConsent());
     final updateCompleter = Completer();

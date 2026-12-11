@@ -14,6 +14,7 @@ abstract class ProductEntity with _$ProductEntity {
     @Default('') String description,
     @Default('') String price,
     @Default('') String priceUnit,
+    @Default(0) int settlementTime,
     @Default(false) bool isFeatured,
     @Default(false) bool isMostRequested,
     @Default(true) bool available,

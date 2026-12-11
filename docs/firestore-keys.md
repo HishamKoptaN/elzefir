@@ -6,24 +6,25 @@
 
 | المسار | الكاتب | القارئ | الحقول |
 |---|---|---|---|
-| `products/{id}` | الداشبورد | الموقع | `id`, `name`, `title`, `description`, `price`, `priceUnit`, `image`, `category_id`, `isFeatured`, `isMostRequested` |
+| `products/{id}` | الداشبورد | الموقع | `id`, `name`, `title`, `description`, `price`, `priceUnit`, `settlementTime`, `image`, `category_id`, `isFeatured`, `isMostRequested`, `available` |
 | `categories/{id}` | الداشبورد | الموقع | `id`, `name`, `image` |
+| `services/{id}` | الداشبورد | الموقع | `id`, `name`, `title`, `description`, `price`, `priceUnit`, `image`, `available`, `order`, `type` |
 | `settings/working_hours` | الداشبورد | الموقع | `days`, `open`, `close`, `updatedAt` |
 | `settings/general` | الداشبورد | الموقع | مفاتيح المحتوى أدناه |
 | `stats/visitors` | الموقع | الداشبورد | `firstSeenAt`, `lastSeenAt`, `visits` |
 | `visitors/{id}` | الموقع | الداشبورد | `firstSeenAt`, `lastSeenAt`, `visits` |
 
-`priceUnit` الفارغ يعني «كجم».
+`priceUnit` الفارغ يعني «كجم». `settlementTime` بالدقائق، و`0` أو غيابه يعني عدم عرض شارة المدة. `available=false` يخفي المنتج من المنيو والمنتجات المميزة.
 
 ### قسم تسوية السمك الخارجي
-المنتجات ذات `category_id = 4` (`categories/4` = «تسوية السمك الخارجي») تظهر في قسم مستقل أسفل منيو الأسعار عبر `SettlementSection`. أُضيفت الأسعار من صورة المنيو (50 / 60 / 60 / 70)، وعنوان القسم من `settings/general` → `settlement_title`. تم تحديث أسعار 36 منتجاً مطابقاً للمنيو في 2026-11-29.
+يقرأ `SettlementSection` مجموعة `services` حياً عبر `StreamBuilder`. `order` تصاعدياً وتقبل أرقاماً أو نصوصاً صحيحة والقيمة `0` الافتراضية، و`available=false` يخفي الخدمة. يعرض الاسم والوصف والسعر، وزر واتساب لكل خدمة يرسل `name`, `description`, `price`, `priceUnit`, `type`. `categories/4` والمنتجات `44–47` عناصر قديمة معطّلة. عنوان القسم وملاحظة السعر ونص واتساب من `settings/general` → `settlement_title`, `settlement_price_note`, `settlement_whatsapp_message`.
 
-## مفاتيح `settings/general` (77 مفتاحاً)
+## مفاتيح `settings/general` (93 مفتاحاً)
 
 كل مفتاح أدناه مكتوب في الداشبورد ويُقرأ في الموقع. القيمة الافتراضية في الداشبورد مطابقة لافتراض الموقع، فحفظ أي حقل لا يغيّر الحقول الأخرى.
 
 ### الهيرو والواجهة
-`hero_eyebrow_brand`، `hero_eyebrow_tagline`، `hero_headline_1`، `hero_headline_2`، `hero_headline_3`، `hero_cta_order`، `hero_cta_explore`، `hero_image_url`، `featured_title`، `featured_subtitle`، `chef_badge`، `prices_title`، `settlement_title`، `settlement_price_note`.
+`hero_eyebrow_brand`، `hero_eyebrow_tagline`، `hero_headline_1`، `hero_headline_2`، `hero_headline_3`، `hero_cta_order`، `hero_cta_explore`، `hero_order_whatsapp_message`، `hero_image_url`، `featured_title`، `featured_subtitle`، `chef_badge`، `prices_title`، `settlement_title`، `settlement_price_note`.
 
 ### من نحن
 `about_title`، `about_body`، `about_feature_1..3`، `about_page_badge`، `about_page_title`، `about_page_subtitle`، `about_page_intro`، `about_sections_json`، `about_features_json`، `about_features_title`، `about_cta_title`، `about_cta_subtitle`، `about_cta_phone`.
@@ -41,7 +42,11 @@
 `nav_home`، `nav_gallery`، `nav_products`، `nav_prices`، `nav_about`، `nav_contact`، `nav_orders`، `section_order_json`.
 
 ### بطاقة عرض اليوم
-`offer_badge`، `offer_savings`، `offer_title`، `offer_description`، `offer_price`، `offer_before_price`، `offer_cta`، `offer_call_label`، `offer_image`، `offer_feature_1..3`.
+`offer_badge`، `offer_savings`، `offer_title`، `offer_description`، `offer_price`، `offer_before_price`، `offer_cta`، `offer_call_label`، `offer_whatsapp_message`، `offer_image`، `offer_feature_1..3`.
+
+### قوالب واتساب الطلب
+`cart_whatsapp_header`، `cart_whatsapp_item_count` (`{count}`)، `cart_whatsapp_item` (`{quantity}`, `{name}`, `{price_suffix}`)، `cart_whatsapp_item_price` (`{price}`)، `cart_whatsapp_requested_pickup` (`{datetime}`)، `cart_whatsapp_price_note`.
+قالب `settlement_whatsapp_message` يدعم `{name}`, `{description}`, `{price}`, `{priceUnit}`, `{type}`؛ `offer_whatsapp_message` يدعم `{offer_title}`.
 
 ## صيغ الحقول المنظّمة (JSON)
 
@@ -49,7 +54,7 @@
 |---|---|
 | `about_sections_json`, `privacy_sections_json`, `terms_sections_json` | `[{id?, title, paragraphs: [..], bullets: [..], linkUrl?, linkLabel?}]` — `id` يُستخدم في «من نحن» بالقيم `mission / services / menu / quality` |
 | `about_features_json` | `[{title, description}]` |
-| `gallery_items_json` | `[{image, title, caption}]` |
+| `gallery_items_json` | `[{image, title}]`; حقول `caption` القديمة يتم تجاهلها |
 | `cooking_methods_json` | `[{id, title, priceText, cost, badge, description}]` — `badge` تُعرض شارة «الأكثر طلباً 🔥» |
 | `addons_json` | `[{id, title, subtitle, cost}]` |
 | `section_order_json` | معرّفات مفصولة بفاصلة أو سطر جديد: `hero / gallery / products / prices / about / contact` |

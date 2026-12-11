@@ -1,0 +1,104 @@
+import 'package:elzefir/features/home/present/widgets/products/card/whatsapp_order/whatsapp_order_dialog.dart';
+import 'package:elzefir/features/home/present/widgets/products/card/whatsapp_order/whatsapp_order_options.dart';
+import 'package:elzefir/features/home/present/widgets/products/card/whatsapp_order/whatsapp_order_quantity.dart';
+import 'package:elzefir/features/products/domain/entities/product_entity.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  group('WhatsAppOrderQuantity', () {
+    test('defaults include eighth, half, one, two kilos', () {
+      final defaults = WhatsAppOrderQuantity.defaults;
+      expect(defaults.map((q) => q.label).toList(), [
+        'ثمن كيلو',
+        'نص كيلو',
+        'كيلو',
+        'اتنين كيلو',
+      ]);
+      expect(defaults.map((q) => q.kilograms).toList(), [0.125, 0.5, 1, 2]);
+    });
+
+    test('parse reads dashboard lines and ignores invalid ones', () {
+      final parsed = WhatsAppOrderQuantity.parse(
+        'ربع كيلو | 0.25\nسطر غلط\nكيلو | 1\nنص كيلو | abc\n | 3',
+      );
+      expect(parsed.map((q) => q.label).toList(), ['ربع كيلو', 'كيلو']);
+      expect(parsed.map((q) => q.kilograms).toList(), [0.25, 1]);
+    });
+
+    test('parse falls back to defaults when setting is empty', () {
+      expect(WhatsAppOrderQuantity.parse(''), WhatsAppOrderQuantity.defaults);
+    });
+
+    test('message contains product, quantity, rating and suggestions', () {
+      final message = buildWhatsAppOrderMessage(
+        productName: '  سلمون  ',
+        quantityLabel: 'نص كيلو',
+      );
+      expect(message, contains('المنتج: سلمون'));
+      expect(message, contains('الكمية: نص كيلو'));
+      expect(message, contains('ايه تقييمك؟'));
+      expect(message, contains('وهل عندك اقتراحات؟'));
+    });
+  });
+
+  group('quantityOptionsFor', () {
+    test('weight products use the dashboard weights', () {
+      final options = quantityOptionsFor(
+        const ProductEntity(name: 'سلمون', priceUnit: 'كجم'),
+        'ربع كيلو | 0.25',
+      );
+      expect(options.single.label, 'ربع كيلو');
+    });
+
+    test('plate products count by unit instead of weights', () {
+      final options = quantityOptionsFor(
+        const ProductEntity(name: 'طبق مشكل', priceUnit: 'طبق'),
+        'نص كيلو | 0.5',
+      );
+      expect(options.first.label, '1 × طبق');
+      expect(options.every((option) => !option.isWeight), isTrue);
+    });
+  });
+
+  testWidgets('dialog returns chosen quantity on confirm', (tester) async {
+    WhatsAppOrderQuantity? result;
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(360, 690),
+        builder: (context, _) {
+          return MaterialApp(
+            home: Scaffold(
+              body: Builder(
+                builder: (context) {
+                  return ElevatedButton(
+                    onPressed: () async {
+                      result = await WhatsAppOrderDialog.show(
+                        context,
+                        options: WhatsAppOrderQuantity.defaults,
+                      );
+                    },
+                    child: const Text('open'),
+                  );
+                },
+              ),
+            ),
+          );
+        },
+      ),
+    );
+
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    expect(find.text('الطلب عبر واتساب'), findsOneWidget);
+
+    await tester.tap(find.text('اتنين كيلو'));
+    await tester.pump();
+    await tester.tap(find.text('تأكيد وإرسال'));
+    await tester.pumpAndSettle();
+
+    expect(result?.label, 'اتنين كيلو');
+    expect(result?.kilograms, 2);
+  });
+}

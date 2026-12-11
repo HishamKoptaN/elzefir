@@ -73,11 +73,6 @@ class _HomeViewState extends State<HomeView> {
         key: ordersKey,
       ),
       .new(
-        label: info.text('nav_about', 'من نحن'),
-        icon: FontAwesomeIcons.bookOpen,
-        key: aboutKey,
-      ),
-      .new(
         label: info.text('nav_reviews', 'آراء العملاء'),
         icon: FontAwesomeIcons.commentDots,
         key: reviewsKey,
@@ -113,14 +108,13 @@ class _HomeViewState extends State<HomeView> {
             productsKey: productsKey,
             pricesKey: pricesKey,
             ordersKey: ordersKey,
-            aboutKey: aboutKey,
             reviewsKey: reviewsKey,
             contactKey: contactKey,
             onProcudcts: () {
               scrollToSection(productsKey);
             },
             onAbout: () {
-              scrollToSection(aboutKey);
+              scrollToSection(productsKey);
             },
             onContact: () {
               scrollToSection(contactKey);
