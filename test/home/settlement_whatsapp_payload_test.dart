@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:elzefir/features/home/present/widgets/products/settlement_section.dart';
-import 'package:elzefir/features/home/present/widgets/products/settlement_whatsapp.dart';
 import 'package:elzefir/features/home/present/widgets/site_text/site_text_cache.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
