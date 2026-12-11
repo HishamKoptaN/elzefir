@@ -9,6 +9,7 @@ import '../../../products/domain/entities/product_entity.dart';
 import '../dish_options.dart';
 import '../dish_order.dart';
 import '../dish_option_models.dart';
+import 'widgets/dish_cart_button.dart';
 import 'widgets/dish_details_nutrient_chip.dart';
 import 'widgets/dish_details_section_container.dart';
 import 'widgets/dish_details_weight_preset.dart';
@@ -120,6 +121,18 @@ class _DishDetailsViewState extends State<DishDetailsView>
     for (final addon in _addons)
       if (selectedAddons[addon.id] ?? false) addon.title,
   ];
+
+  /// المنتج الذي يذهب للسلة؛ صفحة العرض التجريبية لها منتج بديل.
+  ProductEntity get _cartProduct {
+    final product = widget.product;
+    if (product != null) return product;
+    return ProductEntity(
+      id: 'demo-dish',
+      name: _productTitle,
+      price: baseUnitPrice.toStringAsFixed(0),
+      priceUnit: _priceUnit,
+    );
+  }
 
   String get _productTitle {
     final product = widget.product;
@@ -627,7 +640,9 @@ class _DishDetailsViewState extends State<DishDetailsView>
                       ),
                     ],
                   ),
-                  SizedBox(width: 12.w),
+                  SizedBox(width: 8.w),
+                  DishCartButton(product: _cartProduct),
+                  SizedBox(width: 8.w),
                   Expanded(
                     child: FilledButton.icon(
                       onPressed: () {
