@@ -9,6 +9,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'pickup_fixture.dart';
+
 void main() {
   testWidgets('CartPanel sends the actual rendered whatsapp payload', (
     tester,
@@ -24,9 +26,10 @@ void main() {
     Uri? launchedUri;
     LaunchMode? launchedMode;
     const product = ProductEntity(id: '1', name: 'بوري مشوي', price: '330');
+    final pickup = futurePickup();
     final cart = CartCubit()
       ..addProduct(product)
-      ..setRequestedPickupAt(DateTime(2026, 12, 9, 14, 30));
+      ..setRequestedPickupAt(pickup);
 
     await tester.pumpWidget(
       ScreenUtilInit(
@@ -61,7 +64,10 @@ void main() {
     expect(text, contains('طلب من الداشبورد'));
     expect(text, contains('عدد الأصناف: 1'));
     expect(text, contains('1× بوري مشوي — 330'));
-    expect(text, contains('الموعد المطلوب للاستلام: 2026-12-09 14:30'));
+    expect(
+      text,
+      contains('الموعد المطلوب للاستلام: ${formatRequestedPickupAt(pickup)}'),
+    );
     expect(
       text,
       contains('السعر تقديري، يرجى تأكيد السعر وساعات العمل قبل التجهيز.'),
