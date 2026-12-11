@@ -33,7 +33,7 @@ class OfferWidget extends StatelessWidget {
           textDirection: .rtl,
           children: [
             CustomImage(
-              image: info.offerImage ?? Assets.images.offer.path,
+              image: info.offerImage ?? Assets.images.offerJpg.path,
               fit: .cover,
             ),
             DecoratedBox(

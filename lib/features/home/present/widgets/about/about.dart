@@ -52,7 +52,7 @@ class _ImageSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const CustomImage(
-      image: 'assets/images/about.png',
+      image: 'assets/images/about.jpg',
       aspectRatio: 1.6,
       borderRadius: BorderRadius.all(Radius.circular(20)),
     );

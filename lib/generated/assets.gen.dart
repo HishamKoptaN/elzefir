@@ -24,8 +24,8 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
-  /// File path: assets/images/about.png
-  AssetGenImage get aboutPng => const AssetGenImage('assets/images/about.png');
+  /// File path: assets/images/about.jpg
+  AssetGenImage get aboutJpg => const AssetGenImage('assets/images/about.jpg');
 
   /// File path: assets/images/about.svg
   String get aboutSvg => 'assets/images/about.svg';
@@ -58,12 +58,12 @@ class $AssetsImagesGen {
   AssetGenImage get landingFoodTajine =>
       const AssetGenImage('assets/images/landing_food_tajine.jpg');
 
-  /// File path: assets/images/offer.png
-  AssetGenImage get offer => const AssetGenImage('assets/images/offer.png');
+  /// File path: assets/images/offer.jpg
+  AssetGenImage get offerJpg => const AssetGenImage('assets/images/offer.jpg');
 
   /// List of all assets
   List<dynamic> get values => [
-    aboutPng,
+    aboutJpg,
     aboutSvg,
     galleryCleanliness,
     galleryExperience10y,
@@ -72,7 +72,7 @@ class $AssetsImagesGen {
     landingFoodPlatter,
     landingFoodSeabass,
     landingFoodTajine,
-    offer,
+    offerJpg,
   ];
 }
 
