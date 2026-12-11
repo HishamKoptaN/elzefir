@@ -146,11 +146,23 @@ String _serviceText(Map<String, dynamic> service, String key) {
   return value?.toString().trim() ?? '';
 }
 
+/// يضمّ معرّف المستند كمرجع احتياطي حين لا يحمل المستند حقل `id`.
+Map<String, dynamic> serviceWithDocumentId(
+  String documentId,
+  Map<String, dynamic> data,
+) {
+  return {'id': documentId, ...data};
+}
+
 Stream<List<Map<String, dynamic>>> _firestoreServicesStream() {
   return FirebaseFirestore.instance
       .collection('services')
       .snapshots()
-      .map((snapshot) => snapshot.docs.map((doc) => doc.data()).toList());
+      .map(
+        (snapshot) => snapshot.docs
+            .map((doc) => serviceWithDocumentId(doc.id, doc.data()))
+            .toList(),
+      );
 }
 
 List<Map<String, dynamic>> visibleSettlementServices(
