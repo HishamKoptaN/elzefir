@@ -88,4 +88,5 @@ class _SettlementSectionState extends State<SettlementSection> {
       },
     );
   }
+
 }

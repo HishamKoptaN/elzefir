@@ -11,6 +11,16 @@ class WhatsAppOrderQuantity {
   /// هل الخيار وزن حقيقي يمكن ضرب سعر الكيلو فيه؟
   bool get isWeight => kilograms > 0;
 
+  @override
+  bool operator ==(Object other) {
+    return other is WhatsAppOrderQuantity &&
+        other.label == label &&
+        other.kilograms == kilograms;
+  }
+
+  @override
+  int get hashCode => Object.hash(label, kilograms);
+
   /// القيم الافتراضية عند عدم ضبط الكميات من الداشبورد.
   static const defaults = <WhatsAppOrderQuantity>[
     WhatsAppOrderQuantity(label: 'ثمن كيلو', kilograms: 0.125),
@@ -27,11 +37,26 @@ class WhatsAppOrderQuantity {
       final parts = line.split('|');
       if (parts.length < 2) continue;
       final label = parts[0].trim();
-      final kilograms = double.tryParse(parts[1].trim());
+      final kilograms = _parseKilograms(parts[1]);
       if (label.isEmpty || kilograms == null || kilograms <= 0) continue;
+      if (items.any((item) => item.label == label)) continue;
       items.add(WhatsAppOrderQuantity(label: label, kilograms: kilograms));
     }
     return items.isEmpty ? defaults : items;
+  }
+
+  /// يقبل الأرقام العربية (٠-٩) والفاصلة العشرية العربية (٫) أو (,).
+  static double? _parseKilograms(String raw) {
+    final normalized = raw
+        .trim()
+        .replaceAllMapped(
+          RegExp('[٠-٩]'),
+          (match) => '${match[0]!.codeUnitAt(0) - 0x0660}',
+        )
+        .replaceAll('٫', '.')
+        .replaceAll('،', '.')
+        .replaceAll(',', '.');
+    return double.tryParse(normalized);
   }
 }
 

@@ -61,6 +61,7 @@ class _WhatsAppOrderDialogState extends State<WhatsAppOrderDialog> {
                   ChoiceChip(
                     label: Text(quantity.label),
                     selected: _selected == quantity,
+                    showCheckmark: false,
                     onSelected: (_) {
                       setState(() {
                         _selected = quantity;
