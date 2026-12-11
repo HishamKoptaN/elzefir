@@ -129,37 +129,38 @@
   </script>
 
   <style id="splash-screen-style">
-    html { height: 100%; }
+    html {
+      height: 100%
+    }
+
     body {
       margin: 0;
       min-height: 100%;
-      background: #F7EFDF;
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      color: #001629;
+      background-color: #F7EFDF;
+      background-size: 100% 100%;
     }
-    #splash-branding {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      background: #F7EFDF;
+
+    .center {
+      margin: 0;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      -ms-transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%);
     }
-    #splash-branding img {
-      width: min(42vw, 190px);
+
+    #splash img {
+      width: min(48vh, 380px);
+      max-width: 76vw;
       height: auto;
-      object-fit: contain;
     }
-    #splash-branding .brand-name {
-      font-size: clamp(20px, 5vw, 28px);
-      font-weight: 800;
-      color: #001629;
-      letter-spacing: -0.2px;
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #F7EFDF;
+      }
     }
-</style>
+  </style>
 
   <script id="splash-screen-script">
     function removeSplashFromWeb() {
@@ -174,13 +175,11 @@
 </head>
 
 <body>
-  <div id="splash-branding" aria-label="مطعم أسماك الزفر">
-    <img src="splash/img/light-1x.png" alt="شعار مطعم أسماك الزفر">
-    <div class="brand-name">مطعم أسماك الزفر</div>
-  </div>
-
-  <!-- Legacy splash id kept for Flutter bootstrap compatibility -->
-  <picture id="splash" style="display:none"></picture>
+  <picture id="splash">
+    <source srcset="splash/img/light-1x.png 1x, splash/img/light-2x.png 2x, splash/img/light-3x.png 3x, splash/img/light-4x.png 4x" media="(prefers-color-scheme: light)">
+    <source srcset="splash/img/dark-1x.png 1x, splash/img/dark-2x.png 2x, splash/img/dark-3x.png 3x, splash/img/dark-4x.png 4x" media="(prefers-color-scheme: dark)">
+    <img class="center" aria-hidden="true" src="splash/img/light-1x.png" alt="">
+  </picture>
 
   <script>
     if ('serviceWorker' in navigator) {
