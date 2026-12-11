@@ -25,6 +25,9 @@ _ProductModel _$ProductModelFromJson(Map<String, dynamic> json) =>
       cookingMethods: (json['cookingMethods'] as List<dynamic>?)
           ?.map((e) => CookingMethodModel.fromJson(e as Map<String, dynamic>))
           .toList(),
+      availableWeights: (json['availableWeights'] as List<dynamic>?)
+          ?.map((e) => (e as num).toDouble())
+          .toList(),
     );
 
 Map<String, dynamic> _$ProductModelToJson(_ProductModel instance) =>
@@ -42,6 +45,7 @@ Map<String, dynamic> _$ProductModelToJson(_ProductModel instance) =>
       'available': instance.available,
       'category': instance.category,
       'cookingMethods': instance.cookingMethods,
+      'availableWeights': instance.availableWeights,
     };
 
 _CookingMethodModel _$CookingMethodModelFromJson(Map<String, dynamic> json) =>

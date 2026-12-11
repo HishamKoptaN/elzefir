@@ -24,6 +24,7 @@ extension ProductModelMapper on ProductModel {
       category: category?.toEntity() ?? CategoryEntity(),
       cookingMethods:
           cookingMethods?.map((e) => e.toEntity()).toList() ?? const [],
+      availableWeights: availableWeights ?? const [],
     );
   }
 }
