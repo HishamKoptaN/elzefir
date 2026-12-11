@@ -21,6 +21,8 @@ abstract class ProductEntity with _$ProductEntity {
     @Default('') String image,
     @Default(CategoryEntity()) CategoryEntity category,
     @Default(<CookingMethodEntity>[]) List<CookingMethodEntity> cookingMethods,
+    /// الأوزان المتاحة للطلب (كجم)؛ الفراغ يعني كل الأوزان المعتادة.
+    @Default(<double>[]) List<double> availableWeights,
   }) = _ProductEntity;
 
   /// وحدة البيع الظاهرة للمستخدم (كجم / طبق / قطعة).
