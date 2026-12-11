@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../utils/cloudinary_image_url.dart';
 import '../utils/extensions/responsive_icon_extension.dart';
 import '../utils/extensions/theme_ext.dart';
 
@@ -32,9 +32,14 @@ class CustomImage extends StatelessWidget {
         final cacheWidth = _memCacheWidth(context, constraints.maxWidth);
         final Widget imageWidget = _isNetwork
             ? CachedNetworkImage(
-                imageUrl: image,
+                // Cloudinary يقدّم نسخة WebP مضغوطة بالعرض المطلوب.
+                imageUrl: optimizedCloudinaryImageUrl(image, cacheWidth),
                 fit: fit,
                 memCacheWidth: cacheWidth,
+                // لا نخزن الصور الأصلية كاملة على القرص: نحدّها بعرض العرض.
+                maxWidthDiskCache: cacheWidth,
+                fadeInDuration: const Duration(milliseconds: 200),
+                fadeOutDuration: const Duration(milliseconds: 100),
                 placeholder: (_, _) {
                   return _placeholder(context);
                 },
@@ -45,6 +50,7 @@ class CustomImage extends StatelessWidget {
             : Image.asset(
                 image,
                 fit: fit,
+                cacheWidth: cacheWidth,
                 errorBuilder: (_, _, _) {
                   return _errorWidget(context);
                 },
@@ -69,16 +75,10 @@ class CustomImage extends StatelessWidget {
     return (maxWidth * pixelRatio).round();
   }
 
+  /// خلفية ثابتة بدل مؤشر متحرك: كل كارت كان يعيد الرسم باستمرار أثناء التحميل.
   Widget _placeholder(BuildContext context) {
     return Container(
-      color:
-          backgroundColor ?? context.colorScheme.surfaceContainerLowest,
-      alignment: Alignment.center,
-      child: SizedBox(
-        height: 22.h,
-        width: 22.w,
-        child: const CircularProgressIndicator(strokeWidth: 2),
-      ),
+      color: backgroundColor ?? context.colorScheme.surfaceContainerLowest,
     );
   }
 
