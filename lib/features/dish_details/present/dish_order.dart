@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../home/present/widgets/products/card/whatsapp_order/whatsapp_order_dialog.dart';
+import '../../home/present/widgets/products/card/whatsapp_order/whatsapp_order_options.dart';
 import '../../home/present/widgets/products/card/whatsapp_order/whatsapp_order_quantity.dart';
 import '../../home/present/widgets/site_text/site_text_cache.dart';
 
@@ -43,7 +44,12 @@ Future<void> openDishWhatsAppOrder({
   required List<String> addons,
   required double total,
 }) async {
-  final quantity = await WhatsAppOrderDialog.show(context);
+  final quantity = await WhatsAppOrderDialog.show(
+    context,
+    options: WhatsAppOrderQuantity.parse(
+      SiteTextCache.cachedValue(whatsAppQuantitiesSettingKey, ''),
+    ),
+  );
   if (quantity == null || !context.mounted) return;
   final message = buildDishOrderMessage(
     productName: productName,

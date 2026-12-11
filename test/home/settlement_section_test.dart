@@ -43,6 +43,12 @@ void main() {
     },
   );
 
+  test('serviceWithDocumentId keeps stored id and fills the missing one', () {
+    expect(serviceWithDocumentId('doc1', {'id': 'stored'})['id'], 'stored');
+    expect(serviceWithDocumentId('doc1', {'name': 'x'})['id'], 'doc1');
+    expect(serviceWithDocumentId('doc1', {'name': 'x'})['name'], 'x');
+  });
+
   testWidgets('SettlementSection renders live service updates', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final controller = StreamController<List<Map<String, dynamic>>>();

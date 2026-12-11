@@ -8,14 +8,20 @@ import 'whatsapp_order_quantity.dart';
 
 /// ديالوج اختيار كمية المنتج قبل فتح واتساب.
 class WhatsAppOrderDialog extends StatefulWidget {
-  const WhatsAppOrderDialog({super.key});
+  const WhatsAppOrderDialog({super.key, required this.options});
+
+  /// الخيارات المناسبة لوحدة بيع المنتج.
+  final List<WhatsAppOrderQuantity> options;
 
   /// يفتح الديالوج ويعيد الكمية المختارة، أو `null` عند الإلغاء.
-  static Future<WhatsAppOrderQuantity?> show(BuildContext context) {
+  static Future<WhatsAppOrderQuantity?> show(
+    BuildContext context, {
+    required List<WhatsAppOrderQuantity> options,
+  }) {
     return showDialog<WhatsAppOrderQuantity>(
       context: context,
       builder: (_) {
-        return const WhatsAppOrderDialog();
+        return WhatsAppOrderDialog(options: options);
       },
     );
   }
@@ -27,7 +33,7 @@ class WhatsAppOrderDialog extends StatefulWidget {
 }
 
 class _WhatsAppOrderDialogState extends State<WhatsAppOrderDialog> {
-  WhatsAppOrderQuantity _selected = WhatsAppOrderQuantity.presets.first;
+  late WhatsAppOrderQuantity _selected = widget.options.first;
 
   @override
   Widget build(BuildContext context) {
@@ -51,10 +57,11 @@ class _WhatsAppOrderDialogState extends State<WhatsAppOrderDialog> {
               spacing: 8.w,
               runSpacing: 8.h,
               children: [
-                for (final quantity in WhatsAppOrderQuantity.presets)
+                for (final quantity in widget.options)
                   ChoiceChip(
                     label: Text(quantity.label),
                     selected: _selected == quantity,
+                    showCheckmark: false,
                     onSelected: (_) {
                       setState(() {
                         _selected = quantity;

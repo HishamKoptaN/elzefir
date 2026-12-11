@@ -1,31 +1,74 @@
 /// خيار كمية منتج جاهز لطلبه عبر واتساب.
 class WhatsAppOrderQuantity {
-  const WhatsAppOrderQuantity({required this.label, required this.kilograms});
+  const WhatsAppOrderQuantity({required this.label, this.kilograms = 0});
 
   /// النص الظاهر للعميل والمُرسل في رسالة واتساب.
   final String label;
 
-  /// الكمية بالكيلوجرام، للاستخدام الدقيق داخل التطبيق.
+  /// الكمية بالكيلوجرام، وصفر للوحدات التي لا تُوزن (طبق / قطعة).
   final double kilograms;
 
-  /// خيارات الكمية المعتمدة للطلب عبر واتساب.
-  static const presets = <WhatsAppOrderQuantity>[
+  /// هل الخيار وزن حقيقي يمكن ضرب سعر الكيلو فيه؟
+  bool get isWeight => kilograms > 0;
+
+  @override
+  bool operator ==(Object other) {
+    return other is WhatsAppOrderQuantity &&
+        other.label == label &&
+        other.kilograms == kilograms;
+  }
+
+  @override
+  int get hashCode => Object.hash(label, kilograms);
+
+  /// القيم الافتراضية عند عدم ضبط الكميات من الداشبورد.
+  static const defaults = <WhatsAppOrderQuantity>[
     WhatsAppOrderQuantity(label: 'ثمن كيلو', kilograms: 0.125),
     WhatsAppOrderQuantity(label: 'نص كيلو', kilograms: 0.5),
     WhatsAppOrderQuantity(label: 'كيلو', kilograms: 1),
     WhatsAppOrderQuantity(label: 'اتنين كيلو', kilograms: 2),
   ];
+
+  /// يقرأ إعداد الداشبورد: سطر لكل كمية بالصيغة `العنوان | الوزن بالكيلو`.
+  /// الأسطر غير الصالحة تُتجاهل، وعند عدم وجود سطر صالح تُستخدم الافتراضية.
+  static List<WhatsAppOrderQuantity> parse(String raw) {
+    final items = <WhatsAppOrderQuantity>[];
+    for (final line in raw.split('\n')) {
+      final parts = line.split('|');
+      if (parts.length < 2) continue;
+      final label = parts[0].trim();
+      final kilograms = _parseKilograms(parts[1]);
+      if (label.isEmpty || kilograms == null || kilograms <= 0) continue;
+      if (items.any((item) => item.label == label)) continue;
+      items.add(WhatsAppOrderQuantity(label: label, kilograms: kilograms));
+    }
+    return items.isEmpty ? defaults : items;
+  }
+
+  /// يقبل الأرقام العربية (٠-٩) والفاصلة العشرية العربية (٫) أو (,).
+  static double? _parseKilograms(String raw) {
+    final normalized = raw
+        .trim()
+        .replaceAllMapped(
+          RegExp('[٠-٩]'),
+          (match) => '${match[0]!.codeUnitAt(0) - 0x0660}',
+        )
+        .replaceAll('٫', '.')
+        .replaceAll('،', '.')
+        .replaceAll(',', '.');
+    return double.tryParse(normalized);
+  }
 }
 
 /// يبني رسالة الطلب المُرسلة إلى رقم المطعم عبر واتساب.
 String buildWhatsAppOrderMessage({
   required String productName,
-  required WhatsAppOrderQuantity quantity,
+  required String quantityLabel,
 }) {
   return [
     'طلب منتج من مطعم أسماك الزفر:',
     'المنتج: ${productName.trim()}',
-    'الكمية: ${quantity.label}',
+    'الكمية: $quantityLabel',
     '',
     'ايه تقييمك؟',
     'وهل عندك اقتراحات؟',
