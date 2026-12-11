@@ -57,6 +57,10 @@ class WhatsAppOrderButton extends StatelessWidget {
     final message = buildWhatsAppOrderMessage(
       productName: _productName,
       quantityLabel: quantity.label,
+      template: SiteTextCache.cachedValue(
+        productOrderWhatsAppMessageKey,
+        productOrderWhatsAppMessageTemplate,
+      ),
     );
 
     try {

@@ -1,3 +1,17 @@
+import 'package:elzefir/core/utils/whatsapp_template.dart';
+
+/// مفتاح إعداد الداشبورد لنص رسالة طلب المنتج عبر واتساب.
+const productOrderWhatsAppMessageKey = 'product_order_whatsapp_message';
+
+/// القالب الافتراضي عند عدم ضبط الرسالة من الداشبورد.
+const productOrderWhatsAppMessageTemplate =
+    'طلب منتج من مطعم أسماك الزفر:\n'
+    'المنتج: {product}\n'
+    'الكمية: {quantity}\n'
+    '\n'
+    'ايه تقييمك؟\n'
+    'وهل عندك اقتراحات؟';
+
 /// خيار كمية منتج جاهز لطلبه عبر واتساب.
 class WhatsAppOrderQuantity {
   const WhatsAppOrderQuantity({required this.label, this.kilograms = 0});
@@ -60,17 +74,14 @@ class WhatsAppOrderQuantity {
   }
 }
 
-/// يبني رسالة الطلب المُرسلة إلى رقم المطعم عبر واتساب.
+/// يبني رسالة الطلب من قالب الداشبورد مع تعويض اسم المنتج والكمية.
 String buildWhatsAppOrderMessage({
   required String productName,
   required String quantityLabel,
+  String template = productOrderWhatsAppMessageTemplate,
 }) {
-  return [
-    'طلب منتج من مطعم أسماك الزفر:',
-    'المنتج: ${productName.trim()}',
-    'الكمية: $quantityLabel',
-    '',
-    'ايه تقييمك؟',
-    'وهل عندك اقتراحات؟',
-  ].join('\n');
+  return renderWhatsAppTemplate(template, {
+    'product': productName.trim(),
+    'quantity': quantityLabel,
+  });
 }
