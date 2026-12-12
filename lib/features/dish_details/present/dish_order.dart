@@ -43,11 +43,15 @@ Future<void> openDishWhatsAppOrder({
   required String spice,
   required List<String> addons,
   required double total,
+  List<double> availableWeights = const [],
 }) async {
   final quantity = await WhatsAppOrderDialog.show(
     context,
-    options: WhatsAppOrderQuantity.parse(
-      SiteTextCache.cachedValue(whatsAppQuantitiesSettingKey, ''),
+    options: filterWeightOptions(
+      WhatsAppOrderQuantity.parse(
+        SiteTextCache.cachedValue(whatsAppQuantitiesSettingKey, ''),
+      ),
+      availableWeights,
     ),
   );
   if (quantity == null || !context.mounted) return;

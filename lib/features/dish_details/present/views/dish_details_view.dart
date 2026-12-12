@@ -655,6 +655,8 @@ class _DishDetailsViewState extends State<DishDetailsView>
                           spice: _spiceLabel,
                           addons: _selectedAddonTitles,
                           total: total,
+                          availableWeights:
+                              widget.product?.availableWeights ?? const [],
                         );
                       },
                       icon: const Icon(Icons.chat, size: 16),
