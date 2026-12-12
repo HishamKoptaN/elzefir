@@ -12,9 +12,13 @@ void main() {
     await tester.pumpWidget(const _HeroHarness());
 
     final image = tester.widget<Image>(find.byType(Image));
-    expect(image.image, isA<AssetImage>());
+    // cacheWidth يغلّف مزوّد الصورة بـ ResizeImage لتقليل الذاكرة.
+    final provider = image.image is ResizeImage
+        ? (image.image as ResizeImage).imageProvider
+        : image.image;
+    expect(provider, isA<AssetImage>());
     expect(
-      (image.image as AssetImage).assetName,
+      (provider as AssetImage).assetName,
       Assets.images.landingFoodSeabass.path,
     );
     expect(image.fit, BoxFit.cover);

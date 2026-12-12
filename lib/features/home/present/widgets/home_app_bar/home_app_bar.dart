@@ -38,7 +38,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
               child: Opacity(
                 opacity: 0.18,
                 child: CustomImage(
-                  image: Assets.images.aboutPng.path,
+                  image: Assets.images.aboutJpg.path,
                   fit: .cover,
                   borderRadius: .zero,
                 ),
