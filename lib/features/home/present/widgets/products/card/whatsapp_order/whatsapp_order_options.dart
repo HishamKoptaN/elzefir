@@ -15,6 +15,23 @@ bool isWeightUnit(String unit) {
       lower.contains('kg');
 }
 
+/// يقصر الأوزان على المسموح للمنتج؛ القائمة الفارغة تعني كل الأوزان.
+List<WhatsAppOrderQuantity> filterWeightOptions(
+  List<WhatsAppOrderQuantity> options,
+  List<double> allowed,
+) {
+  if (allowed.isEmpty) return options;
+  final filtered = options
+      .where(
+        (option) => allowed.any(
+          (weight) => (weight - option.kilograms).abs() < 0.001,
+        ),
+      )
+      .toList();
+  // إعداد خاطئ أو وزن غير معروف لا يجب أن يترك المنتج بلا خيارات.
+  return filtered.isEmpty ? options : filtered;
+}
+
 /// خيارات الكمية المناسبة لوحدة بيع المنتج:
 /// أوزان يتحكم فيها الداشبورد للكيلو، وعدّ بسيط لبقية الوحدات (طبق / قطعة).
 List<WhatsAppOrderQuantity> quantityOptionsFor(
@@ -23,18 +40,10 @@ List<WhatsAppOrderQuantity> quantityOptionsFor(
 ) {
   final unit = product.priceUnitLabel;
   if (isWeightUnit(unit)) {
-    final options = WhatsAppOrderQuantity.parse(rawSetting);
-    final allowed = product.availableWeights;
-    if (allowed.isEmpty) return options;
-    final filtered = options
-        .where(
-          (option) => allowed.any(
-            (weight) => (weight - option.kilograms).abs() < 0.001,
-          ),
-        )
-        .toList();
-    // إعداد خاطئ أو وزن غير معروف لا يجب أن يترك المنتج بلا خيارات.
-    return filtered.isEmpty ? options : filtered;
+    return filterWeightOptions(
+      WhatsAppOrderQuantity.parse(rawSetting),
+      product.availableWeights,
+    );
   }
   return [
     for (final count in const [1, 2, 3, 4])

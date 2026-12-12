@@ -1,4 +1,5 @@
 import 'package:elzefir/features/home/present/widgets/products/card/whatsapp_order/whatsapp_order_options.dart';
+import 'package:elzefir/features/home/present/widgets/products/card/whatsapp_order/whatsapp_order_quantity.dart';
 import 'package:elzefir/features/products/domain/entities/product_entity.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -30,6 +31,14 @@ void main() {
     );
 
     expect(options.length, 4);
+  });
+
+  test('فلترة الخيارات تحترم الأوزان المسموحة', () {
+    final options = WhatsAppOrderQuantity.parse(setting);
+    final filtered = filterWeightOptions(options, [1, 2]);
+
+    expect(filtered.map((option) => option.kilograms), [1, 2]);
+    expect(filterWeightOptions(options, const []), options);
   });
 
   test('لا يؤثر على وحدات الطبق والقطعة', () {
