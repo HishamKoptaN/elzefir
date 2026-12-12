@@ -16,7 +16,7 @@
 
 | المسار | الكاتب | القارئ | الحقول |
 |---|---|---|---|
-| `products/{id}` | الداشبورد | الموقع | `id`, `name`, `title`, `description`, `price`, `priceUnit`, `settlementTime`, `image`, `category_id`, `isFeatured`, `isMostRequested`, `available` |
+| `products/{id}` | الداشبورد | الموقع | `id`, `name`, `title`, `description`, `price`, `priceUnit`, `settlementTime`, `image`, `category_id`, `isFeatured`, `isMostRequested`, `available`, `availableWeights` |
 | `categories/{id}` | الداشبورد | الموقع | `id`, `name`, `image` |
 | `services/{id}` | الداشبورد | الموقع | `id`, `name`, `title`, `description`, `price`, `priceUnit`, `image`, `available`, `order`, `type` |
 | `settings/working_hours` | الداشبورد | الموقع | `days`, `open`, `close`, `updatedAt` |
@@ -24,7 +24,7 @@
 | `stats/visitors` | الموقع | الداشبورد | `firstSeenAt`, `lastSeenAt`, `visits` |
 | `visitors/{id}` | الموقع | الداشبورد | `firstSeenAt`, `lastSeenAt`, `visits` |
 
-`priceUnit` الفارغ يعني «كجم». `settlementTime` بالدقائق، و`0` أو غيابه يعني عدم عرض شارة المدة. `available=false` يخفي المنتج من المنيو والمنتجات المميزة.
+`priceUnit` الفارغ يعني «كجم». `availableWeights` قائمة أوزان الطلب المتاحة لهذا المنتج بالكيلو (مثل `[0.5, 1]`)؛ القائمة الفارغة أو غيابها تعني كل الأوزان. `settlementTime` بالدقائق، و`0` أو غيابه يعني عدم عرض شارة المدة. `available=false` يخفي المنتج من المنيو والمنتجات المميزة.
 
 ### قسم تسوية السمك الخارجي
 يقرأ `SettlementSection` مجموعة `services` حياً عبر `StreamBuilder`. `order` تصاعدياً وتقبل أرقاماً أو نصوصاً صحيحة والقيمة `0` الافتراضية، و`available=false` يخفي الخدمة. يعرض الاسم والوصف والسعر، وزر واتساب لكل خدمة يرسل `name`, `description`, `price`, `priceUnit`, `type`. `categories/4` والمنتجات `44–47` عناصر قديمة معطّلة. عنوان القسم وملاحظة السعر ونص واتساب من `settings/general` → `settlement_title`, `settlement_price_note`, `settlement_whatsapp_message`.
