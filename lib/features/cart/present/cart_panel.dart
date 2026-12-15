@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/utils/extensions/theme_ext.dart';
+import '../../../core/utils/whatsapp_number.dart';
 import '../../home/present/widgets/site_text/site_text.dart';
 import 'cart_cubit.dart';
 
@@ -75,12 +76,13 @@ class CartPanel extends StatelessWidget {
     for (final entry in cartWhatsAppTemplateFallbacks.entries) {
       templates[entry.key] = await siteTextValue(entry.key, entry.value);
     }
+    final number = await siteTextValue('whatsapp_number', defaultWhatsAppNumber);
     if (!context.mounted) return;
 
     final launcher = launchUrlFn ?? launchUrl;
     try {
       final launched = await launcher(
-        cart.whatsAppUriWithTemplates(templates),
+        cart.whatsAppUriWithTemplates(templates, number: number),
         mode: LaunchMode.externalApplication,
       );
       if (!launched && context.mounted) _showLaunchFailure(context);

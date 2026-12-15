@@ -20,6 +20,7 @@ void main() {
     await SiteTextCache.save(const {
       'cart_whatsapp_header': 'طلب من الداشبورد',
       'cart_whatsapp_item_price': ' — {price}',
+      'whatsapp_number': '01012345678',
     });
     await SiteTextCache.load();
 
@@ -57,7 +58,7 @@ void main() {
     expect(launchedUri, isNotNull);
     expect(launchedUri!.scheme, 'https');
     expect(launchedUri!.host, 'wa.me');
-    expect(launchedUri!.path, '/201124497981');
+    expect(launchedUri!.path, '/201012345678');
     expect(launchedMode, LaunchMode.externalApplication);
 
     final text = launchedUri!.queryParameters['text'] ?? '';

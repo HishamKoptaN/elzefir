@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/utils/whatsapp_number.dart';
 import '../../../core/utils/whatsapp_template.dart';
 import '../../products/domain/entities/product_entity.dart';
 
@@ -205,8 +206,11 @@ class CartCubit extends Cubit<List<CartItem>> {
 
   Uri get whatsAppUri => whatsAppUriWithTemplates(const {});
 
-  Uri whatsAppUriWithTemplates(Map<String, String> templates) {
-    return Uri.https('wa.me', '/201124497981', {
+  Uri whatsAppUriWithTemplates(
+    Map<String, String> templates, {
+    String number = defaultWhatsAppNumber,
+  }) {
+    return Uri.https('wa.me', '/${normalizeWhatsAppNumber(number)}', {
       'text': whatsAppMessageWithTemplates(templates),
     });
   }
