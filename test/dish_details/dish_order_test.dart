@@ -37,6 +37,22 @@ void main() {
     expect(message, contains('الإجمالي: 260 ج.م'));
   });
 
+  test('رسالة الطبق تستخدم القالب القادم من لوحة التحكم', () {
+    final message = buildDishOrderMessage(
+      productName: 'سمك بوري بلدي',
+      quantity: WhatsAppOrderQuantity.defaults[2],
+      weightKg: 1.5,
+      cookingMethod: 'مشوي',
+      doneness: 'مظبوطة',
+      spice: 'حار',
+      addons: const [],
+      total: 260,
+      template: 'طلب مخصص {product_name}: {quantity} — {total} ج.م',
+    );
+
+    expect(message, 'طلب مخصص سمك بوري بلدي: كيلو — 260 ج.م');
+  });
+
   test('رسالة الطلب تكتب «بدون» عند غياب الإضافات', () {
     final message = buildDishOrderMessage(
       productName: 'نقل',
