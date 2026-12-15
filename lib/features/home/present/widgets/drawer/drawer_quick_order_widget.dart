@@ -1,19 +1,25 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../../core/utils/extensions/theme_ext.dart';
+import '../../../../../../core/utils/whatsapp_number.dart';
+import '../site_text/site_text.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class DrawerQuickOrderWidget extends StatelessWidget {
-  const DrawerQuickOrderWidget({super.key});
+  const DrawerQuickOrderWidget({super.key, this.launchUrlFn});
+
+  final Future<bool> Function(Uri, {LaunchMode mode})? launchUrlFn;
 
   Future<void> _launch(String url) async {
     final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    final launcher = launchUrlFn ?? launchUrl;
+    if (launchUrlFn == null && !await canLaunchUrl(uri)) {
+      return;
     }
+    await launcher(uri, mode: LaunchMode.externalApplication);
   }
 
   @override
@@ -44,8 +50,12 @@ class DrawerQuickOrderWidget extends StatelessWidget {
           ),
           child: InkWell(
             borderRadius: BorderRadius.circular(16),
-            onTap: () {
-              _launch('https://wa.me/201124497981');
+            onTap: () async {
+              final url = await siteTextValue(
+                'whatsapp_url',
+                'https://wa.me/$defaultWhatsAppNumber',
+              );
+              await _launch(url);
             },
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -71,7 +81,8 @@ class DrawerQuickOrderWidget extends StatelessWidget {
                           ),
                         ),
                         SizedBox(height: 2),
-                        Text(
+                        SiteText(
+                          'whatsapp_label',
                           '01124497981',
                           textDirection: TextDirection.ltr,
                           style: TextStyle(
