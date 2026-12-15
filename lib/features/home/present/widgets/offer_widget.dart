@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/utils/extensions/device_type_extension.dart';
 import '../../../../core/utils/extensions/theme_ext.dart';
+import '../../../../core/utils/whatsapp_number.dart';
 import '../../../../core/utils/whatsapp_template.dart';
 import '../../../../core/widgets/custom_image.dart';
 
@@ -165,11 +166,19 @@ class OfferWidget extends StatelessWidget {
                                 'offer_whatsapp_message',
                                 'مرحباً، أريد طلب {offer_title}',
                               );
-                              final uri = Uri.https('wa.me', '/201124497981', {
-                                'text': renderWhatsAppTemplate(template, {
-                                  'offer_title': info.offerTitle,
-                                }),
-                              });
+                              final number = await siteTextValue(
+                                'whatsapp_number',
+                                defaultWhatsAppNumber,
+                              );
+                              final uri = Uri.https(
+                                'wa.me',
+                                '/${normalizeWhatsAppNumber(number)}',
+                                {
+                                  'text': renderWhatsAppTemplate(template, {
+                                    'offer_title': info.offerTitle,
+                                  }),
+                                },
+                              );
                               final launcher = launchUrlFn ?? launchUrl;
                               await launcher(uri, mode: .externalApplication);
                             },

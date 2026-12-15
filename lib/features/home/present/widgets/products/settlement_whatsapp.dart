@@ -1,3 +1,4 @@
+import '../../../../../core/utils/whatsapp_number.dart';
 import '../../../../../core/utils/whatsapp_template.dart';
 
 const settlementWhatsAppMessageKey = 'settlement_whatsapp_message';
@@ -9,11 +10,15 @@ const settlementWhatsAppMessageTemplate =
     'النوع: {type}';
 
 /// رابط واتساب لطلب خدمة تسوية مع تفاصيلها.
-Uri settlementWhatsAppUri(Map<String, dynamic> service, String template) {
+Uri settlementWhatsAppUri(
+  Map<String, dynamic> service,
+  String template, {
+  String number = defaultWhatsAppNumber,
+}) {
   final name = _serviceText(service, 'name').isEmpty
       ? _serviceText(service, 'title')
       : _serviceText(service, 'name');
-  return Uri.https('wa.me', '/201124497981', {
+  return Uri.https('wa.me', '/${normalizeWhatsAppNumber(number)}', {
     'text': renderWhatsAppTemplate(template, {
       'name': name,
       'description': _serviceText(service, 'description'),

@@ -1,13 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/utils/whatsapp_number.dart';
+import '../../../core/utils/whatsapp_template.dart';
 import '../../home/present/widgets/products/card/whatsapp_order/whatsapp_order_dialog.dart';
 import '../../home/present/widgets/products/card/whatsapp_order/whatsapp_order_options.dart';
 import '../../home/present/widgets/products/card/whatsapp_order/whatsapp_order_quantity.dart';
 import '../../home/present/widgets/site_text/site_text_cache.dart';
 
 /// رقم واتساب المطعم الافتراضي بالصيغة الدولية بدون `+`.
-const dishOrderFallbackNumber = '201124497981';
+const dishOrderFallbackNumber = defaultWhatsAppNumber;
+
+/// مفتاح نص طلب الطبق القابل للتحرير من لوحة التحكم.
+const dishOrderWhatsAppMessageKey = 'dish_order_whatsapp_message';
+
+/// القالب الافتراضي لرسالة طلب الطبق.
+const dishOrderWhatsAppMessageTemplate =
+    'طلب طبق من مطعم أسماك الزفر:\n'
+    'الطبق: {product_name}\n'
+    'الكمية: {quantity}\n'
+    'الوزن: {weight} كجم\n'
+    'طريقة الطهي: {cooking_method}\n'
+    'درجة التسوية: {doneness}\n'
+    'مستوى الشطة: {spice}\n'
+    'الإضافات: {addons}\n'
+    'الإجمالي: {total} ج.م';
 
 /// يبني رسالة طلب الطبق مع كل اختيارات صفحة التفاصيل.
 String buildDishOrderMessage({
@@ -19,18 +36,18 @@ String buildDishOrderMessage({
   required String spice,
   required List<String> addons,
   required double total,
+  String template = dishOrderWhatsAppMessageTemplate,
 }) {
-  return [
-    'طلب طبق من مطعم أسماك الزفر:',
-    'الطبق: ${productName.trim()}',
-    'الكمية: ${quantity.label}',
-    'الوزن: ${weightKg.toStringAsFixed(1)} كجم',
-    'طريقة الطهي: $cookingMethod',
-    'درجة التسوية: $doneness',
-    'مستوى الشطة: $spice',
-    'الإضافات: ${addons.isEmpty ? 'بدون' : addons.join('، ')}',
-    'الإجمالي: ${total.toStringAsFixed(0)} ج.م',
-  ].join('\n');
+  return renderWhatsAppTemplate(template, {
+    'product_name': productName.trim(),
+    'quantity': quantity.label,
+    'weight': weightKg.toStringAsFixed(1),
+    'cooking_method': cookingMethod,
+    'doneness': doneness,
+    'spice': spice,
+    'addons': addons.isEmpty ? 'بدون' : addons.join('، '),
+    'total': total.toStringAsFixed(0),
+  });
 }
 
 /// يفتح اختيار الكمية ثم واتساب برسالة الطلب المجمّعة.
@@ -64,6 +81,10 @@ Future<void> openDishWhatsAppOrder({
     spice: spice,
     addons: addons,
     total: total,
+    template: SiteTextCache.cachedValue(
+      dishOrderWhatsAppMessageKey,
+      dishOrderWhatsAppMessageTemplate,
+    ),
   );
   try {
     final uri = Uri.https('wa.me', '/${_whatsAppNumber()}', {'text': message});
@@ -80,20 +101,10 @@ String _whatsAppNumber() {
       'whatsapp_number',
       dishOrderFallbackNumber,
     );
-    return _normalize(raw);
+    return normalizeWhatsAppNumber(raw);
   } catch (_) {
     return dishOrderFallbackNumber;
   }
-}
-
-String _normalize(String raw) {
-  var number = raw.trim().replaceAll(RegExp(r'[^0-9+]'), '');
-  if (number.startsWith('+')) number = number.substring(1);
-  if (number.startsWith('00')) number = number.substring(2);
-  if (number.startsWith('0') && number.length == 11) {
-    number = '20${number.substring(1)}';
-  }
-  return number.isEmpty ? dishOrderFallbackNumber : number;
 }
 
 void _showError(BuildContext context) {

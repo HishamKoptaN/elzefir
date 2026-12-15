@@ -52,6 +52,7 @@ void main() {
     await SiteTextCache.clear();
     await SiteTextCache.save(const {
       'settlement_whatsapp_message': 'طلب {name}\nالوصف {description}\nالسعر {price}\nالوحدة {priceUnit}\nالنوع {type}',
+      'whatsapp_number': '01098765432',
     });
     await SiteTextCache.load();
 
@@ -69,7 +70,7 @@ void main() {
 
     final text = launchedUri?.queryParameters['text'] ?? '';
     expect(launchedUri?.host, 'wa.me');
-    expect(launchedUri?.path, '/201124497981');
+    expect(launchedUri?.path, '/201098765432');
     expect(text, contains('طلب مشوي خارجي منظف'));
     expect(text, contains('الوصف تنظيف دون تقطيع'));
     expect(text, contains('السعر 50'));

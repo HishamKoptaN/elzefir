@@ -39,6 +39,7 @@ void main() {
         homeRepo: _FakeHomeRepo(
           RestaurantInfoEntity.fromFirestore(const {
             'offer_whatsapp_message': 'طلب خاص من الداشبورد: {offer_title}',
+            'whatsapp_number': '01055544333',
           }),
         ),
       ),
@@ -67,7 +68,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(launchedUri?.host, 'wa.me');
-    expect(launchedUri?.path, '/201124497981');
+    expect(launchedUri?.path, '/201055544333');
     expect(
       launchedUri?.queryParameters['text'],
       'طلب خاص من الداشبورد: ${RestaurantInfoEntity.fallback.offerTitle}',
