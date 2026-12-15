@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../../core/utils/whatsapp_number.dart';
 import '../site_text/site_text.dart';
 import 'settlement_whatsapp.dart';
 
@@ -14,11 +15,12 @@ Future<void> launchSettlementOrder({
     settlementWhatsAppMessageKey,
     settlementWhatsAppMessageTemplate,
   );
+  final number = await siteTextValue('whatsapp_number', defaultWhatsAppNumber);
   if (!context.mounted) return;
   final launcher = launchUrlFn ?? launchUrl;
   try {
     final launched = await launcher(
-      settlementWhatsAppUri(service, template),
+      settlementWhatsAppUri(service, template, number: number),
       mode: LaunchMode.externalApplication,
     );
     if (!launched && context.mounted) showSettlementLaunchFailure(context);
