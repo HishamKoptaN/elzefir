@@ -10,6 +10,7 @@ import '../dish_options.dart';
 import '../dish_order.dart';
 import '../dish_option_models.dart';
 import 'widgets/dish_cart_button.dart';
+import 'widgets/dish_interactive_fish_viewer.dart';
 import 'widgets/dish_details_nutrient_chip.dart';
 import 'widgets/dish_details_section_container.dart';
 import 'widgets/dish_details_weight_preset.dart';
@@ -262,6 +263,18 @@ class _DishDetailsViewState extends State<DishDetailsView>
                         ),
                       ),
                     ],
+                  ),
+                ),
+              ),
+
+              // عارض السمكة التفاعلي
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  child: DishInteractiveFishViewer(
+                    image: _heroImage,
+                    weight: currentWeight,
+                    methodLabel: _cookingMethodTitle,
                   ),
                 ),
               ),

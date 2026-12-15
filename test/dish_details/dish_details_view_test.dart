@@ -35,7 +35,7 @@ void main() {
 
     expect(find.text('سمك بوري بلدي'), findsOneWidget);
     expect(
-      tester.widget<CustomImage>(find.byType(CustomImage)).image,
+      tester.widget<CustomImage>(find.byType(CustomImage).first).image,
       'images/placeholder.png',
     );
     expect(find.text('180'), findsOneWidget);
