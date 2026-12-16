@@ -1,7 +1,7 @@
 import 'package:elzefir/core/widgets/custom_image.dart';
 import 'package:elzefir/features/dish_details/present/views/dish_details_view.dart';
 import 'package:elzefir/features/products/domain/entities/product_entity.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/dish_details_fixture.dart';
