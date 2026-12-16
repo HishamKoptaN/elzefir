@@ -57,6 +57,18 @@ void main() {
     expect(find.text('360'), findsOneWidget);
   });
 
+  testWidgets('اختيار درجة التسوية يحدّث مجموعة الراديو', (tester) async {
+    await pumpDishDetails(tester, product: _product);
+
+    await _scrollTo(tester, find.text('تسوية كاملة ومحمرة'));
+    await tester.tap(find.text('تسوية كاملة ومحمرة'));
+    await tester.pumpAndSettle();
+
+    final groups = tester
+        .widgetList<RadioGroup<String>>(find.byType(RadioGroup<String>));
+    expect(groups.any((group) => group.groupValue == 'well_done'), isTrue);
+  });
+
   testWidgets('اختيار إضافة جانبية يزيد الإجمالي', (tester) async {
     await pumpDishDetails(tester, product: _product);
 
