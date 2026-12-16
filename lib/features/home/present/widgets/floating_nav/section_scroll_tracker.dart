@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// يُرجع فهرس القسم الأقرب للجزء العلوي من منطقة العرض أثناء التمرير.
 int resolveActiveSection({
