@@ -9,7 +9,7 @@ import 'package:elzefir/features/home/domain/use_cases/home_use_cases.dart';
 import 'package:elzefir/features/home/present/widgets/about/about.dart';
 import 'package:elzefir/features/home/present/widgets/footer/contacts_items.dart';
 import 'package:elzefir/features/home/present/widgets/footer/footer_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
