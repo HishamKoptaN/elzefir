@@ -12,7 +12,7 @@ import '../../../../../products/domain/entities/product_entity.dart';
 import 'product_card_image.dart';
 import 'product_card_info.dart';
 import 'product_card_price_row.dart';
-import 'whatsapp_order/whatsapp_order.dart';
+import 'order_now/order_now_button.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({super.key, required this.product});
@@ -76,7 +76,7 @@ class ProductCard extends StatelessWidget {
               ),
             ),
             Gap(10.h),
-            WhatsAppOrderButton(product: product),
+            OrderNowButton(product: product),
           ],
         ),
       ),
