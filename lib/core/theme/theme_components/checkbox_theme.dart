@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 CheckboxThemeData checkboxTheme({required ColorScheme colorScheme}) {
   return CheckboxThemeData(
     fillColor: WidgetStateProperty.resolveWith((states) {
-      if (states.contains(MaterialState.disabled)) {
+      if (states.contains(WidgetState.disabled)) {
         return colorScheme.onSurface.withValues(alpha: 0.38);
       }
       if (states.contains(WidgetState.selected)) {
