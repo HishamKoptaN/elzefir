@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../../../../core/widgets/buttons/primary_cta_button.dart';
 import '../../../../core/widgets/custom_image.dart';
 
 import '../../../home/domain/entities/restaurant_info_entity.dart';
@@ -658,7 +659,9 @@ class _DishDetailsViewState extends State<DishDetailsView>
                   DishCartButton(product: _cartProduct),
                   SizedBox(width: 8.w),
                   Expanded(
-                    child: FilledButton.icon(
+                    child: PrimaryCtaButton(
+                      label: 'اطلب الآن',
+                      icon: const FaIcon(FontAwesomeIcons.bagShopping),
                       onPressed: () {
                         openDishOrderNow(
                           context: context,
@@ -673,11 +676,6 @@ class _DishDetailsViewState extends State<DishDetailsView>
                               widget.product?.availableWeights ?? const [],
                         );
                       },
-                      icon: const FaIcon(
-                        FontAwesomeIcons.bagShopping,
-                        size: 16,
-                      ),
-                      label: const Text('اطلب الآن'),
                     ),
                   ),
                 ],
