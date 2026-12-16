@@ -16,8 +16,8 @@ import 'site_text/site_text.dart';
 String formatSettlementTime(int minutes) {
   if (minutes <= 0) return '';
   const prefix = 'مدة التسوية ';
-  if (minutes == 1) return '${prefix}دقيقة واحدة';
-  if (minutes == 2) return '${prefix}دقيقتان';
+  if (minutes == 1) return '$prefixدقيقة واحدة';
+  if (minutes == 2) return '$prefixدقيقتان';
   final number = Arabic.number('$minutes');
   if (minutes <= 10) return '$prefix$number دقائق';
   return '$prefix$number دقيقة';
