@@ -1,9 +1,12 @@
+import 'dart:js_interop';
+import 'dart:js_interop_unsafe';
 import 'dart:typed_data';
-// هذا الملف تنفيذ ويب فقط يُستورد شرطياً على منصة الويب.
-// ignore: avoid_web_libraries_in_flutter
-import 'dart:html' as html;
 
-dynamic _cachedDirectoryHandle;
+import 'package:web/web.dart' as web;
+
+import 'web_file_handles.dart';
+
+WebDirectoryHandle? _cachedDirectory;
 
 Future<void> downloadPdfOnWeb(
   Uint8List pdfBytes,
@@ -12,60 +15,65 @@ Future<void> downloadPdfOnWeb(
 ) async {
   try {
     if (useSystemPicker) {
-      final directoryHandle = await _showDirectoryPicker();
-      if (directoryHandle != null) {
-        _cachedDirectoryHandle = directoryHandle;
-        await _saveToDirectory(directoryHandle, pdfBytes, fileName);
+      final directory = await _showDirectoryPicker();
+      if (directory != null) {
+        _cachedDirectory = directory;
+        await _saveToDirectory(directory, pdfBytes, fileName);
         return;
       }
       _simpleDownload(pdfBytes, fileName);
       return;
     }
-    if (_cachedDirectoryHandle != null) {
-      await _saveToDirectory(_cachedDirectoryHandle, pdfBytes, fileName);
+    final cached = _cachedDirectory;
+    if (cached != null) {
+      await _saveToDirectory(cached, pdfBytes, fileName);
       return;
     }
-    final directoryHandle = await _showDirectoryPicker();
-    if (directoryHandle != null) {
-      _cachedDirectoryHandle = directoryHandle;
-      await _saveToDirectory(directoryHandle, pdfBytes, fileName);
+    final directory = await _showDirectoryPicker();
+    if (directory != null) {
+      _cachedDirectory = directory;
+      await _saveToDirectory(directory, pdfBytes, fileName);
       return;
     }
     _simpleDownload(pdfBytes, fileName);
-  } catch (e) {
+  } catch (_) {
     _simpleDownload(pdfBytes, fileName);
   }
 }
 
-Future<dynamic> _showDirectoryPicker() async {
+Future<WebDirectoryHandle?> _showDirectoryPicker() async {
   try {
-    return await (html.window as dynamic).showDirectoryPicker();
-  } catch (e) {
+    final promise =
+        web.window.callMethod<JSAny?>('showDirectoryPicker'.toJS)
+            as JSPromise<JSAny?>?;
+    final handle = await promise?.toDart;
+    return handle == null ? null : WebDirectoryHandle(handle as JSObject);
+  } catch (_) {
     return null;
   }
 }
 
 Future<void> _saveToDirectory(
-  dynamic directoryHandle,
+  WebDirectoryHandle directory,
   Uint8List pdfBytes,
   String fileName,
 ) async {
-  final fileHandle = await directoryHandle.getFileHandle(
-    fileName,
-    create: true,
-  );
-  final writable = await fileHandle.createWritable();
+  final file = await directory.getFileHandle(fileName, create: true);
+  final writable = await file?.createWritable();
+  if (writable == null) return;
   await writable.write(pdfBytes);
   await writable.close();
 }
 
 void _simpleDownload(Uint8List pdfBytes, String fileName) {
-  final blob = html.Blob([pdfBytes], 'application/pdf');
-  final url = html.Url.createObjectUrlFromBlob(blob);
-
-  html.AnchorElement(href: url)
-    ..setAttribute('download', fileName)
-    ..click();
-
-  html.Url.revokeObjectUrl(url);
+  final blob = web.Blob(
+    [pdfBytes.toJS].toJS,
+    web.BlobPropertyBag(type: 'application/pdf'),
+  );
+  final url = web.URL.createObjectURL(blob);
+  final anchor = web.HTMLAnchorElement()
+    ..href = url
+    ..download = fileName;
+  anchor.click();
+  web.URL.revokeObjectURL(url);
 }
