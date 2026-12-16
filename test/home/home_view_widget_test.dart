@@ -18,7 +18,7 @@ import 'package:elzefir/features/products/present/blocs/bloc/products_bloc.dart'
 import 'package:elzefir/features/notifications/domain/repo/notifications_repo.dart';
 import 'package:elzefir/features/notifications/domain/usecases/notifications_use_cases.dart';
 import 'package:elzefir/features/notifications/present/bloc/notifications_bloc.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
