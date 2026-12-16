@@ -4,7 +4,7 @@ import 'package:elzefir/core/theme/app_theme.dart';
 import 'package:elzefir/core/widgets/custom_templates_logo/custom_templates_logo_typoghrovy.dart'
     as templates_logo;
 import 'package:elzefir/features/auth/widgets/auth_page_layout.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
