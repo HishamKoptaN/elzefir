@@ -34,10 +34,10 @@ mixin DishDetailsDonenessOption on State<DishDetailsView> {
         ),
         child: Row(
           children: [
-            Radio<String>(
-              value: value,
+            RadioGroup<String>(
               groupValue: groupValue,
               onChanged: (_) => onTap(),
+              child: Radio<String>(value: value),
             ),
             SizedBox(width: 4.w),
             Expanded(

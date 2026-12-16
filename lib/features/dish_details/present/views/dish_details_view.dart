@@ -723,8 +723,7 @@ class _DishDetailsViewState extends State<DishDetailsView>
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Radio<String>(
-              value: value,
+            RadioGroup<String>(
               groupValue: groupValue,
               onChanged: (val) {
                 if (val != null) {
@@ -733,6 +732,7 @@ class _DishDetailsViewState extends State<DishDetailsView>
                   });
                 }
               },
+              child: Radio<String>(value: value),
             ),
             SizedBox(width: 8.w),
             Expanded(
