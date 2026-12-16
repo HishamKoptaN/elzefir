@@ -4,7 +4,7 @@ import 'package:elzefir/features/home/domain/entities/working_hours_entity.dart'
 import 'package:elzefir/features/home/domain/use_cases/home_use_cases.dart';
 import 'package:elzefir/features/home/present/widgets/app_download/google_play_coming_soon_card.dart';
 import 'package:elzefir/features/home/present/widgets/footer/footer_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';

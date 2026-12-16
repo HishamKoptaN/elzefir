@@ -2,7 +2,7 @@ import 'package:elzefir/core/theme/app_theme.dart';
 import 'package:elzefir/features/home/present/widgets/floating_nav/floating_section_nav.dart';
 import 'package:elzefir/features/home/present/widgets/floating_nav/section_nav_item.dart';
 import 'package:elzefir/features/home/present/widgets/floating_nav/section_scroll_tracker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';

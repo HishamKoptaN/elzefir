@@ -13,7 +13,7 @@ import 'package:elzefir/features/home/present/widgets/gallery/gallery_indicator.
 import 'package:elzefir/features/home/present/widgets/gallery/gallery_item.dart';
 import 'package:elzefir/features/home/present/widgets/gallery/gallery_section.dart';
 import 'package:elzefir/features/home/present/widgets/gallery/gallery_slide.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
