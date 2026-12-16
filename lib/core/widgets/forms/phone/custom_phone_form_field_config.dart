@@ -1,3 +1,5 @@
+// حزمة phone_input ما زالت تعتمد واجهة Material القديمة، فيبقى هذا الملف على flutter/material للتوافق.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:phone_input/phone_input_package.dart';
@@ -28,7 +30,7 @@ PhoneNumberInputValidator buildPhoneValidator() {
 }
 
 /// نافذة اختيار الدولة الموحّدة، بألوان مأخوذة من الثيم.
-CountrySelectorNavigator buildPhoneCountryNavigator(ColorScheme colorScheme) {
+CountrySelectorNavigator buildPhoneCountryNavigator(Color primary) {
   return CountrySelectorNavigator.draggableBottomSheet(
     minChildSize: 0.4,
     maxChildSize: 0.7,
@@ -43,8 +45,8 @@ CountrySelectorNavigator buildPhoneCountryNavigator(ColorScheme colorScheme) {
       hintText: 'بحث',
       contentPadding: .symmetric(horizontal: 10.w),
     ),
-    defaultSearchInputIconColor: colorScheme.primary,
-    bottomSheetDragHandlerColor: colorScheme.primary,
+    defaultSearchInputIconColor: primary,
+    bottomSheetDragHandlerColor: primary,
     scrollPhysics: const BouncingScrollPhysics(),
     flagSize: 50.r,
     flagShape: BoxShape.rectangle,
@@ -55,10 +57,10 @@ CountrySelectorNavigator buildPhoneCountryNavigator(ColorScheme colorScheme) {
 }
 
 /// نمط النص الموحّد لحقل الهاتف وقائمة الدول.
-TextStyle buildPhoneTextStyle(ColorScheme colorScheme) {
+TextStyle buildPhoneTextStyle(Color onSurface) {
   return TextStyle(
     fontWeight: FontWeight.w400,
     fontSize: 24.sp,
-    color: colorScheme.onSurface,
+    color: onSurface,
   );
 }

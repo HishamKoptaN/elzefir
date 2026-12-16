@@ -1,5 +1,5 @@
 import 'package:elzefir/features/home/present/widgets/menu_prices_section.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'menu_prices_fixture.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../di/dependency_injection.dart';
 import '../widgets/custom_dialog/confirmation_dialog.dart';

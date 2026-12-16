@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../home/present/widgets/restaurant_info_builder.dart';
 import '../content/privacy_content.dart';

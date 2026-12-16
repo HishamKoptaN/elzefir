@@ -2,7 +2,7 @@ import 'package:elzefir/core/theme/app_theme.dart';
 import 'package:elzefir/features/dish_details/present/views/dish_details_view.dart';
 import 'package:elzefir/features/home/present/widgets/products/card/product_card.dart';
 import 'package:elzefir/features/products/domain/entities/product_entity.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
