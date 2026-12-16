@@ -3,6 +3,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/utils/whatsapp_number.dart';
 import '../../../core/utils/whatsapp_template.dart';
+import '../../home/present/widgets/products/card/order_now/order_now_call.dart';
+import '../../home/present/widgets/products/card/order_now/order_now_choice_dialog.dart';
 import '../../home/present/widgets/products/card/whatsapp_order/whatsapp_order_dialog.dart';
 import '../../home/present/widgets/products/card/whatsapp_order/whatsapp_order_options.dart';
 import '../../home/present/widgets/products/card/whatsapp_order/whatsapp_order_quantity.dart';
@@ -48,6 +50,46 @@ String buildDishOrderMessage({
     'addons': addons.isEmpty ? 'بدون' : addons.join('، '),
     'total': total.toStringAsFixed(0),
   });
+}
+
+/// زر «اطلب الآن» لصفحة الطبق: اتصال بالمطعم أو طلب عبر واتساب.
+///
+/// اختيار الواتساب يكمل بنفس مسار [openDishWhatsAppOrder] الحالي:
+/// اختيار الكمية ثم إرسال الرسالة الجاهزة بكل اختيارات الصفحة.
+Future<void> openDishOrderNow({
+  required BuildContext context,
+  required String productName,
+  required double weightKg,
+  required String cookingMethod,
+  required String doneness,
+  required String spice,
+  required List<String> addons,
+  required double total,
+  List<double> availableWeights = const [],
+}) async {
+  final choice = await OrderNowChoiceDialog.show(
+    context,
+    phoneLabel: SiteTextCache.cachedValue(
+      'phone_label',
+      defaultOrderPhoneLabel,
+    ),
+  );
+  if (choice == null || !context.mounted) return;
+  if (choice == OrderNowChoice.call) {
+    await launchOrderNowCallWithFeedback(context);
+    return;
+  }
+  await openDishWhatsAppOrder(
+    context: context,
+    productName: productName,
+    weightKg: weightKg,
+    cookingMethod: cookingMethod,
+    doneness: doneness,
+    spice: spice,
+    addons: addons,
+    total: total,
+    availableWeights: availableWeights,
+  );
 }
 
 /// يفتح اختيار الكمية ثم واتساب برسالة الطلب المجمّعة.
