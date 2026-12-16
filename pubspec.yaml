@@ -64,6 +64,7 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  material_ui: ^1.14.0
   freezed_annotation: ^3.1.0
   font_awesome_flutter: ^11.0.0
   intl: ^0.20.3
