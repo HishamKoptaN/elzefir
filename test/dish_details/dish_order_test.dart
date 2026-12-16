@@ -68,15 +68,35 @@ void main() {
     expect(message, contains('الإضافات: بدون'));
   });
 
-  testWidgets('زر الطلب يفتح اختيار الكمية ويُلغى بأمان', (tester) async {
+  testWidgets('زر اطلب الآن يفتح اختيار الطريقة ثم الكمية للواتساب', (
+    tester,
+  ) async {
     await pumpDishDetails(tester, product: _product);
 
-    await tester.tap(find.text('اطلب الطبق'));
+    await tester.tap(find.text('اطلب الآن'));
+    await tester.pumpAndSettle();
+    expect(find.text('اختار طريقة الطلب:'), findsOneWidget);
+    expect(find.text('اتصال بالمطعم'), findsOneWidget);
+    expect(find.text('طلب عبر واتساب'), findsOneWidget);
+
+    await tester.tap(find.text('طلب عبر واتساب'));
     await tester.pumpAndSettle();
     expect(find.text('اختار الكمية المطلوبة:'), findsOneWidget);
 
     await tester.tap(find.text('إلغاء'));
     await tester.pumpAndSettle();
+    expect(find.text('اختار الكمية المطلوبة:'), findsNothing);
+  });
+
+  testWidgets('إلغاء اختيار طريقة الطلب يغلق الديالوج بأمان', (tester) async {
+    await pumpDishDetails(tester, product: _product);
+
+    await tester.tap(find.text('اطلب الآن'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('إلغاء'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('اختار طريقة الطلب:'), findsNothing);
     expect(find.text('اختار الكمية المطلوبة:'), findsNothing);
   });
 }

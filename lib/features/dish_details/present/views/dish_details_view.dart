@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../../core/widgets/custom_image.dart';
 
@@ -659,7 +660,7 @@ class _DishDetailsViewState extends State<DishDetailsView>
                   Expanded(
                     child: FilledButton.icon(
                       onPressed: () {
-                        openDishWhatsAppOrder(
+                        openDishOrderNow(
                           context: context,
                           productName: _productTitle,
                           weightKg: currentWeight,
@@ -672,8 +673,11 @@ class _DishDetailsViewState extends State<DishDetailsView>
                               widget.product?.availableWeights ?? const [],
                         );
                       },
-                      icon: const Icon(Icons.chat, size: 16),
-                      label: const Text('اطلب الطبق'),
+                      icon: const FaIcon(
+                        FontAwesomeIcons.bagShopping,
+                        size: 16,
+                      ),
+                      label: const Text('اطلب الآن'),
                     ),
                   ),
                 ],

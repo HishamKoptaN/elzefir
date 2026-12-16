@@ -1,4 +1,4 @@
-import 'package:elzefir/features/home/present/widgets/products/card/whatsapp_order/whatsapp_order_button.dart';
+import 'package:elzefir/features/home/present/widgets/products/card/order_now/order_now_button.dart';
 import 'package:elzefir/features/products/domain/entities/product_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -42,15 +42,21 @@ Future<void> pumpButton(WidgetTester tester, ProductEntity product) async {
       designSize: const Size(360, 690),
       builder: (context, _) {
         return MaterialApp(
-          home: Scaffold(body: WhatsAppOrderButton(product: product)),
+          home: Scaffold(body: OrderNowButton(product: product)),
         );
       },
     ),
   );
 }
 
+Future<void> openOrderNow(WidgetTester tester) async {
+  await tester.tap(find.text('اطلب الآن'));
+  await tester.pumpAndSettle();
+}
+
 Future<void> openAndConfirm(WidgetTester tester, String quantity) async {
-  await tester.tap(find.text('الطلب عبر واتساب'));
+  await openOrderNow(tester);
+  await tester.tap(find.text('طلب عبر واتساب'));
   await tester.pumpAndSettle();
   await tester.tap(find.text(quantity));
   await tester.pump();
@@ -59,11 +65,62 @@ Future<void> openAndConfirm(WidgetTester tester, String quantity) async {
 }
 
 void main() {
-  testWidgets('cancel closes dialog without launching', (tester) async {
+  testWidgets('button shows اطلب الآن instead of WhatsApp label', (
+    tester,
+  ) async {
+    installFake();
+    await pumpButton(tester, const ProductEntity(name: 'سلمون'));
+
+    expect(find.text('اطلب الآن'), findsOneWidget);
+    expect(find.text('الطلب عبر واتساب'), findsNothing);
+  });
+
+  testWidgets('cancel closes choice dialog without launching', (tester) async {
     final fake = installFake();
     await pumpButton(tester, const ProductEntity(name: 'سلمون'));
 
-    await tester.tap(find.text('الطلب عبر واتساب'));
+    await openOrderNow(tester);
+    expect(find.text('اختار طريقة الطلب:'), findsOneWidget);
+    await tester.tap(find.text('إلغاء'));
+    await tester.pumpAndSettle();
+
+    expect(fake.launchCount, 0);
+  });
+
+  testWidgets('call choice launches tel without quantity dialog', (
+    tester,
+  ) async {
+    final fake = installFake();
+    await pumpButton(tester, const ProductEntity(name: 'سلمون'));
+
+    await openOrderNow(tester);
+    await tester.tap(find.text('اتصال بالمطعم'));
+    await tester.pumpAndSettle();
+
+    expect(fake.launchCount, 1);
+    expect(fake.launchedUrl, 'tel:01008673836');
+    expect(find.text('اختار الكمية المطلوبة:'), findsNothing);
+  });
+
+  testWidgets('shows snackbar when call cannot launch', (tester) async {
+    installFake(launchResult: false);
+    await pumpButton(tester, const ProductEntity(name: 'سلمون'));
+
+    await openOrderNow(tester);
+    await tester.tap(find.text('اتصال بالمطعم'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('تعذر إجراء الاتصال، جرّب تاني.'), findsOneWidget);
+  });
+
+  testWidgets('cancel quantity dialog closes without launching', (
+    tester,
+  ) async {
+    final fake = installFake();
+    await pumpButton(tester, const ProductEntity(name: 'سلمون'));
+
+    await openOrderNow(tester);
+    await tester.tap(find.text('طلب عبر واتساب'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('إلغاء'));
     await tester.pumpAndSettle();
@@ -71,7 +128,9 @@ void main() {
     expect(fake.launchCount, 0);
   });
 
-  testWidgets('confirm launches wa.me with product quantity and questions', (tester) async {
+  testWidgets('confirm launches wa.me with product quantity and questions', (
+    tester,
+  ) async {
     final fake = installFake();
     await pumpButton(tester, const ProductEntity(name: 'سلمون'));
 

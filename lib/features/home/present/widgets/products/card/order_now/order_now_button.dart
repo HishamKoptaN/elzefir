@@ -1,4 +1,5 @@
 import 'package:elzefir/core/utils/extensions/theme_ext.dart';
+import 'package:elzefir/core/utils/whatsapp_number.dart';
 import 'package:elzefir/features/home/present/widgets/site_text/site_text_cache.dart';
 import 'package:elzefir/features/products/domain/entities/product_entity.dart';
 import 'package:flutter/material.dart';
@@ -6,19 +7,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'whatsapp_order_dialog.dart';
-import 'whatsapp_order_options.dart';
-import 'whatsapp_order_quantity.dart';
+import '../whatsapp_order/whatsapp_order_dialog.dart';
+import '../whatsapp_order/whatsapp_order_options.dart';
+import '../whatsapp_order/whatsapp_order_quantity.dart';
+import 'order_now_call.dart';
+import 'order_now_choice_dialog.dart';
 
-/// زر طلب المنتج عبر واتساب.
-class WhatsAppOrderButton extends StatelessWidget {
-  const WhatsAppOrderButton({super.key, required this.product});
+/// زر «اطلب الآن» على كارت المنتج: اتصال بالمطعم أو طلب عبر واتساب.
+class OrderNowButton extends StatelessWidget {
+  const OrderNowButton({super.key, required this.product});
 
   /// المنتج المطلوب طلبه.
   final ProductEntity product;
-
-  /// رقم واتساب المطعم الافتراضي بالصيغة الدولية بدون `+`.
-  static const fallbackWhatsAppNumber = '201124497981';
 
   @override
   Widget build(BuildContext context) {
@@ -32,15 +32,32 @@ class WhatsAppOrderButton extends StatelessWidget {
           tapTargetSize: .shrinkWrap,
         ),
         onPressed: () {
-          _openWhatsAppOrder(context);
+          _openOrderNow(context);
         },
-        icon: const FaIcon(FontAwesomeIcons.whatsapp, size: 14),
-        label: Text(
-          'الطلب عبر واتساب',
-          style: context.textTheme.labelMedium,
-        ),
+        icon: const FaIcon(FontAwesomeIcons.bagShopping, size: 14),
+        label: Text('اطلب الآن', style: context.textTheme.labelMedium),
       ),
     );
+  }
+
+  Future<void> _openOrderNow(BuildContext context) async {
+    final choice = await OrderNowChoiceDialog.show(
+      context,
+      phoneLabel: SiteTextCache.cachedValue(
+        'phone_label',
+        defaultOrderPhoneLabel,
+      ),
+    );
+    if (choice == null || !context.mounted) return;
+    if (choice == OrderNowChoice.call) {
+      await _openCall(context);
+      return;
+    }
+    await _openWhatsAppOrder(context);
+  }
+
+  Future<void> _openCall(BuildContext context) async {
+    await launchOrderNowCallWithFeedback(context);
   }
 
   Future<void> _openWhatsAppOrder(BuildContext context) async {
@@ -48,10 +65,7 @@ class WhatsAppOrderButton extends StatelessWidget {
       product,
       SiteTextCache.cachedValue(whatsAppQuantitiesSettingKey, ''),
     );
-    final quantity = await WhatsAppOrderDialog.show(
-      context,
-      options: options,
-    );
+    final quantity = await WhatsAppOrderDialog.show(context, options: options);
     if (quantity == null || !context.mounted) return;
 
     final message = buildWhatsAppOrderMessage(
@@ -66,13 +80,14 @@ class WhatsAppOrderButton extends StatelessWidget {
     try {
       final number = _whatsAppNumber();
       final uri = Uri.https('wa.me', '/$number', {'text': message});
-      final launched = await launchUrl(
-        uri,
-        mode: LaunchMode.externalApplication,
-      );
-      if (!launched && context.mounted) _showError(context);
+      final launched = await launchUrl(uri, mode: .externalApplication);
+      if (!launched && context.mounted) {
+        _showError(context, 'تعذر فتح واتساب، جرّب تاني.');
+      }
     } catch (_) {
-      if (context.mounted) _showError(context);
+      if (context.mounted) {
+        _showError(context, 'تعذر فتح واتساب، جرّب تاني.');
+      }
     }
   }
 
@@ -85,28 +100,17 @@ class WhatsAppOrderButton extends StatelessWidget {
     try {
       final raw = SiteTextCache.cachedValue(
         'whatsapp_number',
-        fallbackWhatsAppNumber,
+        defaultWhatsAppNumber,
       );
-      return _normalizeWhatsAppNumber(raw);
+      return normalizeWhatsAppNumber(raw);
     } catch (_) {
-      return fallbackWhatsAppNumber;
+      return defaultWhatsAppNumber;
     }
   }
 
-  String _normalizeWhatsAppNumber(String raw) {
-    var number = raw.trim().replaceAll(RegExp(r'[^0-9+]'), '');
-    if (number.startsWith('+')) number = number.substring(1);
-    if (number.startsWith('00')) number = number.substring(2);
-    if (number.startsWith('0') && number.length == 11) {
-      number = '20${number.substring(1)}';
-    }
-    return number.isEmpty ? fallbackWhatsAppNumber : number;
-  }
-
-  void _showError(BuildContext context) {
+  void _showError(BuildContext context, String message) {
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('تعذر فتح واتساب، جرّب تاني.')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 }

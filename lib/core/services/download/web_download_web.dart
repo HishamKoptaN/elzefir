@@ -1,4 +1,6 @@
 import 'dart:typed_data';
+// هذا الملف تنفيذ ويب فقط يُستورد شرطياً على منصة الويب.
+// ignore: avoid_web_libraries_in_flutter
 import 'dart:html' as html;
 
 dynamic _cachedDirectoryHandle;
