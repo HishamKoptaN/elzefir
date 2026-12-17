@@ -55,8 +55,6 @@ class BodyWidget extends StatefulWidget {
 }
 
 class _BodyWidgetState extends State<BodyWidget> {
-  final _productsListKey = GlobalKey();
-
   @override
   void initState() {
     super.initState();
@@ -68,86 +66,110 @@ class _BodyWidgetState extends State<BodyWidget> {
     return RestaurantInfoBuilder(
       builder: (context, info) {
         return ProductsAutoLoader(
-      listKey: _productsListKey,
-      child: SingleChildScrollView(
-        controller: widget.controller,
-        physics: const BouncingScrollPhysics(),
-        child: Padding(
-          padding: .only(
-            left: 12.w,
-            right: 12.w,
-            bottom: context.isMob ? 88.h : 0,
-          ),
-          child: Column(
-            crossAxisAlignment: .center,
-            spacing: 12.h,
-            children: [
-              HomeAppBar(
-                onMenu: widget.onProcudcts,
-                onAbout: widget.onAbout,
-                onContact: widget.onContact,
+          child: CustomScrollView(
+            controller: widget.controller,
+            physics: const BouncingScrollPhysics(),
+            slivers: [
+              SliverPadding(
+                padding: .only(
+                  left: 12.w,
+                  right: 12.w,
+                  bottom: context.isMob ? 88.h : 0,
+                ),
+                sliver: SliverMainAxisGroup(
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: Column(
+                        crossAxisAlignment: .center,
+                        children: [
+                          HomeAppBar(
+                            onMenu: widget.onProcudcts,
+                            onAbout: widget.onAbout,
+                            onContact: widget.onContact,
+                          ),
+                          SizedBox(height: 12.h),
+                          const HomeStatusBadge(),
+                          SizedBox(height: 12.h),
+                        ],
+                      ),
+                    ),
+                    ..._slivers(info),
+                  ],
+                ),
               ),
-              const HomeStatusBadge(),
-              ..._sections(info),
             ],
           ),
-        ),
-      ),
-    );
+        );
       },
     );
   }
 
-  /// الأقسام السبعة القابلة لإعادة الترتيب من الداشبورد. أي معرّف غير معروف
-  /// يُتجاهل، وما لم يُذكر يبقى في نهاية الصفحة بترتيبه الافتراضي.
-  List<Widget> _sections(RestaurantInfoEntity info) {
+  /// الأقسام السبعة القابلة لإعادة الترتيب من الداشبورد كأجزاء sliver.
+  /// أي معرّف غير معروف يُتجاهل، وما لم يُذكر يبقى في نهاية الصفحة.
+  List<Widget> _slivers(RestaurantInfoEntity info) {
     final blocks = <String, Widget>{
-      'hero': Column(
-        spacing: 12.h,
-        children: [
-          LandingHeroSection(
-            key: widget.heroKey,
-            onExplore: widget.onProcudcts,
-          ),
-          const LandingMarqueeSection(),
-        ],
-      ),
-      'gallery': Column(
-        spacing: 12.h,
-        children: [
-          GallerySection(key: widget.galleryKey),
-          const QuickContactButtons(),
-        ],
-      ),
-      'products': KeyedSubtree(
-        key: widget.productsKey,
-        child: Column(
+      'hero': _box(
+        Column(
           spacing: 12.h,
           children: [
-            const ProductsSectionHeader(),
-            _ProductLayout(key: _productsListKey),
+            LandingHeroSection(
+              key: widget.heroKey,
+              onExplore: widget.onProcudcts,
+            ),
+            const LandingMarqueeSection(),
           ],
         ),
       ),
-      'prices': Column(
-        key: widget.pricesKey,
-        spacing: 12.h,
-        children: [
-          const MenuPricesSection(),
-          const SettlementSection(),
+      'gallery': _box(
+        Column(
+          spacing: 12.h,
+          children: [
+            GallerySection(key: widget.galleryKey),
+            const QuickContactButtons(),
+          ],
+        ),
+      ),
+      'products': SliverMainAxisGroup(
+        slivers: [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: .only(bottom: 12.h),
+              child: KeyedSubtree(
+                key: widget.productsKey,
+                child: const ProductsSectionHeader(),
+              ),
+            ),
+          ),
+          const ProductsSliver(),
         ],
       ),
-      'orders': KeyedSubtree(
-        key: widget.ordersKey,
-        child: const OrdersTeaserSection(),
+      'prices': _box(
+        Column(
+          key: widget.pricesKey,
+          spacing: 12.h,
+          children: [
+            const MenuPricesSection(),
+            const SettlementSection(),
+          ],
+        ),
+      ),
+      'orders': _box(
+        KeyedSubtree(
+          key: widget.ordersKey,
+          child: const OrdersTeaserSection(),
+        ),
       ),
       // 'about' section hidden on home landing per product request.
-      'reviews': KeyedSubtree(
-        key: widget.reviewsKey,
-        child: ReviewsSection(info: info),
+      'reviews': _box(
+        KeyedSubtree(
+          key: widget.reviewsKey,
+          child: ReviewsSection(info: info),
+        ),
       ),
-      'predictions': const PredictAndWinSection(),
-      'contact': FooterWidget(key: widget.contactKey, onAbout: widget.onAbout),
+      'predictions': _box(const PredictAndWinSection()),
+      'contact': _box(
+        FooterWidget(key: widget.contactKey, onAbout: widget.onAbout),
+      ),
     };
 
     final ordered = <Widget>[];
@@ -161,13 +183,11 @@ class _BodyWidgetState extends State<BodyWidget> {
     ordered.addAll(blocks.values);
     return ordered;
   }
-}
 
-class _ProductLayout extends StatelessWidget {
-  const _ProductLayout({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Row(crossAxisAlignment: .start, children: [ProductsColumn()]);
+  /// يغلّف قسمًا عاديًا كجزء sliver مع مسافة أسفلية بين الأقسام.
+  Widget _box(Widget child) {
+    return SliverToBoxAdapter(
+      child: Padding(padding: .only(bottom: 12.h), child: child),
+    );
   }
 }

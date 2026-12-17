@@ -72,11 +72,7 @@ void main() {
 
   tearDown(() async => getIt.reset());
 
-  Future<void> pumpLoader(
-    WidgetTester tester,
-    ProductsRepo repo,
-    GlobalKey listKey,
-  ) async {
+  Future<void> pumpLoader(WidgetTester tester, ProductsRepo repo) async {
     getIt.registerSingleton<ProductsBloc>(
       ProductsBloc(productsUseCases: ProductsUseCase(productsRepo: repo)),
     );
@@ -86,9 +82,8 @@ void main() {
         child: Directionality(
           textDirection: TextDirection.ltr,
           child: ProductsAutoLoader(
-            listKey: listKey,
             child: SingleChildScrollView(
-              child: SizedBox(key: listKey, height: 1200),
+              child: const SizedBox(height: 1200),
             ),
           ),
         ),
@@ -103,7 +98,7 @@ void main() {
     tester,
   ) async {
     final repo = _PagingRepo();
-    await pumpLoader(tester, repo, GlobalKey());
+    await pumpLoader(tester, repo);
 
     await tester.drag(
       find.byType(SingleChildScrollView),
@@ -119,7 +114,7 @@ void main() {
     tester,
   ) async {
     final repo = _GatedPagingRepo();
-    await pumpLoader(tester, repo, GlobalKey());
+    await pumpLoader(tester, repo);
 
     await tester.drag(
       find.byType(SingleChildScrollView),
@@ -165,12 +160,16 @@ void main() {
         builder: (context, _) => MaterialApp(
           theme: AppTheme.light(),
           home: Scaffold(
-            body: ProductsSection(
-              products: const [ProductEntity(name: 'منتج')],
-              hasMore: hasMore,
-              isLoadingMore: false,
-              loadMoreFailed: failed,
-              onRetry: () => retries++,
+            body: CustomScrollView(
+              slivers: [
+                ProductsRowsSliver(
+                  products: const [ProductEntity(name: 'منتج')],
+                  hasMore: hasMore,
+                  isLoadingMore: false,
+                  loadMoreFailed: failed,
+                  onRetry: () => retries++,
+                ),
+              ],
             ),
           ),
         ),

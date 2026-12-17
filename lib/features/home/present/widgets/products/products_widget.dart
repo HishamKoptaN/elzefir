@@ -3,9 +3,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../products/domain/entities/product_entity.dart';
 import 'product_card.dart';
+import 'products_list_footer.dart';
 
-class ProductsSection extends StatelessWidget {
-  const ProductsSection({
+/// صفوف المنتجات داخل قائمة sliver.
+///
+/// كل صف يعرض من عمود واحد إلى ثلاثة كروت حسب العرض، فتُبنى البطاقات
+/// عند ظهورها فقط ويبقى ارتفاع كل بطاقة طبيعياً بلا قص.
+class ProductsRowsSliver extends StatelessWidget {
+  const ProductsRowsSliver({
     super.key,
     required this.products,
     required this.hasMore,
@@ -22,75 +27,55 @@ class ProductsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
+    return SliverLayoutBuilder(
       builder: (context, constraints) {
-        final columns = switch (constraints.maxWidth) {
+        final columns = switch (constraints.crossAxisExtent) {
           < 600 => 1,
           < 1024 => 2,
           _ => 3,
         };
         final spacing = 14.w;
-        final itemWidth =
-            (constraints.maxWidth - spacing * (columns - 1)) / columns;
-
-        return Padding(
+        final rows = (products.length / columns).ceil();
+        final showFooter =
+            isLoadingMore || loadMoreFailed || (!hasMore && products.isNotEmpty);
+        return SliverPadding(
           padding: .symmetric(vertical: 16.h),
-          child: Column(
-            crossAxisAlignment: .center,
-            children: [
-              Wrap(
-                spacing: spacing,
-                runSpacing: 14.h,
-                children: [
-                  for (final product in products)
-                    SizedBox(
-                      width: itemWidth,
-                      // عزل إعادة رسم كل كارت بعيداً عن بقية القائمة أثناء التمرير.
-                      child: RepaintBoundary(
-                        child: ProductCard(product: product),
-                      ),
-                    ),
-                ],
-              ),
-              if (isLoadingMore)
-                Padding(
-                  padding: .only(top: 16.h),
-                  child: Center(
-                    child: CircularProgressIndicator(
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                  ),
-                )
-              else if (loadMoreFailed)
-                Padding(
-                  padding: .only(top: 16.h),
-                  child: Column(
-                    mainAxisSize: .min,
-                    children: [
-                      Text(
-                        'تعذر تحميل المزيد من المنتجات',
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                      SizedBox(height: 8.h),
-                      TextButton(
-                        onPressed: onRetry,
-                        child: const Text('إعادة المحاولة'),
-                      ),
-                    ],
-                  ),
-                )
-              else if (!hasMore && products.isNotEmpty)
-                Padding(
-                  padding: .only(top: 16.h),
-                  child: Text(
-                    'وصلت إلى نهاية المنتجات',
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ),
-            ],
+          sliver: SliverList.builder(
+            itemCount: rows + (showFooter ? 1 : 0),
+            itemBuilder: (context, index) {
+              if (index >= rows) {
+                return ProductsListFooter(
+                  hasMore: hasMore,
+                  isLoadingMore: isLoadingMore,
+                  loadMoreFailed: loadMoreFailed,
+                  onRetry: onRetry,
+                );
+              }
+              return _row(index, columns: columns, spacing: spacing);
+            },
           ),
         );
       },
+    );
+  }
+
+  Widget _row(int index, {required int columns, required double spacing}) {
+    final row = products.skip(index * columns).take(columns).toList();
+    return Padding(
+      padding: .only(bottom: spacing),
+      child: Row(
+        crossAxisAlignment: .start,
+        children: [
+          for (var i = 0; i < columns; i++) ...[
+            if (i > 0) SizedBox(width: spacing),
+            Expanded(
+              child: i < row.length
+                  ? RepaintBoundary(child: ProductCard(product: row[i]))
+                  : const SizedBox(),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
