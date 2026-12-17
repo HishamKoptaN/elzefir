@@ -3,6 +3,7 @@ import 'package:injectable/injectable.dart';
 
 import '../../../../core/errors/error_handler.dart';
 import '../../../../../core/networking/api_result.dart';
+import '../mapper/product_doc_mapper.dart';
 import '../model/product_model.dart';
 import '../model/products_page.dart';
 import '../../domain/repo/products_repo.dart';
@@ -21,14 +22,7 @@ class ProductsRepoImpl implements ProductsRepo {
   Future<ApiResult<List<ProductModel>>> get() async {
     try {
       final snapshot = await firestore.collection('products').get();
-      final products = snapshot.docs.map((doc) {
-        final data = Map<String, dynamic>.from(doc.data());
-        if (data['id'] == null) {
-          data['id'] = int.tryParse(doc.id);
-        }
-        return ProductModel.fromJson(data);
-      }).toList();
-      return ApiResult.success(data: products);
+      return ApiResult.success(data: mapProductDocs(snapshot.docs));
     } catch (e, s) {
       return ApiResult.failure(errorInfo: ErrorHandler.handle(e, s));
     }
@@ -68,14 +62,7 @@ class ProductsRepoImpl implements ProductsRepo {
   Future<ApiResult<List<ProductModel>>> getProductsMapping() async {
     try {
       final snapshot = await firestore.collection('products').get();
-      final products = snapshot.docs.map((doc) {
-        final data = Map<String, dynamic>.from(doc.data());
-        if (data['id'] == null) {
-          data['id'] = int.tryParse(doc.id);
-        }
-        return ProductModel.fromJson(data);
-      }).toList();
-      return ApiResult.success(data: products);
+      return ApiResult.success(data: mapProductDocs(snapshot.docs));
     } catch (e, s) {
       return ApiResult.failure(errorInfo: ErrorHandler.handle(e, s));
     }
@@ -100,17 +87,9 @@ class ProductsRepoImpl implements ProductsRepo {
             : start + _pageSize;
     final docs = _pageCache.sublist(start, end);
     return ProductsPage(
-      products: docs.map(_mapDoc).toList(),
+      products: mapProductDocs(docs),
       cursor: docs.isEmpty ? null : docs.last.id,
       hasMore: end < _pageCache.length || !_fullyLoaded,
     );
-  }
-
-  ProductModel _mapDoc(QueryDocumentSnapshot<Map<String, dynamic>> doc) {
-    final data = Map<String, dynamic>.from(doc.data());
-    if (data['id'] == null) {
-      data['id'] = int.tryParse(doc.id);
-    }
-    return ProductModel.fromJson(data);
   }
 }
