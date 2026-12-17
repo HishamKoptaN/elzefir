@@ -1,0 +1,60 @@
+import 'package:elzefir/features/orders/data/models/order/orders_res_model.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('OrdersResModel.fromJson يقرأ الطلبات وعناصرها ووحداتها', () {
+    final model = OrdersResModel.fromJson({
+      'data': [
+        {
+          'id': 11,
+          'reference_id': 22,
+          'created_at': '2026-12-17',
+          'updated_at': '2026-12-17',
+          'customer': {
+            'full_name': 'أحمد',
+            'mobile': 1000000000,
+            'email': 'a@b.com',
+          },
+          'salla_order_items': [
+            {
+              'id': 5,
+              'productName': 'بوري',
+              'printed_name': 'بوري مشوي',
+              'distribution_country': 'EG',
+              'additions': 'أرز',
+              'units': [
+                {
+                  'id': 7,
+                  'unit_number': 1,
+                  'execution_number': 'EX-1',
+                  'documentation_link': 'https://doc.example',
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+
+    final order = model.orders!.single;
+    expect(order.id, 11);
+    expect(order.referenceId, 22);
+    expect(order.createdAt, '2026-12-17');
+    expect(order.customer?.fullName, 'أحمد');
+    expect(order.customer?.mobile, 1000000000);
+    final item = order.sallaOrderItems!.single;
+    expect(item.productName, 'بوري');
+    expect(item.printedName, 'بوري مشوي');
+    expect(item.units!.single.unitNumber, 1);
+    expect(item.units!.single.executionNumber, 'EX-1');
+    expect(item.units!.single.documentationLink, 'https://doc.example');
+    expect(model.meta, isNull);
+  });
+
+  test('OrdersResModel.fromJson يقبل استجابة فارغة', () {
+    final model = OrdersResModel.fromJson(const <String, dynamic>{});
+
+    expect(model.orders, isNull);
+    expect(model.meta, isNull);
+  });
+}
