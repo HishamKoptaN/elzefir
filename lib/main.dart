@@ -24,9 +24,8 @@ external void _removeSplashFromWeb();
 Future<void> main() async {
   try {
     WidgetsFlutterBinding.ensureInitialized();
-    if (kIsWeb) {
-      SemanticsBinding.instance.ensureSemantics();
-    }
+    // لا نفرض شجرة semantics على كل زوار الويب: فتحها لكل أحد يكلّف
+    // رسمًا مستمرًا، والمتصفح يفعّلها تلقائيًا عند احتياج قارئ الشاشة.
     if (Firebase.apps.isEmpty) {
       await Firebase.initializeApp(options: EnvConfig.config.firebaseOptions);
     }
