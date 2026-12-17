@@ -174,18 +174,10 @@
   <picture id="splash">
     <source srcset="splash/img/light-1x.png 1x, splash/img/light-2x.png 2x" media="(prefers-color-scheme: light)">
     <source srcset="splash/img/dark-1x.png 1x, splash/img/dark-2x.png 2x" media="(prefers-color-scheme: dark)">
-    <img class="center" aria-hidden="true" src="splash/img/light-1x.png" alt="">
+    <img class="center" aria-hidden="true" src="splash/img/light-1x.png" alt="" fetchpriority="high">
   </picture>
 
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
-          .then((reg) => console.log('SW registered:', reg.scope))
-          .catch((err) => console.log('SW registration failed:', err));
-      });
-    }
-  </script>
+  <!-- flutter_bootstrap.js يسجّل service worker تلقائيًا، فلا نكرر التسجيل هنا. -->
   <script src="flutter_bootstrap.js" async=""></script>
 </body>
 
