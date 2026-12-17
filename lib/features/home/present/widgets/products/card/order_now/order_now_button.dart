@@ -1,9 +1,8 @@
-import 'package:elzefir/core/utils/extensions/theme_ext.dart';
 import 'package:elzefir/core/utils/whatsapp_number.dart';
+import 'package:elzefir/core/widgets/buttons/primary_cta_button.dart';
 import 'package:elzefir/features/home/present/widgets/site_text/site_text_cache.dart';
 import 'package:elzefir/features/products/domain/entities/product_entity.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -22,21 +21,12 @@ class OrderNowButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: FilledButton.icon(
-        style: FilledButton.styleFrom(
-          visualDensity: .compact,
-          padding: .symmetric(horizontal: 14.w, vertical: 4.h),
-          minimumSize: Size(0, 34.h),
-          tapTargetSize: .shrinkWrap,
-        ),
-        onPressed: () {
-          _openOrderNow(context);
-        },
-        icon: const FaIcon(FontAwesomeIcons.bagShopping, size: 14),
-        label: Text('اطلب الآن', style: context.textTheme.labelMedium),
-      ),
+    return PrimaryCtaButton(
+      label: 'اطلب الآن',
+      icon: const FaIcon(FontAwesomeIcons.bagShopping),
+      onPressed: () {
+        _openOrderNow(context);
+      },
     );
   }
 
