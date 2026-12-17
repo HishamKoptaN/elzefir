@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../whatsapp_order/quantity/fish_count_options.dart';
 import '../whatsapp_order/whatsapp_order_dialog.dart';
 import '../whatsapp_order/whatsapp_order_options.dart';
 import '../whatsapp_order/whatsapp_order_quantity.dart';
@@ -78,6 +79,9 @@ class _OrderNowButtonState extends State<OrderNowButton> {
     final options = quantityOptionsFor(
       product,
       SiteTextCache.cachedValue(whatsAppQuantitiesSettingKey, ''),
+      fishAverageWeightKg: fishAverageWeightFrom(
+        SiteTextCache.cachedValue(fishAverageWeightSettingKey, ''),
+      ),
     );
     final quantity = await WhatsAppOrderDialog.show(context, options: options);
     if (quantity == null || !context.mounted) return;
