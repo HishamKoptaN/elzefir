@@ -5,6 +5,7 @@ import '../../../core/utils/whatsapp_number.dart';
 import '../../../core/utils/whatsapp_template.dart';
 import '../../home/present/widgets/products/card/order_now/order_now_call.dart';
 import '../../home/present/widgets/products/card/order_now/order_now_choice_dialog.dart';
+import '../../home/present/widgets/products/card/whatsapp_order/quantity/fish_count_options.dart';
 import '../../home/present/widgets/products/card/whatsapp_order/whatsapp_order_dialog.dart';
 import '../../home/present/widgets/products/card/whatsapp_order/whatsapp_order_options.dart';
 import '../../home/present/widgets/products/card/whatsapp_order/whatsapp_order_quantity.dart';
@@ -106,11 +107,12 @@ Future<void> openDishWhatsAppOrder({
 }) async {
   final quantity = await WhatsAppOrderDialog.show(
     context,
-    options: filterWeightOptions(
-      WhatsAppOrderQuantity.parse(
-        SiteTextCache.cachedValue(whatsAppQuantitiesSettingKey, ''),
+    options: weightOptionsFor(
+      rawSetting: SiteTextCache.cachedValue(whatsAppQuantitiesSettingKey, ''),
+      availableWeights: availableWeights,
+      averageWeightKg: fishAverageWeightFrom(
+        SiteTextCache.cachedValue(fishAverageWeightSettingKey, ''),
       ),
-      availableWeights,
     ),
   );
   if (quantity == null || !context.mounted) return;
