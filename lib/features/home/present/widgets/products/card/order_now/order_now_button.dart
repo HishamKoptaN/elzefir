@@ -13,11 +13,25 @@ import 'order_now_call.dart';
 import 'order_now_choice_dialog.dart';
 
 /// زر «اطلب الآن» على كارت المنتج: اتصال بالمطعم أو طلب عبر واتساب.
-class OrderNowButton extends StatelessWidget {
+class OrderNowButton extends StatefulWidget {
   const OrderNowButton({super.key, required this.product});
 
   /// المنتج المطلوب طلبه.
   final ProductEntity product;
+
+  @override
+  State<OrderNowButton> createState() {
+    return _OrderNowButtonState();
+  }
+}
+
+class _OrderNowButtonState extends State<OrderNowButton> {
+  /// يمنع فتح أكثر من نافذة طلب واحدة عند الضغط المتكرر السريع.
+  bool _opening = false;
+
+  ProductEntity get product {
+    return widget.product;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +45,16 @@ class OrderNowButton extends StatelessWidget {
   }
 
   Future<void> _openOrderNow(BuildContext context) async {
+    if (_opening) return;
+    _opening = true;
+    try {
+      await _chooseAndOrder(context);
+    } finally {
+      _opening = false;
+    }
+  }
+
+  Future<void> _chooseAndOrder(BuildContext context) async {
     final choice = await OrderNowChoiceDialog.show(
       context,
       phoneLabel: SiteTextCache.cachedValue(
