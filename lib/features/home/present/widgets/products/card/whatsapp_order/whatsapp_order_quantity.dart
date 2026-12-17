@@ -40,7 +40,9 @@ class WhatsAppOrderQuantity {
     WhatsAppOrderQuantity(label: 'ثمن كيلو', kilograms: 0.125),
     WhatsAppOrderQuantity(label: 'نص كيلو', kilograms: 0.5),
     WhatsAppOrderQuantity(label: 'كيلو', kilograms: 1),
+    WhatsAppOrderQuantity(label: 'كيلو ونص', kilograms: 1.5),
     WhatsAppOrderQuantity(label: 'اتنين كيلو', kilograms: 2),
+    WhatsAppOrderQuantity(label: 'اتنين كيلو ونص', kilograms: 2.5),
   ];
 
   /// يقرأ إعداد الداشبورد: سطر لكل كمية بالصيغة `العنوان | الوزن بالكيلو`.
