@@ -87,6 +87,30 @@ void main() {
     expect(fake.launchCount, 0);
   });
 
+  testWidgets('dismissing the choice dialog by barrier does not launch', (
+    tester,
+  ) async {
+    final fake = installFake();
+    await pumpButton(tester, const ProductEntity(name: 'سلمون'));
+
+    await openOrderNow(tester);
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+
+    expect(fake.launchCount, 0);
+  });
+
+  testWidgets('double tap opens a single choice dialog', (tester) async {
+    installFake();
+    await pumpButton(tester, const ProductEntity(name: 'سلمون'));
+
+    await tester.tap(find.text('اطلب الآن'));
+    await tester.tap(find.text('اطلب الآن'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('اختار طريقة الطلب:'), findsOneWidget);
+  });
+
   testWidgets('call choice launches tel without quantity dialog', (
     tester,
   ) async {

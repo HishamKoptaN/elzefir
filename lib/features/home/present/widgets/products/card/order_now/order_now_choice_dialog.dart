@@ -43,28 +43,30 @@ class OrderNowChoiceDialog extends StatelessWidget {
           const Text('اطلب الآن'),
         ],
       ),
-      content: Column(
-        mainAxisSize: .min,
-        crossAxisAlignment: .stretch,
-        children: [
-          const Text('اختار طريقة الطلب:'),
-          Gap(12.h),
-          _choiceTile(
-            context,
-            icon: FontAwesomeIcons.phone,
-            title: 'اتصال بالمطعم',
-            subtitle: phoneLabel,
-            choice: .call,
-          ),
-          Gap(8.h),
-          _choiceTile(
-            context,
-            icon: FontAwesomeIcons.whatsapp,
-            title: 'طلب عبر واتساب',
-            subtitle: 'رسالة جاهزة بالمنتج والكمية',
-            choice: .whatsapp,
-          ),
-        ],
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: .min,
+          crossAxisAlignment: .stretch,
+          children: [
+            const Text('اختار طريقة الطلب:'),
+            Gap(12.h),
+            _choiceTile(
+              context,
+              icon: FontAwesomeIcons.phone,
+              title: 'اتصال بالمطعم',
+              subtitle: phoneLabel,
+              choice: .call,
+            ),
+            Gap(8.h),
+            _choiceTile(
+              context,
+              icon: FontAwesomeIcons.whatsapp,
+              title: 'طلب عبر واتساب',
+              subtitle: 'رسالة جاهزة بالمنتج والكمية',
+              choice: .whatsapp,
+            ),
+          ],
+        ),
       ),
       actions: [
         TextButton(
