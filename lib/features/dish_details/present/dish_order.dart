@@ -107,12 +107,14 @@ Future<void> openDishWhatsAppOrder({
 }) async {
   final quantity = await WhatsAppOrderDialog.show(
     context,
-    options: weightOptionsFor(
-      rawSetting: SiteTextCache.cachedValue(whatsAppQuantitiesSettingKey, ''),
-      availableWeights: availableWeights,
-      averageWeightKg: fishAverageWeightFrom(
-        SiteTextCache.cachedValue(fishAverageWeightSettingKey, ''),
+    options: filterWeightOptions(
+      WhatsAppOrderQuantity.parse(
+        SiteTextCache.cachedValue(whatsAppQuantitiesSettingKey, ''),
       ),
+      availableWeights,
+    ),
+    fishDefaultWeightKg: fishAverageWeightFrom(
+      SiteTextCache.cachedValue(fishAverageWeightSettingKey, ''),
     ),
   );
   if (quantity == null || !context.mounted) return;

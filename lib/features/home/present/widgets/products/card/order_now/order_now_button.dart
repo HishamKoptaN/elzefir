@@ -79,11 +79,16 @@ class _OrderNowButtonState extends State<OrderNowButton> {
     final options = quantityOptionsFor(
       product,
       SiteTextCache.cachedValue(whatsAppQuantitiesSettingKey, ''),
-      fishAverageWeightKg: fishAverageWeightFrom(
-        SiteTextCache.cachedValue(fishAverageWeightSettingKey, ''),
-      ),
     );
-    final quantity = await WhatsAppOrderDialog.show(context, options: options);
+    final quantity = await WhatsAppOrderDialog.show(
+      context,
+      options: options,
+      fishDefaultWeightKg: isWeightUnit(product.priceUnitLabel)
+          ? fishAverageWeightFrom(
+              SiteTextCache.cachedValue(fishAverageWeightSettingKey, ''),
+            )
+          : null,
+    );
     if (quantity == null || !context.mounted) return;
 
     final message = buildWhatsAppOrderMessage(
