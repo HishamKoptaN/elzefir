@@ -73,15 +73,19 @@ void main() {
   });
 
   group('الطلب بالعدد', () {
-    test('أعداد السمك تُبنى بوزن تقريبي', () {
-      final options = fishCountQuantities(averageWeightKg: 0.5);
-
-      expect(options.map((option) => option.label).toList(), [
+    test('يبني عنوان العدد مع الوزن التقريبي', () {
+      expect(
+        fishCountLabel(count: 1, totalWeightKg: 0.5),
         '1 سمكة (≈ 0.5 كجم)',
+      );
+      expect(
+        fishCountLabel(count: 2, totalWeightKg: 1),
         '2 سمكتين (≈ 1 كجم)',
+      );
+      expect(
+        fishCountLabel(count: 4, totalWeightKg: 2),
         '4 سمكات (≈ 2 كجم)',
-      ]);
-      expect(options.map((option) => option.kilograms).toList(), [0.5, 1, 2]);
+      );
     });
 
     test('الوزن الافتراضي يُستخدم عند إعداد فارغ أو خاطئ', () {
@@ -91,27 +95,6 @@ void main() {
 
     test('يقرأ متوسط الوزن بالأرقام العربية', () {
       expect(fishAverageWeightFrom('٠٫٧٥'), 0.75);
-    });
-
-    test('خيارات الوزن تجمع الأوزان وأعداد السمك', () {
-      final options = weightOptionsFor(
-        rawSetting: 'نص كيلو | 0.5',
-        availableWeights: const [],
-        averageWeightKg: 0.5,
-      );
-
-      expect(options.first.label, 'نص كيلو');
-      expect(options.any((option) => option.label.contains('سمكات')), isTrue);
-    });
-
-    test('quantityOptionsFor يضيف الأعداد عند تمرير المتوسط', () {
-      final options = quantityOptionsFor(
-        const ProductEntity(name: 'سلمون', priceUnit: 'كجم'),
-        'نص كيلو | 0.5',
-        fishAverageWeightKg: 0.5,
-      );
-
-      expect(options.any((option) => option.label.contains('سمكة')), isTrue);
     });
   });
 

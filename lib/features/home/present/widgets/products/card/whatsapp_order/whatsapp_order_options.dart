@@ -1,6 +1,5 @@
 import 'package:elzefir/features/products/domain/entities/product_entity.dart';
 
-import 'quantity/fish_count_options.dart';
 import 'whatsapp_order_quantity.dart';
 
 /// مفتاح إعداد الداشبورد لقائمة أوزان الطلب عبر واتساب.
@@ -33,35 +32,17 @@ List<WhatsAppOrderQuantity> filterWeightOptions(
   return filtered.isEmpty ? options : filtered;
 }
 
-/// خيارات الطلب بالوزن: أوزان الداشبورد ثم أعداد السمك بوزنها التقريبي.
-List<WhatsAppOrderQuantity> weightOptionsFor({
-  required String rawSetting,
-  required List<double> availableWeights,
-  required double averageWeightKg,
-}) {
-  return [
-    ...filterWeightOptions(
-      WhatsAppOrderQuantity.parse(rawSetting),
-      availableWeights,
-    ),
-    ...fishCountQuantities(averageWeightKg: averageWeightKg),
-  ];
-}
-
 /// خيارات الكمية المناسبة لوحدة بيع المنتج:
 /// أوزان يتحكم فيها الداشبورد للكيلو، وعدّ بسيط لبقية الوحدات (طبق / قطعة).
-/// تمرير [fishAverageWeightKg] يضيف خيارات الطلب بالعدد للسمك.
 List<WhatsAppOrderQuantity> quantityOptionsFor(
   ProductEntity product,
-  String rawSetting, {
-  double fishAverageWeightKg = 0,
-}) {
+  String rawSetting,
+) {
   final unit = product.priceUnitLabel;
   if (isWeightUnit(unit)) {
-    return weightOptionsFor(
-      rawSetting: rawSetting,
-      availableWeights: product.availableWeights,
-      averageWeightKg: fishAverageWeightKg,
+    return filterWeightOptions(
+      WhatsAppOrderQuantity.parse(rawSetting),
+      product.availableWeights,
     );
   }
   return [
