@@ -27,9 +27,6 @@ class $AssetsImagesGen {
   /// File path: assets/images/about.jpg
   AssetGenImage get aboutJpg => const AssetGenImage('assets/images/about.jpg');
 
-  /// File path: assets/images/about.svg
-  String get aboutSvg => 'assets/images/about.svg';
-
   /// File path: assets/images/gallery_cleanliness.jpg
   AssetGenImage get galleryCleanliness =>
       const AssetGenImage('assets/images/gallery_cleanliness.jpg');
@@ -64,7 +61,6 @@ class $AssetsImagesGen {
   /// List of all assets
   List<dynamic> get values => [
     aboutJpg,
-    aboutSvg,
     galleryCleanliness,
     galleryExperience10y,
     galleryFreshDaily,
@@ -79,31 +75,17 @@ class $AssetsImagesGen {
 class $AssetsLogosGen {
   const $AssetsLogosGen();
 
-  /// File path: assets/logos/logo.jpg
-  AssetGenImage get logoJpg => const AssetGenImage('assets/logos/logo.jpg');
-
   /// File path: assets/logos/logo.png
   AssetGenImage get logoPng => const AssetGenImage('assets/logos/logo.png');
-
-  /// File path: assets/logos/logo_mark.png
-  AssetGenImage get logoMark =>
-      const AssetGenImage('assets/logos/logo_mark.png');
 
   /// File path: assets/logos/solid_logo.png
   AssetGenImage get solidLogo =>
       const AssetGenImage('assets/logos/solid_logo.png');
 
-  /// File path: assets/logos/solid_logo1.png
-  AssetGenImage get solidLogo1 =>
-      const AssetGenImage('assets/logos/solid_logo1.png');
-
   /// List of all assets
   List<AssetGenImage> get values => [
-    logoJpg,
     logoPng,
-    logoMark,
     solidLogo,
-    solidLogo1,
   ];
 }
 
