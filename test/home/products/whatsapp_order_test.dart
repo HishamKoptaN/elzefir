@@ -8,15 +8,24 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('WhatsAppOrderQuantity', () {
-    test('defaults include eighth, half, one, two kilos', () {
+    test('defaults include eighth to two and a half kilos', () {
       final defaults = WhatsAppOrderQuantity.defaults;
       expect(defaults.map((q) => q.label).toList(), [
         'ثمن كيلو',
         'نص كيلو',
         'كيلو',
+        'كيلو ونص',
         'اتنين كيلو',
+        'اتنين كيلو ونص',
       ]);
-      expect(defaults.map((q) => q.kilograms).toList(), [0.125, 0.5, 1, 2]);
+      expect(defaults.map((q) => q.kilograms).toList(), [
+        0.125,
+        0.5,
+        1,
+        1.5,
+        2,
+        2.5,
+      ]);
     });
 
     test('parse reads dashboard lines and ignores invalid ones', () {
