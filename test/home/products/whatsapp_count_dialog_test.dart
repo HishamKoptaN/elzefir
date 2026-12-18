@@ -6,8 +6,9 @@ import 'package:material_ui/material_ui.dart';
 
 Future<void> _openDialog(
   WidgetTester tester,
-  void Function(WhatsAppOrderQuantity?) onResult,
-) async {
+  void Function(WhatsAppOrderQuantity?) onResult, {
+  double? fishDefaultWeightKg = 0.5,
+}) async {
   await tester.pumpWidget(
     ScreenUtilInit(
       designSize: const Size(360, 690),
@@ -21,7 +22,7 @@ Future<void> _openDialog(
                     final result = await WhatsAppOrderDialog.show(
                       context,
                       options: WhatsAppOrderQuantity.defaults,
-                      fishDefaultWeightKg: 0.5,
+                      fishDefaultWeightKg: fishDefaultWeightKg,
                     );
                     onResult(result);
                   },
@@ -37,6 +38,35 @@ Future<void> _openDialog(
 }
 
 void main() {
+  testWidgets('no count toggle without a default fish weight', (tester) async {
+    await _openDialog(tester, (_) {}, fishDefaultWeightKg: null);
+
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('بالعدد'), findsNothing);
+    expect(find.text('بالوزن'), findsNothing);
+  });
+
+  testWidgets('switching back to weight keeps confirm enabled', (
+    tester,
+  ) async {
+    WhatsAppOrderQuantity? result;
+    await _openDialog(tester, (value) => result = value);
+
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('بالعدد'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('بالوزن'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('تأكيد وإرسال'));
+    await tester.pumpAndSettle();
+
+    expect(result, WhatsAppOrderQuantity.defaults.first);
+  });
+
   testWidgets('count mode returns the count with approximate weight', (
     tester,
   ) async {
