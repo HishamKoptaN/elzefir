@@ -1,0 +1,33 @@
+import 'package:elzefir/core/data/models/country_model.dart';
+import 'package:elzefir/core/data/models/device_model.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('DeviceModel يقرأ الحقول ويكتبها بنفس المفاتيح', () {
+    final model = DeviceModel.fromJson({
+      'model': 'iPhone 15',
+      'os': 'iOS 18',
+      'device_id': 'abc',
+    });
+
+    expect(model.model, 'iPhone 15');
+    expect(model.os, 'iOS 18');
+    expect(model.deviceId, 'abc');
+    expect(model.toJson(), {
+      'model': 'iPhone 15',
+      'os': 'iOS 18',
+      'device_id': 'abc',
+    });
+  });
+
+  test('CountryModel يقرأ الحقول ويقبل الغياب', () {
+    final model = CountryModel.fromJson({'id': 1, 'code': 'EG'});
+
+    expect(model.id, 1);
+    expect(model.code, 'EG');
+
+    final empty = CountryModel.fromJson(const {});
+    expect(empty.id, isNull);
+    expect(empty.code, isNull);
+  });
+}
