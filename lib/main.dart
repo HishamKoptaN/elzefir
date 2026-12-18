@@ -15,7 +15,6 @@ import 'package:intl/intl.dart' as intl;
 import 'core/widgets/custom_error_widget.dart';
 import 'core/di/dependency_injection.dart';
 
-import 'package:flutter/rendering.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 
 @JS('removeSplashFromWeb')
