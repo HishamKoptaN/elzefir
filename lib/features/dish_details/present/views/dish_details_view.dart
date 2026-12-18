@@ -220,7 +220,8 @@ class _DishDetailsViewState extends State<DishDetailsView>
                         ),
                       ),
                       Positioned(
-                        top: 16.h,
+                        // تحت شريط الأدوات حتى لا تتداخل الشارات مع أزراره.
+                        top: MediaQuery.paddingOf(context).top + 64.h,
                         left: 16.w,
                         right: 16.w,
                         child: Row(
