@@ -1,0 +1,58 @@
+import 'package:elzefir/core/data/models/realtime_event_model.dart';
+import 'package:elzefir/core/data/models/user.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('User يعتمد القيم الافتراضية عند غياب الحقول', () {
+    final user = User.fromJson(const <String, dynamic>{});
+
+    expect(user.id, -1);
+    expect(user.avatar, '');
+    expect(user.name, '');
+    expect(user.phone, '');
+    expect(user.status, isFalse);
+    expect(user.email, isNull);
+  });
+
+  test('User يقرأ الحقول الكاملة والتواريخ', () {
+    final user = User.fromJson({
+      'id': 5,
+      'avatar': 'a.png',
+      'name': 'أحمد',
+      'email': 'a@b.com',
+      'phone': '0100',
+      'online_offline': 'online',
+      'status': true,
+      'created_at': '2026-12-18T10:00:00.000',
+      'updated_at': '2026-12-18T11:00:00.000',
+    });
+
+    expect(user.id, 5);
+    expect(user.name, 'أحمد');
+    expect(user.onlineOffline, 'online');
+    expect(user.status, isTrue);
+    expect(user.createdAt, DateTime(2026, 12, 18, 10));
+  });
+
+  test('RealtimeEventModel يقرأ الطلب والحزمة والدولة', () {
+    final event = RealtimeEventModel.fromJson({
+      'id': 1,
+      'order_num': 'O-1',
+      'name': 'أحمد',
+      'status': true,
+      'total_amount': '250',
+      'country_code': 'EG',
+      'created_at': '2026-12-18',
+      'updated_at': '2026-12-18',
+      'package': {'id': 2, 'name': 'باقة'},
+      'distribution_country': {'id': 3, 'name': 'مصر'},
+      'changes': {'x': 1},
+    });
+
+    expect(event.orderNum, 'O-1');
+    expect(event.totalAmount, '250');
+    expect(event.package?.name, 'باقة');
+    expect(event.distributionCountry?.name, 'مصر');
+    expect(event.changes?['x'], 1);
+  });
+}
