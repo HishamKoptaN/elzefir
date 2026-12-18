@@ -69,6 +69,24 @@ void main() {
     expect(roundTrip.availableWeights, [0.5, 1]);
   });
 
+  test('CookingMethodModel وAdditionModel يقرآن JSON', () {
+    final method = CookingMethodModel.fromJson({
+      'id': 1,
+      'name': 'مشوي',
+      'isDefault': true,
+    });
+    final addition = AdditionModel.fromJson({
+      'id': 2,
+      'name': 'طحينة',
+      'price': '15',
+    });
+
+    expect(method.name, 'مشوي');
+    expect(method.isDefault, isTrue);
+    expect(addition.name, 'طحينة');
+    expect(addition.price, '15');
+  });
+
   group('CategoryModel.fromJson', () {
     test('يقرأ المعرف والاسم', () {
       final model = CategoryModel.fromJson({'id': 3, 'name': 'أسماك'});
