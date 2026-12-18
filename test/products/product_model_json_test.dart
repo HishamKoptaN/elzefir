@@ -49,6 +49,26 @@ void main() {
     });
   });
 
+  test('toJson يعيد الحقول ويمكن قراءتها مجددًا', () {
+    const model = ProductModel(
+      id: 5,
+      name: 'سلمون',
+      price: '180',
+      priceUnit: 'كجم',
+      availableWeights: [0.5, 1],
+    );
+
+    final json = model.toJson();
+
+    expect(json['id'], 5);
+    expect(json['name'], 'سلمون');
+    expect(json['availableWeights'], [0.5, 1]);
+
+    final roundTrip = ProductModel.fromJson(json);
+    expect(roundTrip.name, 'سلمون');
+    expect(roundTrip.availableWeights, [0.5, 1]);
+  });
+
   group('CategoryModel.fromJson', () {
     test('يقرأ المعرف والاسم', () {
       final model = CategoryModel.fromJson({'id': 3, 'name': 'أسماك'});
