@@ -24,6 +24,19 @@ void main() {
       );
     });
 
+    test('copyWith يحافظ على الحقول الأخرى', () {
+      final filter = const OrdersFilterModel(
+        searchQuery: 'بوري',
+        unifiedValueIds: [1],
+      );
+
+      final updated = filter.copyWith(unifiedValueIds: [1, 2]);
+
+      expect(updated.searchQuery, 'بوري');
+      expect(updated.unifiedValueIds, [1, 2]);
+      expect(updated.hasActiveFilters, isTrue);
+    });
+
     test('يتفعّل مع كل حقل آخر', () {
       expect(
         OrdersFilterModel(fromDate: DateTime(2026)).hasActiveFilters,
