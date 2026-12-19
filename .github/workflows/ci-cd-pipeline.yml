@@ -31,3 +31,25 @@ jobs:
       pull-requests: write
     uses: HishamKoptaN/ci_cd_pipeline/.github/workflows/50-firebase-hosting.yml@prod
     secrets: inherit
+  # فحص بناء Android للبيئتين. يتخطى نفسه برسالة واضحة إن غاب السر.
+  android_build:
+    if: github.ref_name == 'dev' || github.ref_name == 'prod'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: ${{ github.ref_name }}
+    env:
+      GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+    steps:
+      - name: Skip notice - missing secrets
+        if: env.GOOGLE_SERVICES_JSON == ''
+        run: echo "::notice title=Skipped Android build::GOOGLE_SERVICES_JSON is empty; the build was skipped"
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          channel: "stable"
+          cache: true
+      - if: env.GOOGLE_SERVICES_JSON != ''
+        run: printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+      - if: env.GOOGLE_SERVICES_JSON != ''
+        run: flutter build apk --debug --flavor ${{ github.ref_name }} --dart-define=ENV=${{ github.ref_name }}
