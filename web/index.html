@@ -149,6 +149,20 @@
       width: min(48vh, 380px);
       max-width: 76vw;
       height: auto;
+      animation: 1s ease-in-out 0s infinite alternate breathe;
+      opacity: 0.66;
+      transition: opacity 0.4s;
+    }
+
+    /* ندمج توسيط .center داخل الأنيميشن حتى لا يلغيه التحويل. */
+    @keyframes breathe {
+      from {
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      to {
+        transform: translate(-50%, -50%) scale(0.95);
+      }
     }
 
     @media (prefers-color-scheme: dark) {
