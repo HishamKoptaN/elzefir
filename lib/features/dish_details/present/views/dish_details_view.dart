@@ -662,7 +662,7 @@ class _DishDetailsViewState extends State<DishDetailsView>
                   Expanded(
                     child: PrimaryCtaButton(
                       label: 'اطلب الآن',
-                      icon: const FaIcon(FontAwesomeIcons.bagShopping),
+                      icon: const FaIcon(FontAwesomeIcons.basketShopping),
                       onPressed: () {
                         openDishOrderNow(
                           context: context,
