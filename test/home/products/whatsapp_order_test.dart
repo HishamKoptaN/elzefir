@@ -54,6 +54,14 @@ void main() {
       expect(message, 'طلب سلمون: كيلو');
     });
 
+    test('parse يتجاهل السطر المكرر بنفس العنوان', () {
+      final parsed = WhatsAppOrderQuantity.parse('كيلو | 1\nكيلو | 2');
+
+      expect(parsed, [
+        const WhatsAppOrderQuantity(label: 'كيلو', kilograms: 1),
+      ]);
+    });
+
     test('parse falls back to defaults when setting is empty', () {
       expect(WhatsAppOrderQuantity.parse(''), WhatsAppOrderQuantity.defaults);
     });
