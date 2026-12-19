@@ -15,6 +15,7 @@ import '../../../features/info_pages/present/views/about_view.dart';
 import '../../../features/info_pages/present/views/contact_view.dart';
 import '../../../features/info_pages/present/views/privacy_view.dart';
 import '../../../features/info_pages/present/views/terms_view.dart';
+import '../../../features/profile/present/views/profile_view.dart';
 import '../../../features/products/domain/entities/product_entity.dart';
 import '../../utils/extensions/theme_ext.dart';
 import '../app_route.dart';
@@ -47,6 +48,14 @@ class RouteConfig {
         path: '/${AuthView.routeName}',
         builder: (context, state) {
           return const AuthView();
+        },
+      ),
+      appRoute(
+        name: ProfileView.routeName,
+        path: '/${ProfileView.routeName}',
+        guards: AppGuards.authenticated,
+        builder: (context, state) {
+          return const ProfileView();
         },
       ),
       appRoute(
