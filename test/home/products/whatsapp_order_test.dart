@@ -37,6 +37,23 @@ void main() {
       expect(parsed.map((q) => q.kilograms).toList(), [0.25, 1]);
     });
 
+    test('parse يقبل الأرقام العربية والفاصلة العشرية العربية', () {
+      final parsed = WhatsAppOrderQuantity.parse('نص كيلو | ٠٫٥');
+
+      expect(parsed.single.label, 'نص كيلو');
+      expect(parsed.single.kilograms, 0.5);
+    });
+
+    test('رسالة الطلب تستخدم قالب الداشبورد', () {
+      final message = buildWhatsAppOrderMessage(
+        productName: 'سلمون',
+        quantityLabel: 'كيلو',
+        template: 'طلب {product}: {quantity}',
+      );
+
+      expect(message, 'طلب سلمون: كيلو');
+    });
+
     test('parse falls back to defaults when setting is empty', () {
       expect(WhatsAppOrderQuantity.parse(''), WhatsAppOrderQuantity.defaults);
     });
