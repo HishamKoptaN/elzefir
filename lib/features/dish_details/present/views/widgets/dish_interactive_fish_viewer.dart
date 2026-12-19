@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -44,7 +46,9 @@ class _DishInteractiveFishViewerState extends State<DishInteractiveFishViewer> {
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
     final textTheme = context.textTheme;
-    final size = 230.r;
+    // لا تتجاوز الدائرة ربع ارتفاع الشاشة حتى لا تُقطع خلف الشريط السفلي
+    // على الأجهزة القصيرة.
+    final size = math.min(230.r, MediaQuery.sizeOf(context).height * 0.26);
 
     return Column(
       children: [
