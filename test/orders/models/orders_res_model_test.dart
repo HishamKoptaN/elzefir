@@ -51,6 +51,29 @@ void main() {
     expect(model.meta, isNull);
   });
 
+  test('يقرأ حالة الطلب والترقيم', () {
+    final model = OrdersResModel.fromJson({
+      'data': [
+        {
+          'id': 1,
+          'salla_order_status': {'id': 2, 'name': 'جديد'},
+        },
+      ],
+      'meta': {
+        'total': 10,
+        'total_pages': 2,
+        'current_page': 1,
+        'per_page': 5,
+        'has_next_page': true,
+        'has_previous_page': false,
+      },
+    });
+
+    expect(model.orders!.single.sallaOrderStatus, isNotNull);
+    expect(model.meta?.total, 10);
+    expect(model.meta?.hasNextPage, isTrue);
+  });
+
   test('OrdersResModel.fromJson يقبل استجابة فارغة', () {
     final model = OrdersResModel.fromJson(const <String, dynamic>{});
 
