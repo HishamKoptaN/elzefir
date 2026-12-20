@@ -32,6 +32,18 @@ void main() {
       expect(data['isMostRequested'], isNull);
     });
 
+    test('يطبّع السعر والوقت والوحدة الرقمية', () {
+      final data = normalizeProductDoc({
+        'priceUnit': 3,
+        'settlementTime': '30',
+        'price': 99.5,
+      });
+
+      expect(data['priceUnit'], '3');
+      expect(data['settlementTime'], 30);
+      expect(data['price'], '99.5');
+    });
+
     test('يتخطى عناصر قوائم الخرائط غير الصالحة', () {
       final data = normalizeProductDoc({
         'cookingMethods': [
