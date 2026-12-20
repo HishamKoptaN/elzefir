@@ -34,6 +34,16 @@ void main() {
     expect(user.createdAt, DateTime(2026, 12, 18, 10));
   });
 
+  test('PackageModel وDistributionCountry يقرآن JSON', () {
+    final package = PackageModel.fromJson({'id': 2, 'name': 'باقة'});
+    final country = DistributionCountry.fromJson({'id': 3, 'name': 'مصر'});
+
+    expect(package.id, 2);
+    expect(package.name, 'باقة');
+    expect(country.id, 3);
+    expect(country.name, 'مصر');
+  });
+
   test('RealtimeEventModel يقرأ الطلب والحزمة والدولة', () {
     final event = RealtimeEventModel.fromJson({
       'id': 1,
