@@ -47,22 +47,28 @@ class _HomeViewState extends State<HomeView> {
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeOut,
       );
-      // القوائم الكسولة تُبنى تدريجيًا فتتحرك إزاحة الهدف؛ نقفز بإعادة
-      // الحساب حتى تثبت بدل الاعتماد على تقدير واحد.
-      for (var attempt = 0; attempt < 12; attempt++) {
+      // القوائم الكسولة تُبنى تدريجيًا: القسم البعيد قد لا يكون له موضع بعد،
+      // فتتقدم شاشة شاشة حتى يُبنى، ثم تقفز إلى إزاحته الدقيقة.
+      for (var attempt = 0; attempt < 30; attempt++) {
+        final position = scrollController.position;
         final target = sectionScrollTarget(
           key: key,
           controller: scrollController,
           topKey: heroKey,
         );
-        if (target == null) return;
-        final position = scrollController.position;
-        final clamped = target.clamp(
-          position.minScrollExtent,
-          position.maxScrollExtent,
-        );
-        if ((scrollController.offset - clamped).abs() < 2) return;
-        scrollController.jumpTo(clamped);
+        final double next;
+        if (target != null) {
+          next = target.clamp(
+            position.minScrollExtent,
+            position.maxScrollExtent,
+          );
+          if ((scrollController.offset - next).abs() < 2) return;
+        } else {
+          next = (scrollController.offset + position.viewportDimension * 0.8)
+              .clamp(position.minScrollExtent, position.maxScrollExtent);
+          if ((scrollController.offset - next).abs() < 2) return;
+        }
+        scrollController.jumpTo(next);
         await WidgetsBinding.instance.endOfFrame;
       }
     } finally {
