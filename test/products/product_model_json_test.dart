@@ -69,6 +69,16 @@ void main() {
     expect(roundTrip.availableWeights, [0.5, 1]);
   });
 
+  test('يتجاهل الحقول غير المعروفة في المستند', () {
+    final model = ProductModel.fromJson({
+      'name': 'سلمون',
+      'unknown_field': 1,
+      'nested_unknown': {'a': 'b'},
+    });
+
+    expect(model.name, 'سلمون');
+  });
+
   test('CookingMethodModel وAdditionModel يقرآن JSON', () {
     final method = CookingMethodModel.fromJson({
       'id': 1,
