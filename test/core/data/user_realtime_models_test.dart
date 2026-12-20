@@ -54,6 +54,14 @@ void main() {
     expect(country.name, 'مصر');
   });
 
+  test('PackageModel وDistributionCountry يكتبان JSON', () {
+    final package = PackageModel(id: 2, name: 'باقة');
+    final country = DistributionCountry(id: 3, name: 'مصر');
+
+    expect(package.toJson(), {'id': 2, 'name': 'باقة'});
+    expect(country.toJson(), {'id': 3, 'name': 'مصر'});
+  });
+
   test('RealtimeEventModel يقرأ الطلب والحزمة والدولة', () {
     final event = RealtimeEventModel.fromJson({
       'id': 1,
