@@ -38,7 +38,7 @@ class _OrderNowButtonState extends State<OrderNowButton> {
   Widget build(BuildContext context) {
     return PrimaryCtaButton(
       label: 'اطلب الآن',
-      icon: const FaIcon(FontAwesomeIcons.basketShopping),
+      icon: const FaIcon(FontAwesomeIcons.cartShopping),
       onPressed: () {
         _openOrderNow(context);
       },
