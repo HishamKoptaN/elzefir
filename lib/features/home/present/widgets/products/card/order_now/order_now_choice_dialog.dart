@@ -38,7 +38,7 @@ class OrderNowChoiceDialog extends StatelessWidget {
     return AlertDialog(
       title: Row(
         children: [
-          FaIcon(FontAwesomeIcons.bagShopping, color: colors.primary, size: 20),
+          FaIcon(FontAwesomeIcons.cartShopping, color: colors.primary, size: 20),
           Gap(10.w),
           const Text('اطلب الآن'),
         ],
