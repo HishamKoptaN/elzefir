@@ -20,6 +20,15 @@ void main() {
     });
   });
 
+  test('DeviceModel يمكن قراءته من مخرج toJson', () {
+    const model = DeviceModel(model: 'Pixel', os: 'Android', deviceId: 'd2');
+
+    final round = DeviceModel.fromJson(model.toJson());
+
+    expect(round.model, 'Pixel');
+    expect(round.deviceId, 'd2');
+  });
+
   test('CountryModel يقرأ الحقول ويقبل الغياب', () {
     final model = CountryModel.fromJson({'id': 1, 'code': 'EG'});
 
