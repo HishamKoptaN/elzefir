@@ -97,6 +97,16 @@ void main() {
     expect(addition.price, '15');
   });
 
+  test('CookingMethodModel toJson يعيد الحقول', () {
+    const model = CookingMethodModel(id: 1, name: 'مشوي', isDefault: true);
+
+    final json = model.toJson();
+
+    expect(json['id'], 1);
+    expect(json['name'], 'مشوي');
+    expect(json['isDefault'], isTrue);
+  });
+
   group('CategoryModel.fromJson', () {
     test('يقرأ المعرف والاسم', () {
       final model = CategoryModel.fromJson({'id': 3, 'name': 'أسماك'});
