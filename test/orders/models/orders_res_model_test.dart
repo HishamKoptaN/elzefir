@@ -74,6 +74,17 @@ void main() {
     expect(model.meta?.hasNextPage, isTrue);
   });
 
+  test('toJson يكتب الحقول المسطحة', () {
+    final model = OrdersResModel(
+      orders: [OrderModel(id: 2, createdAt: 'x')],
+    );
+
+    final json = model.toJson();
+
+    expect((json['data'] as List).length, 1);
+    expect(json['meta'], isNull);
+  });
+
   test('OrdersResModel.fromJson يقبل استجابة فارغة', () {
     final model = OrdersResModel.fromJson(const <String, dynamic>{});
 
