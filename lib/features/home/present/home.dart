@@ -64,8 +64,9 @@ class _HomeViewState extends State<HomeView> {
           );
           if ((scrollController.offset - next).abs() < 2) return;
         } else {
-          next = (scrollController.offset + position.viewportDimension * 0.8)
-              .clamp(position.minScrollExtent, position.maxScrollExtent);
+          // لا موضع بعد للقسم: نقفز لنهاية الصفحة فتُبنى كل الأقسام،
+          // ثم نحسب موضعه الدقيق في المحاولة التالية.
+          next = position.maxScrollExtent;
           if ((scrollController.offset - next).abs() < 2) return;
         }
         scrollController.jumpTo(next);
