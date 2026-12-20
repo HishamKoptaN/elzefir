@@ -30,19 +30,31 @@ class _HomeViewState extends State<HomeView> {
   final aboutKey = GlobalKey();
   final reviewsKey = GlobalKey();
   final contactKey = GlobalKey();
+  final sectionScrollInProgress = ValueNotifier(false);
 
   Future<void> scrollToSection(GlobalKey key) async {
-    final target = sectionScrollTarget(
-      key: key,
-      controller: scrollController,
-      topKey: heroKey,
-    );
-    if (target == null) return;
-    await scrollController.animateTo(
-      target,
-      duration: const Duration(milliseconds: 500),
-      curve: Curves.easeInOut,
-    );
+    if (sectionScrollInProgress.value) return;
+    sectionScrollInProgress.value = true;
+    try {
+      // قائمة المنتجات تُبنى تدريجيًا، فإزاحة الهدف تتغير أثناء الحركة؛
+      // نعيد المحاولة حتى تثبت بدل الاكتفاء بمحاولة واحدة.
+      for (var attempt = 0; attempt < 4; attempt++) {
+        final target = sectionScrollTarget(
+          key: key,
+          controller: scrollController,
+          topKey: heroKey,
+        );
+        if (target == null) return;
+        if ((scrollController.offset - target).abs() < 2) return;
+        await scrollController.animateTo(
+          target,
+          duration: const Duration(milliseconds: 320),
+          curve: Curves.easeOut,
+        );
+      }
+    } finally {
+      sectionScrollInProgress.value = false;
+    }
   }
 
   List<SectionNavItem> _navItems(RestaurantInfoEntity info) {
@@ -88,6 +100,7 @@ class _HomeViewState extends State<HomeView> {
   @override
   void dispose() {
     scrollController.dispose();
+    sectionScrollInProgress.dispose();
     super.dispose();
   }
 
@@ -110,6 +123,7 @@ class _HomeViewState extends State<HomeView> {
             ordersKey: ordersKey,
             reviewsKey: reviewsKey,
             contactKey: contactKey,
+            sectionScrollInProgress: sectionScrollInProgress,
             onProcudcts: () {
               scrollToSection(productsKey);
             },

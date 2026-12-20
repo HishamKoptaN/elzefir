@@ -72,7 +72,11 @@ void main() {
 
   tearDown(() async => getIt.reset());
 
-  Future<void> pumpLoader(WidgetTester tester, ProductsRepo repo) async {
+  Future<void> pumpLoader(
+    WidgetTester tester,
+    ProductsRepo repo, {
+    ValueNotifier<bool>? suspended,
+  }) async {
     getIt.registerSingleton<ProductsBloc>(
       ProductsBloc(productsUseCases: ProductsUseCase(productsRepo: repo)),
     );
@@ -82,8 +86,9 @@ void main() {
         child: Directionality(
           textDirection: TextDirection.ltr,
           child: ProductsAutoLoader(
-            child: SingleChildScrollView(
-              child: const SizedBox(height: 1200),
+            suspended: suspended,
+            child: const SingleChildScrollView(
+              child: SizedBox(height: 1200),
             ),
           ),
         ),
@@ -107,6 +112,34 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
 
+    expect(repo.loadMoreCalls, 1);
+  });
+
+  testWidgets('does not load while a section scroll is in progress', (
+    tester,
+  ) async {
+    final repo = _PagingRepo();
+    final suspended = ValueNotifier(true);
+    addTearDown(suspended.dispose);
+    await pumpLoader(tester, repo, suspended: suspended);
+
+    await tester.drag(
+      find.byType(SingleChildScrollView),
+      const Offset(0, -800),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(repo.loadMoreCalls, 0);
+
+    suspended.value = false;
+    await tester.drag(find.byType(SingleChildScrollView), const Offset(0, 200));
+    await tester.pump();
+    await tester.drag(
+      find.byType(SingleChildScrollView),
+      const Offset(0, -800),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
     expect(repo.loadMoreCalls, 1);
   });
 

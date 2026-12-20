@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -36,6 +37,7 @@ class BodyWidget extends StatefulWidget {
     required this.onProcudcts,
     required this.onAbout,
     required this.onContact,
+    this.sectionScrollInProgress,
   });
 
   final ScrollController controller;
@@ -49,6 +51,9 @@ class BodyWidget extends StatefulWidget {
   final VoidCallback onProcudcts;
   final VoidCallback onAbout;
   final VoidCallback onContact;
+
+  /// يشير إلى أن انتقالًا برمجيًا بين الأقسام جارٍ الآن.
+  final ValueListenable<bool>? sectionScrollInProgress;
 
   @override
   State<BodyWidget> createState() => _BodyWidgetState();
@@ -66,6 +71,7 @@ class _BodyWidgetState extends State<BodyWidget> {
     return RestaurantInfoBuilder(
       builder: (context, info) {
         return ProductsAutoLoader(
+          suspended: widget.sectionScrollInProgress,
           child: CustomScrollView(
             controller: widget.controller,
             physics: const BouncingScrollPhysics(),
