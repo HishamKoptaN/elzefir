@@ -20,6 +20,17 @@ void main() {
     expect(meta.hasPreviousPage, isFalse);
   });
 
+  test('toJson يعيد المفاتيح الأصلية ويمكن قراءتها مجددًا', () {
+    final meta = MetaModel(total: 3, currentPage: 1, hasNextPage: false);
+
+    final json = meta.toJson();
+
+    expect(json['total'], 3);
+    expect(json['current_page'], 1);
+    expect(json['has_next_page'], isFalse);
+    expect(MetaModel.fromJson(json).total, 3);
+  });
+
   test('fromJson يقبل الكائن الفارغ', () {
     final meta = MetaModel.fromJson(const <String, dynamic>{});
 
