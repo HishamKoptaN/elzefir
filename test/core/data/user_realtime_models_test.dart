@@ -34,6 +34,16 @@ void main() {
     expect(user.createdAt, DateTime(2026, 12, 18, 10));
   });
 
+  test('User toJson يكتب الحقول ويمكن قراءتها مجددًا', () {
+    final user = User(id: 5, name: 'أحمد', email: 'a@b.com');
+
+    final json = user.toJson();
+
+    expect(json['id'], 5);
+    expect(json['name'], 'أحمد');
+    expect(User.fromJson(json).email, 'a@b.com');
+  });
+
   test('PackageModel وDistributionCountry يقرآن JSON', () {
     final package = PackageModel.fromJson({'id': 2, 'name': 'باقة'});
     final country = DistributionCountry.fromJson({'id': 3, 'name': 'مصر'});
