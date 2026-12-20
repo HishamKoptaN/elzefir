@@ -36,21 +36,34 @@ class _HomeViewState extends State<HomeView> {
     if (sectionScrollInProgress.value) return;
     sectionScrollInProgress.value = true;
     try {
-      // قائمة المنتجات تُبنى تدريجيًا، فإزاحة الهدف تتغير أثناء الحركة؛
-      // نعيد المحاولة حتى تثبت بدل الاكتفاء بمحاولة واحدة.
-      for (var attempt = 0; attempt < 4; attempt++) {
+      final first = sectionScrollTarget(
+        key: key,
+        controller: scrollController,
+        topKey: heroKey,
+      );
+      if (first == null) return;
+      await scrollController.animateTo(
+        first,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+      // القوائم الكسولة تُبنى تدريجيًا فتتحرك إزاحة الهدف؛ نقفز بإعادة
+      // الحساب حتى تثبت بدل الاعتماد على تقدير واحد.
+      for (var attempt = 0; attempt < 12; attempt++) {
         final target = sectionScrollTarget(
           key: key,
           controller: scrollController,
           topKey: heroKey,
         );
         if (target == null) return;
-        if ((scrollController.offset - target).abs() < 2) return;
-        await scrollController.animateTo(
-          target,
-          duration: const Duration(milliseconds: 320),
-          curve: Curves.easeOut,
+        final position = scrollController.position;
+        final clamped = target.clamp(
+          position.minScrollExtent,
+          position.maxScrollExtent,
         );
+        if ((scrollController.offset - clamped).abs() < 2) return;
+        scrollController.jumpTo(clamped);
+        await WidgetsBinding.instance.endOfFrame;
       }
     } finally {
       sectionScrollInProgress.value = false;
