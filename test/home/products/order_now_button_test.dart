@@ -171,6 +171,32 @@ void main() {
     expect(text, contains('وهل عندك اقتراحات؟'));
   });
 
+  testWidgets('count mode sends the fish count with approximate weight', (
+    tester,
+  ) async {
+    final fake = installFake();
+    await pumpButton(tester, const ProductEntity(name: 'سلمون'));
+
+    await openOrderNow(tester);
+    await tester.tap(find.text('طلب عبر واتساب'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('بالعدد'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField).at(0), '4');
+    await tester.enterText(find.byType(TextField).at(1), '0.5');
+    await tester.pump();
+
+    await tester.tap(find.text('تأكيد وإرسال'));
+    await tester.pumpAndSettle();
+
+    expect(fake.launchCount, 1);
+    final uri = Uri.parse(fake.launchedUrl!);
+    final text = uri.queryParameters['text']!;
+    expect(text, contains('4 سمكات (≈ 2 كجم)'));
+  });
+
   testWidgets('shows snackbar when WhatsApp cannot launch', (tester) async {
     installFake(launchResult: false);
     await pumpButton(tester, const ProductEntity(name: 'سلمون'));
