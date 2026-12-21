@@ -129,6 +129,23 @@ void main() {
     expect(json['updated_at'], 'b');
   });
 
+  test('SallaOrderItemModel toJson يكتب الحقول', () {
+    final item = SallaOrderItemModel(
+      id: 5,
+      productName: 'بوري',
+      printedName: 'بوري مشوي',
+      distributionCountry: 'EG',
+      additions: 'أرز',
+    );
+
+    final json = item.toJson();
+
+    expect(json['productName'], 'بوري');
+    expect(json['printed_name'], 'بوري مشوي');
+    expect(json['distribution_country'], 'EG');
+    expect(json['additions'], 'أرز');
+  });
+
   test('OrdersResModel.fromJson يقبل استجابة فارغة', () {
     final model = OrdersResModel.fromJson(const <String, dynamic>{});
 
