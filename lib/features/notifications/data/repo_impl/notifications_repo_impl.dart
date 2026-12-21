@@ -1,16 +1,16 @@
 import 'package:injectable/injectable.dart';
-import '../../../../../core/networking/api_result.dart';
-import '../../../../core/errors/models/error_info.dart';
-import '../../domain/entities/notification_entity.dart';
-import '../../domain/repo/notifications_repo.dart';
-import '../datasources/notifications_api.dart';
-import '../mappers/notification_mapper.dart';
 import 'package:rxdart/rxdart.dart';
 
+import '../../../../../core/networking/api_result.dart';
+import '../../domain/entities/notification_entity.dart';
+import '../../domain/repo/notifications_repo.dart';
+
+/// مستودع الإشعارات المحلي: يعتمد على Firebase فقط، بلا أي API خارجي.
+///
+/// تُغذي القائمة من دفع الإشعارات أو أي مصدر محلي عبر [saveNotification]،
+/// و[getNotifications] لا يجري أي طلب شبكي.
 @Singleton(as: NotificationsRepo)
 class NotificationsRepoImpl implements NotificationsRepo {
-  final NotificationsApi api;
-  NotificationsRepoImpl(this.api);
   final _nots$ = BehaviorSubject<List<NotificationEntity>>.seeded([]);
 
   @override
@@ -27,31 +27,18 @@ class NotificationsRepoImpl implements NotificationsRepo {
 
   @override
   Future<ApiResult<void>> getNotifications() async {
-    try {
-      final res = await api.get();
-      _nots$.add([
-        ..._nots$.value,
-        ...res.notifications?.map((e) {
-              return e.toEntity();
-            }) ??
-            [],
-      ]);
-      return ApiResult.success(data: null);
-    } catch (error) {
-      return const ApiResult.failure(errorInfo: ErrorInfo());
-    }
+    return const ApiResult.success(data: null);
   }
 
   @override
   Future<ApiResult<void>> markAsRead({required String id}) async {
-    final List<NotificationEntity> currentList = _nots$.value;
-    final updatedList = currentList.map((notif) {
-      if (notif.id == id) {
-        return notif.copyWith(read: true);
+    final updated = _nots$.value.map((notification) {
+      if (notification.id == id) {
+        return notification.copyWith(read: true);
       }
-      return notif;
+      return notification;
     }).toList();
-    _nots$.add(updatedList);
-    return ApiResult.success(data: null);
+    _nots$.add(updated);
+    return const ApiResult.success(data: null);
   }
 }

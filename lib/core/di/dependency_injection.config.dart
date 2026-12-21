@@ -84,8 +84,6 @@ import '../../features/home/data/repo_impl/home_repo_impl.dart' as _i886;
 import '../../features/home/domain/repo/home_repo.dart' as _i280;
 import '../../features/home/domain/use_cases/home_use_cases.dart' as _i357;
 import '../../features/home/present/bloc/home_bloc.dart' as _i481;
-import '../../features/notifications/data/datasources/notifications_api.dart'
-    as _i352;
 import '../../features/notifications/data/repo_impl/notifications_repo_impl.dart'
     as _i666;
 import '../../features/notifications/domain/repo/notifications_repo.dart'
@@ -343,9 +341,6 @@ _i174.GetIt init(
   gh.lazySingleton<_i192.ProfileApi>(() => _i192.ProfileApi(gh<_i361.Dio>()));
   gh.singleton<_i680.CategoriesApi>(() => _i680.CategoriesApi(gh<_i361.Dio>()));
   gh.singleton<_i927.HomeApi>(() => _i927.HomeApi(gh<_i361.Dio>()));
-  gh.singleton<_i352.NotificationsApi>(
-    () => _i352.NotificationsApi(gh<_i361.Dio>()),
-  );
   gh.singleton<_i993.OrderItemsApi>(() => _i993.OrderItemsApi(gh<_i361.Dio>()));
   gh.singleton<_i165.OrdersApi>(() => _i165.OrdersApi(gh<_i361.Dio>()));
   gh.singleton<_i941.OrdersStatusesApi>(
@@ -381,7 +376,7 @@ _i174.GetIt init(
     () => _i630.HomeDataSrcImpl(api: gh<_i927.HomeApi>()),
   );
   gh.singleton<_i967.NotificationsRepo>(
-    () => _i666.NotificationsRepoImpl(gh<_i352.NotificationsApi>()),
+    () => _i666.NotificationsRepoImpl(),
   );
   gh.singleton<_i289.CategoriesDataSrc>(
     () => _i926.CategoriesDataSrcImpl(
