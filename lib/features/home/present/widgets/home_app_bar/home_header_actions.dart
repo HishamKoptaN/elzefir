@@ -4,8 +4,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../../../core/di/dependency_injection.dart';
+import '../../../../../core/routing/utils/navigation_service.dart';
 import '../../../../../core/utils/extensions/theme_ext.dart';
 import '../../../../notifications/present/bloc/notifications_bloc.dart';
+import '../../../../notifications/present/view/notifications_view.dart';
 
 class HomeHeaderActions extends StatelessWidget {
   const HomeHeaderActions({super.key});
@@ -46,7 +48,12 @@ class HomeHeaderActions extends StatelessWidget {
                     size: 18.r,
                     color: context.colorScheme.brandGold,
                   ),
-                  onPressed: () {},
+                  onPressed: () {
+                    NavigationService.pushNamed(
+                      context: context,
+                      routeName: NotificationsView.routeName,
+                    );
+                  },
                 ),
               ),
             );
