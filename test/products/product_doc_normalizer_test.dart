@@ -44,6 +44,16 @@ void main() {
       expect(data['price'], '99.5');
     });
 
+    test('يحوّل خرائط المفاتيح غير النصية إلى مفاتيح نصية', () {
+      final data = normalizeProductDoc({
+        'category': {1: 'a', 'name': 'أسماك'},
+      });
+
+      final category = data['category'] as Map<String, dynamic>;
+      expect(category['name'], 'أسماك');
+      expect(category['1'], 'a');
+    });
+
     test('يتخطى عناصر قوائم الخرائط غير الصالحة', () {
       final data = normalizeProductDoc({
         'cookingMethods': [
