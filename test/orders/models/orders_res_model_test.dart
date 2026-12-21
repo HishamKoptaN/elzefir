@@ -113,6 +113,22 @@ void main() {
     expect(json['documentation_link'], 'https://doc.example');
   });
 
+  test('OrderModel toJson يكتب الحقول المسطحة', () {
+    final order = OrderModel(
+      id: 1,
+      referenceId: 2,
+      createdAt: 'a',
+      updatedAt: 'b',
+    );
+
+    final json = order.toJson();
+
+    expect(json['id'], 1);
+    expect(json['reference_id'], 2);
+    expect(json['created_at'], 'a');
+    expect(json['updated_at'], 'b');
+  });
+
   test('OrdersResModel.fromJson يقبل استجابة فارغة', () {
     final model = OrdersResModel.fromJson(const <String, dynamic>{});
 
