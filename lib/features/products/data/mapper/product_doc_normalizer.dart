@@ -55,7 +55,10 @@ bool? toBoolOrNull(Object? value) {
 /// يبقي الخريطة فقط إن كانت بمفاتيح نصية.
 Map<String, dynamic>? toStringKeyMap(Object? value) {
   if (value is Map<String, dynamic>) return value;
-  if (value is Map) return Map<String, dynamic>.from(value);
+  if (value is Map) {
+    // بيانات قديمة قد تحمل مفاتيح غير نصية؛ نحولها بدل أن نرمي استثناءً.
+    return value.map((key, item) => MapEntry('$key', item));
+  }
   return null;
 }
 
