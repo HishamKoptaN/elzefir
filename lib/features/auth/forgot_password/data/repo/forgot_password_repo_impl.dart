@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:injectable/injectable.dart';
-import '../../../../../core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../../../../../core/networking/api_result.dart';
 import '../../domain/repo/forgot_pass_repo.dart';
 

@@ -481,6 +481,15 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.0"
+  error_handler:
+    dependency: "direct main"
+    description:
+      path: "."
+      ref: "077ab502d4b0c38fd85895ec33fb01b03f75051c"
+      resolved-ref: "077ab502d4b0c38fd85895ec33fb01b03f75051c"
+      url: "https://github.com/HishamKoptaN/error_handler.git"
+    source: git
+    version: "0.0.1"
   event_bus:
     dependency: "direct main"
     description:

@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import '../errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 part 'api_result.freezed.dart';
 
 @Freezed()

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:elzefir/core/di/dependency_injection.dart';
-import 'package:elzefir/core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import 'package:elzefir/core/networking/api_result.dart';
 import 'package:elzefir/features/auth/auth/domain/repo/auth_repo.dart';
 import 'package:elzefir/features/auth/auth/domain/usecases/auth_use_casees.dart';

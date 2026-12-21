@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
-import '../../../../../core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../../../../../core/networking/api_result.dart';
 import '../../domain/repo/reset_pass_repo.dart';
 

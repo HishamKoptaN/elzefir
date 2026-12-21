@@ -1,4 +1,4 @@
-import 'package:elzefir/core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import 'package:elzefir/core/networking/api_result.dart';
 import 'package:elzefir/features/orders/domain/repo/orders_repo.dart';
 import 'package:elzefir/features/orders/domain/usecases/orders_use_cases.dart';
@@ -50,14 +50,14 @@ void main() {
 
   test('get success loads the statuses', () async {
     statusesRepo.result = ApiResult.success(
-      data: [const OrderStatusEntity(name: 'جديد')],
+      data: [const OrderStatusEntity(name: 'Ø¬Ø¯ÙŠØ¯')],
     );
 
     bloc.add(const OrdersStatusesEvent.get());
     await pumpEventQueue();
 
     final loaded = bloc.state.mapOrNull(loaded: (state) => state);
-    expect(loaded?.ordersStatuses?.single.name, 'جديد');
+    expect(loaded?.ordersStatuses?.single.name, 'Ø¬Ø¯ÙŠØ¯');
   });
 
   test('get failure emits the failure state', () async {

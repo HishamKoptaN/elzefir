@@ -5,7 +5,7 @@ import 'package:formz/formz.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 import '../../../../../../core/di/dependency_injection.dart';
-import '../../../../../core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../../../../../core/networking/api_result.dart';
 import '../../../auth/present/blocs/auth_bloc/auth_bloc.dart';
 import '../../domain/entities/sign_up_req_entity.dart';

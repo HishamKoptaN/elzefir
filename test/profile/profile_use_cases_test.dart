@@ -1,4 +1,4 @@
-import 'package:elzefir/core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import 'package:elzefir/core/networking/api_result.dart';
 import 'package:elzefir/features/profile/domain/entities/presigned_url_entity.dart';
 import 'package:elzefir/features/profile/domain/entities/profile_entity.dart';
@@ -52,7 +52,7 @@ void main() {
     useCases = ProfileUseCases(repo);
   });
 
-  test('getProfile يمرر نتيجة المستودع', () async {
+  test('getProfile ÙŠÙ…Ø±Ø± Ù†ØªÙŠØ¬Ø© Ø§Ù„Ù…Ø³ØªÙˆØ¯Ø¹', () async {
     repo.profileResult = ApiResult.success(data: ProfileEntity(id: 1));
 
     final result = await useCases.getProfile();
@@ -63,16 +63,16 @@ void main() {
     );
   });
 
-  test('updateProfile بلا صورة لا يطلب رابط رفع', () async {
+  test('updateProfile Ø¨Ù„Ø§ ØµÙˆØ±Ø© Ù„Ø§ ÙŠØ·Ù„Ø¨ Ø±Ø§Ø¨Ø· Ø±ÙØ¹', () async {
     await useCases.updateProfile(
-      updateProfileReqEntity: UpdateProfileReqEntity(name: 'أحمد'),
+      updateProfileReqEntity: UpdateProfileReqEntity(name: 'Ø£Ø­Ù…Ø¯'),
     );
 
     expect(repo.presignedCalls, 0);
-    expect(repo.lastUpdate?.name, 'أحمد');
+    expect(repo.lastUpdate?.name, 'Ø£Ø­Ù…Ø¯');
   });
 
-  test('updateProfile بصورة يضيف مسار الرفع بعد الحصول على الرابط', () async {
+  test('updateProfile Ø¨ØµÙˆØ±Ø© ÙŠØ¶ÙŠÙ Ù…Ø³Ø§Ø± Ø§Ù„Ø±ÙØ¹ Ø¨Ø¹Ø¯ Ø§Ù„Ø­ØµÙˆÙ„ Ø¹Ù„Ù‰ Ø§Ù„Ø±Ø§Ø¨Ø·', () async {
     await useCases.updateProfile(
       updateProfileReqEntity: UpdateProfileReqEntity(
         avatar: File('photo.png'),
@@ -83,7 +83,7 @@ void main() {
     expect(repo.lastUpdate?.avatarPath, 'avatars/a.png');
   });
 
-  test('updateProfile يفشل إذا فشل رابط الرفع', () async {
+  test('updateProfile ÙŠÙØ´Ù„ Ø¥Ø°Ø§ ÙØ´Ù„ Ø±Ø§Ø¨Ø· Ø§Ù„Ø±ÙØ¹', () async {
     repo.presignedResult = ApiResult.failure(
       errorInfo: const ErrorInfo(message: 'no presign'),
     );
@@ -98,7 +98,7 @@ void main() {
     expect(repo.lastUpdate, isNull);
   });
 
-  test('updateProfile يرجع رسالة واضحة إذا فشل الرفع', () async {
+  test('updateProfile ÙŠØ±Ø¬Ø¹ Ø±Ø³Ø§Ù„Ø© ÙˆØ§Ø¶Ø­Ø© Ø¥Ø°Ø§ ÙØ´Ù„ Ø§Ù„Ø±ÙØ¹', () async {
     repo.throwOnUpdate = true;
 
     final result = await useCases.updateProfile(

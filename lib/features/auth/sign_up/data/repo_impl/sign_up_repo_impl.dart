@@ -1,6 +1,6 @@
 import 'package:injectable/injectable.dart';
 import '../../../../../../core/networking/api_result.dart';
-import '../../../../../core/errors/error_handler.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../domain/entities/sign_up_req_entity.dart';
 import '../../domain/repo/sign_up_repo.dart';
 import '../services/firebase_auth_service.dart';
@@ -28,7 +28,7 @@ class SignUpRepoImpl implements SignUpRepo {
       return const ApiResult.success(data: null);
     } catch (e, s) {
       cleanupFirebaseUser(userCredential);
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, s));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: s));
     }
   }
 

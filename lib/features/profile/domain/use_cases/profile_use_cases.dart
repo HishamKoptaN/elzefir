@@ -1,6 +1,6 @@
 import 'package:injectable/injectable.dart';
 
-import '../../../../core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../../../core/networking/api_result.dart';
 import '../entities/profile_entity.dart';
 import '../entities/update_profile_req_entity.dart';

@@ -1,6 +1,6 @@
 import 'package:injectable/injectable.dart';
 import '../../../../../core/networking/api_result.dart';
-import '../../../../core/errors/error_handler.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../../../core/globals/database/shared_pref_helper.dart';
 import '../../../../core/globals/database/shared_pref_keys.dart';
 import '../../domain/entities/orders_res_entity.dart';
@@ -41,7 +41,7 @@ class OrdersRepoImpl implements OrdersRepo {
       );
     } catch (error, stackTrace) {
       return ApiResult.failure(
-        errorInfo: ErrorHandler.handle(error, stackTrace),
+        errorInfo: ErrorHandler.handle(error: error, stackTrace: stackTrace),
       );
     }
   }

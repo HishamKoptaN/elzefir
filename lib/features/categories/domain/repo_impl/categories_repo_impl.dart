@@ -1,6 +1,6 @@
 import 'package:injectable/injectable.dart';
 import '../../../../../../core/networking/api_result.dart';
-import '../../../../../core/errors/error_handler.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../data/data_sources/categories_data_src.dart';
 import '../../data/mapper/categories_mapper.dart';
 import '../../data/repo/categories_repo.dart';
@@ -21,7 +21,7 @@ class SallaOptionCategoriesRepoImpl implements CategoriesRepo {
         );
       });
     } catch (e, s) {
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, s));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: s));
     }
   }
 }

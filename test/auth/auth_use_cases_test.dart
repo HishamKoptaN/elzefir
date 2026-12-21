@@ -1,5 +1,5 @@
 import 'package:elzefir/core/di/dependency_injection.dart';
-import 'package:elzefir/core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import 'package:elzefir/core/networking/api_result.dart';
 import 'package:elzefir/features/auth/auth/domain/repo/auth_repo.dart';
 import 'package:elzefir/features/auth/auth/domain/usecases/auth_use_casees.dart';
@@ -58,7 +58,7 @@ void main() {
     await getIt.reset();
   });
 
-  test('check يمرر نتيجة فحص المستخدم بعد نجاح فحص فايربيز', () async {
+  test('check ÙŠÙ…Ø±Ø± Ù†ØªÙŠØ¬Ø© ÙØ­Øµ Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù… Ø¨Ø¹Ø¯ Ù†Ø¬Ø§Ø­ ÙØ­Øµ ÙØ§ÙŠØ±Ø¨ÙŠØ²', () async {
     repo.checkResult = ApiResult.failure(
       errorInfo: const ErrorInfo(message: 'no user'),
     );
@@ -68,7 +68,7 @@ void main() {
     expect(_isFailure(result), isTrue);
   });
 
-  test('check يرجع رمز الجلسة عند فشل فحص فايربيز', () async {
+  test('check ÙŠØ±Ø¬Ø¹ Ø±Ù…Ø² Ø§Ù„Ø¬Ù„Ø³Ø© Ø¹Ù†Ø¯ ÙØ´Ù„ ÙØ­Øµ ÙØ§ÙŠØ±Ø¨ÙŠØ²', () async {
     repo.checkFirebaseResult = ApiResult.failure(
       errorInfo: const ErrorInfo(message: 'boom'),
     );
@@ -78,7 +78,7 @@ void main() {
     expect(_isFailure(result), isFalse);
   });
 
-  test('signOut ينفذ خروج الـ API ثم فايربيز ويرجع نتيجته', () async {
+  test('signOut ÙŠÙ†ÙØ° Ø®Ø±ÙˆØ¬ Ø§Ù„Ù€ API Ø«Ù… ÙØ§ÙŠØ±Ø¨ÙŠØ² ÙˆÙŠØ±Ø¬Ø¹ Ù†ØªÙŠØ¬ØªÙ‡', () async {
     repo.firebaseSignOutResult = ApiResult.failure(
       errorInfo: const ErrorInfo(message: 'offline'),
     );

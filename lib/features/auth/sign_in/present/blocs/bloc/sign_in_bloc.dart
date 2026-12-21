@@ -6,8 +6,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 import '../../../../../../../core/di/dependency_injection.dart';
 import '../../../../../../../core/networking/api_result.dart';
-import '../../../../../../core/errors/error_handler.dart';
-import '../../../../../../core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../../../auth/present/blocs/auth_bloc/auth_bloc.dart';
 import '../../../../sign_up/domain/entities/sign_up_req_entity.dart';
 import '../../../../sign_up/domain/use_cases/sign_up_use_cases.dart';
@@ -99,7 +98,7 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
               } catch (e, stackTrace) {
                 emit(
                   SignInState.failure(
-                    apiError: ErrorHandler.handle(e, stackTrace),
+                    apiError: ErrorHandler.handle(error: e, stackTrace: stackTrace),
                   ),
                 );
                 _emitCustomLoaded(emit: emit, signIn: state.signIn);
@@ -132,7 +131,7 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
               } catch (e, stackTrace) {
                 emit(
                   SignInState.failure(
-                    apiError: ErrorHandler.handle(e, stackTrace),
+                    apiError: ErrorHandler.handle(error: e, stackTrace: stackTrace),
                   ),
                 );
                 _emitCustomLoaded(emit: emit, signIn: state.signIn);

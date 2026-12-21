@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:injectable/injectable.dart';
-import '../../../../core/errors/error_handler.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../../../core/networking/api_result.dart';
 import '../../domain/entities/presigned_url_entity.dart';
 import '../../domain/entities/profile_entity.dart';
@@ -24,7 +24,7 @@ class ProfileRepoImpl implements ProfileRepo {
       final profileEntity = result.toEntity().copyWith(email: email ?? '');
       return ApiResult.success(data: profileEntity);
     } catch (e, s) {
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, s));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: s));
     }
   }
 
@@ -40,7 +40,7 @@ class ProfileRepoImpl implements ProfileRepo {
       );
       return ApiResult.success(data: result.toEntity());
     } catch (e, st) {
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, st));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: st));
     }
   }
 
@@ -58,7 +58,7 @@ class ProfileRepoImpl implements ProfileRepo {
         ),
       );
     } catch (e, st) {
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, st));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: st));
     }
   }
 }

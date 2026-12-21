@@ -1,5 +1,5 @@
 import 'package:elzefir/core/di/dependency_injection.dart';
-import 'package:elzefir/core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import 'package:elzefir/core/networking/api_result.dart';
 import 'package:elzefir/features/auth/auth/domain/repo/auth_repo.dart';
 import 'package:elzefir/features/auth/auth/domain/usecases/auth_use_casees.dart';
@@ -51,7 +51,7 @@ class _FakeSignUpRepo implements SignUpRepo {
 
 SignUpReqEntity _validRequest() {
   return SignUpReqEntity(
-    name: GenericFormInput.dirty(value: 'أحمد'),
+    name: GenericFormInput.dirty(value: 'Ø£Ø­Ù…Ø¯'),
     email: EmailFormInput.dirty('a@b.com'),
     password: PasswordFormInput.dirty('secret123'),
     confirmPassword: ConfirmPasswordFormInput.dirty(

@@ -1,4 +1,4 @@
-import 'package:elzefir/core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import 'package:elzefir/core/networking/api_result.dart';
 import 'package:elzefir/features/products/data/model/product_model.dart';
 import 'package:elzefir/features/products/domain/repo/products_repo.dart';
@@ -36,7 +36,7 @@ void main() {
   test('get success emits the mapped products', () async {
     final repo = _FakeProductsRepo()
       ..result = ApiResult.success(
-        data: [const ProductModel(name: 'سلمون')],
+        data: [const ProductModel(name: 'Ø³Ù„Ù…ÙˆÙ†')],
       );
     final bloc = _bloc(repo);
 
@@ -45,7 +45,7 @@ void main() {
 
     expect(repo.calls, 1);
     final loaded = bloc.state.mapOrNull(loaded: (state) => state);
-    expect(loaded?.products.single.name, 'سلمون');
+    expect(loaded?.products.single.name, 'Ø³Ù„Ù…ÙˆÙ†');
   });
 
   test('get failure emits the failure state', () async {

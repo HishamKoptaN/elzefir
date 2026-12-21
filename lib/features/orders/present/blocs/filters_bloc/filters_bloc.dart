@@ -1,5 +1,5 @@
 import '../../../../../core/di/dependency_injection.dart';
-import '../../../../../core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../../data/datasources/orders_api.dart';
 import '../../../data/models/filter_model.dart';
 import '../../../domain/usecases/orders_use_cases.dart';

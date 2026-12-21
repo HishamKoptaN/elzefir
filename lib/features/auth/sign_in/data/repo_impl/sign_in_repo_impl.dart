@@ -1,5 +1,5 @@
 import 'package:injectable/injectable.dart';
-import '../../../../../core/errors/error_handler.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../../../../../core/networking/api_result.dart';
 import '../../../../../core/globals/database/shared_pref_helper.dart';
 import '../../../../../core/globals/database/shared_pref_keys.dart';
@@ -30,7 +30,7 @@ class SignInRepoImpl implements SignInRepo {
       );
       return ApiResult.success(data: null);
     } catch (e, s) {
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, s));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: s));
     }
   }
 
@@ -40,7 +40,7 @@ class SignInRepoImpl implements SignInRepo {
       final res = await _api.getEmail(username: username);
       return ApiResult.success(data: res);
     } catch (e, s) {
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, s));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: s));
     }
   }
 }

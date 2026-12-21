@@ -1,5 +1,5 @@
 import 'package:injectable/injectable.dart';
-import '../../../../core/errors/error_handler.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../../../core/networking/api_result.dart';
 import '../../data/mapper/orders_statuses_mapper.dart';
 import '../../data/repo/orders_statuses_repo.dart';
@@ -17,7 +17,7 @@ class OrdersStatusesRepoImpl implements OrdersStatusesRepo {
       final entity = res.map((e) => e.toEntity()).toList();
       return ApiResult.success(data: entity);
     } catch (e, s) {
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, s));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: s));
     }
   }
 }

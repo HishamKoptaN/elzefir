@@ -1,4 +1,4 @@
-import 'package:elzefir/core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import 'package:elzefir/core/networking/api_result.dart';
 import 'package:elzefir/features/orders/data/models/order/orders_filter_model.dart';
 import 'package:elzefir/features/orders/present/blocs/orders_bloc/orders_bloc.dart';

@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../../../../../core/networking/api_result.dart';
-import '../../../../../core/errors/error_handler.dart';
+import 'package:error_handler/error_handler.dart';
 import '../data_sources/home_data_src.dart';
 import '../mapper/home_mapper.dart';
 import '../../domain/repo/home_repo.dart';
@@ -40,7 +40,7 @@ class HomeRepoImpl implements HomeRepo {
         data: homeRes.toEntity().copyWith(workingHours: workingHours),
       );
     } catch (e, s) {
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, s));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: s));
     }
   }
 

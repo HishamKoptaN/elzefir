@@ -1,6 +1,6 @@
 import 'package:formz/formz.dart';
 import '../../../../../core/di/dependency_injection.dart';
-import '../../../../../core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../../../orders/present/blocs/orders_bloc/orders_bloc.dart';
 import '../../../data/datasources/order_items_api.dart';
 import '../../../domain/entities/update_unit_entity.dart';
@@ -66,7 +66,7 @@ class OrderItemsBloc extends Bloc<OrderItemsEvent, OrderItemsState> {
               } catch (object) {
                 emitFailure(
                   apiErrorModel: ErrorInfo(
-                    title: 'خطأ',
+                    title: 'Ø®Ø·Ø£',
                     message: object.toString(),
                   ),
                   emit: emit,
