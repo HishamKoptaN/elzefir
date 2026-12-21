@@ -107,6 +107,12 @@ void main() {
     expect(json['isDefault'], isTrue);
   });
 
+  test('CategoryModel toJson يعيد المفاتيح الأصلية', () {
+    const model = CategoryModel(id: 3, name: 'أسماك');
+
+    expect(model.toJson(), {'id': 3, 'name': 'أسماك'});
+  });
+
   group('CategoryModel.fromJson', () {
     test('يقرأ المعرف والاسم', () {
       final model = CategoryModel.fromJson({'id': 3, 'name': 'أسماك'});
