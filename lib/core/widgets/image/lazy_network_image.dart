@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import '../custom_image.dart';
+import 'image_skeleton.dart';
 
 class LazyNetworkImage extends StatefulWidget {
   const LazyNetworkImage({
@@ -35,7 +36,7 @@ class _LazyNetworkImageState extends State<LazyNetworkImage> {
       },
       child: _shouldLoad
           ? CustomImage(image: widget.image, fit: widget.fit)
-          : const SizedBox.expand(),
+          : const ImageSkeleton(),
     );
   }
 }

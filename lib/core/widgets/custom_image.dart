@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import '../utils/cloudinary_image_url.dart';
 import '../utils/extensions/responsive_icon_extension.dart';
 import '../utils/extensions/theme_ext.dart';
+import 'image/image_skeleton.dart';
 
 class CustomImage extends StatelessWidget {
   const CustomImage({
@@ -75,11 +76,13 @@ class CustomImage extends StatelessWidget {
     return (maxWidth * pixelRatio).round();
   }
 
-  /// خلفية ثابتة بدل مؤشر متحرك: كل كارت كان يعيد الرسم باستمرار أثناء التحميل.
+  /// هيكل عظمي هادئ بدل مؤشر متحرك ثقيل أثناء تحميل الصورة.
   Widget _placeholder(BuildContext context) {
-    return Container(
-      color: backgroundColor ?? context.colorScheme.surfaceContainerLowest,
-    );
+    final color = backgroundColor;
+    if (color != null) {
+      return ColoredBox(color: color);
+    }
+    return const ImageSkeleton();
   }
 
   Widget _errorWidget(BuildContext context) {
