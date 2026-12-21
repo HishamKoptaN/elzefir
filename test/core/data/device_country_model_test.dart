@@ -29,6 +29,17 @@ void main() {
     expect(round.deviceId, 'd2');
   });
 
+  test('CountryModel يتجاهل المفاتيح غير المعروفة', () {
+    final model = CountryModel.fromJson({
+      'id': 1,
+      'code': 'EG',
+      'extra': true,
+    });
+
+    expect(model.id, 1);
+    expect(model.code, 'EG');
+  });
+
   test('CountryModel يقرأ الحقول ويقبل الغياب', () {
     final model = CountryModel.fromJson({'id': 1, 'code': 'EG'});
 
