@@ -97,6 +97,22 @@ void main() {
     expect(value.toJson(), {'id': 1, 'name': 'سنجاري'});
   });
 
+  test('UnitModel يكتب JSON', () {
+    final unit = UnitModel(
+      id: 7,
+      unitNumber: 1,
+      executionNumber: 'EX-1',
+      documentationLink: 'https://doc.example',
+    );
+
+    final json = unit.toJson();
+
+    expect(json['id'], 7);
+    expect(json['unit_number'], 1);
+    expect(json['execution_number'], 'EX-1');
+    expect(json['documentation_link'], 'https://doc.example');
+  });
+
   test('OrdersResModel.fromJson يقبل استجابة فارغة', () {
     final model = OrdersResModel.fromJson(const <String, dynamic>{});
 
