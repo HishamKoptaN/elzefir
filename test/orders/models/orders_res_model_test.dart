@@ -85,6 +85,18 @@ void main() {
     expect(json['meta'], isNull);
   });
 
+  test('CustomerModel وValueModel يكتبان JSON', () {
+    final customer = CustomerModel(
+      fullName: 'أحمد',
+      mobile: 1000000000,
+      email: 'a@b.com',
+    );
+    final value = ValueModel(id: 1, name: 'سنجاري');
+
+    expect(customer.toJson()['full_name'], 'أحمد');
+    expect(value.toJson(), {'id': 1, 'name': 'سنجاري'});
+  });
+
   test('OrdersResModel.fromJson يقبل استجابة فارغة', () {
     final model = OrdersResModel.fromJson(const <String, dynamic>{});
 
