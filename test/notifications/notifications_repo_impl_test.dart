@@ -4,6 +4,17 @@ import 'package:elzefir/features/notifications/domain/entities/notification_enti
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('fromString يطابق النوع المعروف ويرجع info لغير المعروف', () {
+    expect(
+      NotificationType.fromString(type: 'new_order'),
+      NotificationType.newOrder,
+    );
+    expect(
+      NotificationType.fromString(type: 'unknown'),
+      NotificationType.info,
+    );
+  });
+
   test('يحفظ الإشعار في البث ويعلّمه مقروءًا', () async {
     final repo = NotificationsRepoImpl();
     await repo.saveNotification(
