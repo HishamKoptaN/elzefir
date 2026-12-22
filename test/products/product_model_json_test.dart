@@ -79,6 +79,15 @@ void main() {
     expect(model.name, 'سلمون');
   });
 
+  test('يقرأ الفئة مع حقول زائدة', () {
+    final model = ProductModel.fromJson({
+      'category': {'id': 3, 'name': 'أسماك', 'extra': 1},
+    });
+
+    expect(model.category?.id, 3);
+    expect(model.category?.name, 'أسماك');
+  });
+
   test('CookingMethodModel وAdditionModel يقرآن JSON', () {
     final method = CookingMethodModel.fromJson({
       'id': 1,
