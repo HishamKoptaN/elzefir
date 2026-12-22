@@ -160,6 +160,16 @@ void main() {
     expect(UnitModel.fromJson(const <String, dynamic>{}).id, isNull);
   });
 
+  test('يقرأ meta مع غياب الطلبات', () {
+    final model = OrdersResModel.fromJson({
+      'meta': {'total': 0, 'current_page': 1},
+    });
+
+    expect(model.orders, isNull);
+    expect(model.meta?.total, 0);
+    expect(model.meta?.currentPage, 1);
+  });
+
   test('OrdersResModel.fromJson يقبل استجابة فارغة', () {
     final model = OrdersResModel.fromJson(const <String, dynamic>{});
 
