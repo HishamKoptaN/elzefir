@@ -23,6 +23,22 @@ void main() {
     expect(json['fcm_token'], 'fcm');
   });
 
+  test('fromJson يقرأ الحقول الأساسية', () {
+    final model = SignUpReqModel.fromJson({
+      'name': 'أحمد',
+      'username': 'ahmed',
+      'id_token': 't',
+      'fcm_token': 'f',
+      'phone_number': '0100',
+    });
+
+    expect(model.name, 'أحمد');
+    expect(model.username, 'ahmed');
+    expect(model.idToken, 't');
+    expect(model.fcmToken, 'f');
+    expect(model.phoneNumber, '0100');
+  });
+
   test('fromJson يقرأ الجهاز المتداخل', () {
     final model = SignUpReqModel.fromJson({
       'name': 'أحمد',
