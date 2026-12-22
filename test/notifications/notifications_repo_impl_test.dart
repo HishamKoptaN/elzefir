@@ -4,6 +4,15 @@ import 'package:elzefir/features/notifications/domain/entities/notification_enti
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('NotificationEntity له قيم افتراضية آمنة', () {
+    const notification = NotificationEntity(id: '1');
+
+    expect(notification.title, '');
+    expect(notification.read, isFalse);
+    expect(notification.type, NotificationType.info);
+    expect(notification.data, isEmpty);
+  });
+
   test('fromString يطابق النوع المعروف ويرجع info لغير المعروف', () {
     expect(
       NotificationType.fromString(type: 'new_order'),
