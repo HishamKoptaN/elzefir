@@ -95,6 +95,11 @@ void main() {
       expect(url, isNot(contains('//fish')));
     });
 
+    test('publicUrl ينتهي بشرطة مائلة', () {
+      expect(ImageProvidersConfig.publicUrl, isNotEmpty);
+      expect(ImageProvidersConfig.publicUrl.endsWith('/'), isTrue);
+    });
+
     test('resolveImageUrl يرجع نصًا فارغًا عند غياب الصورة', () {
       expect(ImageProvidersConfig.resolveImageUrl(null), '');
       expect(ImageProvidersConfig.resolveImageUrl('  '), '');
