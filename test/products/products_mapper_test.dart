@@ -95,6 +95,13 @@ void main() {
       expect(url, isNot(contains('//fish')));
     });
 
+    test('resolveImageUrl يترك روابط http كما هي', () {
+      expect(
+        ImageProvidersConfig.resolveImageUrl('http://x/a.png'),
+        'http://x/a.png',
+      );
+    });
+
     test('publicUrl ينتهي بشرطة مائلة', () {
       expect(ImageProvidersConfig.publicUrl, isNotEmpty);
       expect(ImageProvidersConfig.publicUrl.endsWith('/'), isTrue);
