@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:injectable/injectable.dart';
 
-import '../../../../core/errors/error_handler.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../../../../core/networking/api_result.dart';
 import '../mapper/product_doc_mapper.dart';
 import '../model/product_model.dart';
@@ -24,7 +24,7 @@ class ProductsRepoImpl implements ProductsRepo {
       final snapshot = await firestore.collection('products').get();
       return ApiResult.success(data: mapProductDocs(snapshot.docs));
     } catch (e, s) {
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, s));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: s));
     }
   }
 
@@ -38,7 +38,7 @@ class ProductsRepoImpl implements ProductsRepo {
       }
       return ApiResult.success(data: _buildPage(0));
     } catch (e, s) {
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, s));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: s));
     }
   }
 
@@ -54,7 +54,7 @@ class ProductsRepoImpl implements ProductsRepo {
       }
       return ApiResult.success(data: _buildPage(start));
     } catch (e, s) {
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, s));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: s));
     }
   }
 
@@ -64,7 +64,7 @@ class ProductsRepoImpl implements ProductsRepo {
       final snapshot = await firestore.collection('products').get();
       return ApiResult.success(data: mapProductDocs(snapshot.docs));
     } catch (e, s) {
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, s));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: s));
     }
   }
 

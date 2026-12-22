@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:elzefir/core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import 'package:elzefir/core/networking/api_result.dart';
 import 'package:elzefir/core/update/domain/entities/version_info_entity.dart';
 import 'package:elzefir/core/update/domain/repo/update_repo.dart';

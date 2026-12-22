@@ -1,6 +1,6 @@
 import 'package:injectable/injectable.dart';
 import '../../../../../../core/networking/api_result.dart';
-import '../../../../../core/errors/error_handler.dart';
+import 'package:error_handler/error_handler.dart';
 import '../data_sources/update_api.dart';
 import '../mapper/update_mapper.dart';
 import '../../domain/repo/update_repo.dart';
@@ -19,7 +19,7 @@ class UpdateRepoImpl implements UpdateRepo {
         return ApiResult.success(data: res.toEntity());
       });
     } catch (e, s) {
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, s));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: s));
     }
   }
 }

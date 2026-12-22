@@ -1,5 +1,5 @@
 import 'package:elzefir/core/di/dependency_injection.dart';
-import 'package:elzefir/core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import 'package:elzefir/core/networking/api_result.dart';
 import 'package:elzefir/features/home/domain/entities/home_res_entity.dart';
 import 'package:elzefir/features/home/domain/entities/restaurant_info_entity.dart';
@@ -36,21 +36,21 @@ void main() {
     );
     await tester.pumpWidget(
       const MaterialApp(
-        home: Scaffold(body: SiteText('hero_headline_1', 'طعم البحر')),
+        home: Scaffold(body: SiteText('hero_headline_1', 'Ø·Ø¹Ù… Ø§Ù„Ø¨Ø­Ø±')),
       ),
     );
     await tester.pump();
   }
 
   testWidgets('shows the value saved from the dashboard', (tester) async {
-    await pumpText(tester, {'hero_headline_1': 'عنوان من الداشبورد'});
-    expect(find.text('عنوان من الداشبورد'), findsOneWidget);
+    await pumpText(tester, {'hero_headline_1': 'Ø¹Ù†ÙˆØ§Ù† Ù…Ù† Ø§Ù„Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯'});
+    expect(find.text('Ø¹Ù†ÙˆØ§Ù† Ù…Ù† Ø§Ù„Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯'), findsOneWidget);
   });
 
   testWidgets('falls back when the dashboard has not saved a value', (
     tester,
   ) async {
     await pumpText(tester, const {});
-    expect(find.text('طعم البحر'), findsOneWidget);
+    expect(find.text('Ø·Ø¹Ù… Ø§Ù„Ø¨Ø­Ø±'), findsOneWidget);
   });
 }

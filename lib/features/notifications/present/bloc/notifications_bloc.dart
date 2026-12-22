@@ -2,7 +2,7 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
-import '../../../../core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../domain/entities/notification_entity.dart';
 import '../../domain/usecases/notifications_use_cases.dart';
 part 'notifications_bloc.freezed.dart';
@@ -13,7 +13,7 @@ part 'notifications_state.dart';
 class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
   final NotificationsUseCases useCases;
 
-  /// يمنع فتح أكثر من اشتراك واحد على البث نفسه عند تكرار حدث `watch`.
+  /// ÙŠÙ…Ù†Ø¹ ÙØªØ­ Ø£ÙƒØ«Ø± Ù…Ù† Ø§Ø´ØªØ±Ø§Ùƒ ÙˆØ§Ø­Ø¯ Ø¹Ù„Ù‰ Ø§Ù„Ø¨Ø« Ù†ÙØ³Ù‡ Ø¹Ù†Ø¯ ØªÙƒØ±Ø§Ø± Ø­Ø¯Ø« `watch`.
   bool _watching = false;
 
   NotificationsBloc(this.useCases) : super(NotificationsState.initial()) {
@@ -56,7 +56,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
         },
       );
     },
-        // ينتهي إعداد الاشتراك سريعاً، فتُعالج باقي الأحداث بشكل متزامن.
+        // ÙŠÙ†ØªÙ‡ÙŠ Ø¥Ø¹Ø¯Ø§Ø¯ Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ Ø³Ø±ÙŠØ¹Ø§Ù‹ØŒ ÙØªÙØ¹Ø§Ù„Ø¬ Ø¨Ø§Ù‚ÙŠ Ø§Ù„Ø£Ø­Ø¯Ø§Ø« Ø¨Ø´ÙƒÙ„ Ù…ØªØ²Ø§Ù…Ù†.
         transformer: concurrent());
   }
 }

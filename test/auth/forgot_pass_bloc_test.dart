@@ -1,4 +1,4 @@
-import 'package:elzefir/core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import 'package:elzefir/core/networking/api_result.dart';
 import 'package:elzefir/features/auth/forgot_password/domain/repo/forgot_pass_repo.dart';
 import 'package:elzefir/features/auth/forgot_password/domain/usecases/send_pass_reset_email_usecase.dart';

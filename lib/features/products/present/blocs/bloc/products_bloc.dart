@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
-import '../../../../../core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../../../../core/networking/api_result.dart';
 import '../../../data/model/product_model.dart';
 import '../../../domain/use_cases/products_use_cases.dart';

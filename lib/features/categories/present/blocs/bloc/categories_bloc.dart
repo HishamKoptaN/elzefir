@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import '../../../../../../core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../../../../../core/networking/api_result.dart';
 import '../../../domain/entities/categories_res_entity.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';

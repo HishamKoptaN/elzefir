@@ -1,5 +1,5 @@
 import 'package:elzefir/core/di/dependency_injection.dart';
-import 'package:elzefir/core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import 'package:elzefir/core/networking/api_result.dart';
 import 'package:elzefir/core/services/pusher_service.dart';
 import 'package:elzefir/features/profile/domain/entities/presigned_url_entity.dart';
@@ -53,7 +53,7 @@ Future<(ProfileBloc, _FakeProfileRepo)> _createBloc() async {
   await getIt.reset();
   final repo = _FakeProfileRepo()
     ..profileResult = ApiResult.success(
-      data: ProfileEntity(id: 1, name: GenericFormInput.dirty(value: 'أحمد')),
+      data: ProfileEntity(id: 1, name: GenericFormInput.dirty(value: 'Ø£Ø­Ù…Ø¯')),
     );
   final bloc = ProfileBloc(ProfileUseCases(repo));
   getIt.registerSingleton<PusherService>(_FakePusher());
@@ -69,7 +69,7 @@ bool _isFailure(ProfileState state) {
 }
 
 void main() {
-  test('getProfile يحمّل بيانات الملف', () async {
+  test('getProfile ÙŠØ­Ù…Ù‘Ù„ Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ù…Ù„Ù', () async {
     final (bloc, _) = await _createBloc();
 
     bloc.add(const ProfileEvent.getProfile());
@@ -80,11 +80,11 @@ void main() {
         loaded: (s) => s.profile.name?.value,
         orElse: () => null,
       ),
-      'أحمد',
+      'Ø£Ø­Ù…Ø¯',
     );
   });
 
-  test('getProfile failure يعرض حالة الفشل', () async {
+  test('getProfile failure ÙŠØ¹Ø±Ø¶ Ø­Ø§Ù„Ø© Ø§Ù„ÙØ´Ù„', () async {
     final (bloc, repo) = await _createBloc();
     repo.profileResult = ApiResult.failure(
       errorInfo: const ErrorInfo(message: 'boom'),
@@ -96,7 +96,7 @@ void main() {
     expect(_isFailure(bloc.state), isTrue);
   });
 
-  test('dataChanged يحدّث نسخة التحرير بعد التحميل', () async {
+  test('dataChanged ÙŠØ­Ø¯Ù‘Ø« Ù†Ø³Ø®Ø© Ø§Ù„ØªØ­Ø±ÙŠØ± Ø¨Ø¹Ø¯ Ø§Ù„ØªØ­Ù…ÙŠÙ„', () async {
     final (bloc, _) = await _createBloc();
     bloc.add(const ProfileEvent.getProfile());
     await pumpEventQueue();
@@ -104,7 +104,7 @@ void main() {
     bloc.add(
       ProfileEvent.dataChanged(
         updatedProfile: ProfileEntity(
-          name: GenericFormInput.dirty(value: 'أحمد علي'),
+          name: GenericFormInput.dirty(value: 'Ø£Ø­Ù…Ø¯ Ø¹Ù„ÙŠ'),
         ),
       ),
     );
@@ -115,21 +115,21 @@ void main() {
         loaded: (s) => s.updatedProfile?.name?.value,
         orElse: () => null,
       ),
-      'أحمد علي',
+      'Ø£Ø­Ù…Ø¯ Ø¹Ù„ÙŠ',
     );
   });
 
-  test('updateProfile success يرسل البيانات ويصفّر نسخة التحرير', () async {
+  test('updateProfile success ÙŠØ±Ø³Ù„ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª ÙˆÙŠØµÙÙ‘Ø± Ù†Ø³Ø®Ø© Ø§Ù„ØªØ­Ø±ÙŠØ±', () async {
     final (bloc, repo) = await _createBloc();
     repo.updateResult = ApiResult.success(
-      data: ProfileEntity(id: 1, name: GenericFormInput.dirty(value: 'محمد')),
+      data: ProfileEntity(id: 1, name: GenericFormInput.dirty(value: 'Ù…Ø­Ù…Ø¯')),
     );
     bloc.add(const ProfileEvent.getProfile());
     await pumpEventQueue();
     bloc.add(
       ProfileEvent.dataChanged(
         updatedProfile: ProfileEntity(
-          name: GenericFormInput.dirty(value: 'محمد'),
+          name: GenericFormInput.dirty(value: 'Ù…Ø­Ù…Ø¯'),
         ),
       ),
     );
@@ -141,17 +141,17 @@ void main() {
     bloc.add(const ProfileEvent.updateProfile());
     await pumpEventQueue();
 
-    expect(repo.lastUpdate?.name, 'محمد');
+    expect(repo.lastUpdate?.name, 'Ù…Ø­Ù…Ø¯');
     expect(
       states.any((s) => s.maybeMap(success: (_) => true, orElse: () => false)),
       isTrue,
     );
     final loaded = bloc.state.mapOrNull(loaded: (s) => s);
     expect(loaded?.updatedProfile, isNull);
-    expect(loaded?.profile.name?.value, 'محمد');
+    expect(loaded?.profile.name?.value, 'Ù…Ø­Ù…Ø¯');
   });
 
-  test('updateProfile failure يبلّغ ويعيد الحالة المحمّلة', () async {
+  test('updateProfile failure ÙŠØ¨Ù„Ù‘Øº ÙˆÙŠØ¹ÙŠØ¯ Ø§Ù„Ø­Ø§Ù„Ø© Ø§Ù„Ù…Ø­Ù…Ù‘Ù„Ø©', () async {
     final (bloc, repo) = await _createBloc();
     repo.updateResult = ApiResult.failure(
       errorInfo: const ErrorInfo(message: 'boom'),

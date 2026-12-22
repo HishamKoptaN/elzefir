@@ -4,7 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../../../core/di/dependency_injection.dart';
-import '../../../../core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../../../core/networking/api_result.dart';
 import '../../../../core/services/pusher_service.dart';
 import '../../domain/entities/profile_entity.dart';

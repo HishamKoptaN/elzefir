@@ -1,4 +1,4 @@
-import 'package:elzefir/core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import 'package:elzefir/core/networking/api_result.dart';
 import 'package:elzefir/features/home/domain/entities/home_res_entity.dart';
 import 'package:elzefir/features/home/domain/entities/restaurant_info_entity.dart';

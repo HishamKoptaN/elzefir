@@ -1,8 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:injectable/injectable.dart';
-import '../../../../../core/errors/models/error_info.dart';
+import 'package:error_handler/error_handler.dart';
 import '../../../../../core/globals/database/shared_pref_helper.dart';
-import '../../../../../../core/errors/error_handler.dart';
 import '../../../../../../core/networking/api_result.dart';
 import '../../../../../core/globals/database/shared_pref_keys.dart';
 import '../../../../../core/services/auth_storage_service.dart';
@@ -34,7 +33,7 @@ class AuthRepoImpl implements AuthRepo {
         }
         return ApiResult.success(data: null);
       } catch (e, st) {
-        return ApiResult.failure(errorInfo: ErrorHandler.handle(e, st));
+        return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: st));
       }
     }
     return signOut();
@@ -46,7 +45,7 @@ class AuthRepoImpl implements AuthRepo {
       await _api.check();
       return ApiResult.success(data: null);
     } catch (e, st) {
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, st));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: st));
     }
   }
 
@@ -63,7 +62,7 @@ class AuthRepoImpl implements AuthRepo {
       await _authStorageService.storeJwtToken(res.token);
       return const ApiResult.success(data: null);
     } catch (e, st) {
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, st));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: st));
     }
   }
 
@@ -76,7 +75,7 @@ class AuthRepoImpl implements AuthRepo {
       await _authStorageService.clear();
       return const ApiResult.success(data: null);
     } catch (e, st) {
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, st));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: st));
     }
   }
 
@@ -86,7 +85,7 @@ class AuthRepoImpl implements AuthRepo {
       await _fa.signOut();
       return const ApiResult.success(data: null);
     } catch (e, st) {
-      return ApiResult.failure(errorInfo: ErrorHandler.handle(e, st));
+      return ApiResult.failure(errorInfo: ErrorHandler.handle(error: e, stackTrace: st));
     }
   }
 }
