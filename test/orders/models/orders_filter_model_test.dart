@@ -24,6 +24,10 @@ void main() {
       );
     });
 
+    test('empty يطابق الفلتر الافتراضي', () {
+      expect(OrdersFilterModel.empty(), const OrdersFilterModel());
+    });
+
     test('copyWith يحافظ على الحقول الأخرى', () {
       final filter = const OrdersFilterModel(
         searchQuery: 'بوري',
