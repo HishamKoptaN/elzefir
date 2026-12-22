@@ -146,6 +146,20 @@ void main() {
     expect(json['additions'], 'أرز');
   });
 
+  test('UnitModel يقرأ JSON ويقبل الغياب', () {
+    final unit = UnitModel.fromJson({
+      'id': 7,
+      'unit_number': 2,
+      'execution_number': 'E2',
+      'documentation_link': 'https://d',
+    });
+
+    expect(unit.id, 7);
+    expect(unit.unitNumber, 2);
+    expect(unit.executionNumber, 'E2');
+    expect(UnitModel.fromJson(const <String, dynamic>{}).id, isNull);
+  });
+
   test('OrdersResModel.fromJson يقبل استجابة فارغة', () {
     final model = OrdersResModel.fromJson(const <String, dynamic>{});
 
