@@ -54,6 +54,25 @@ void main() {
     expect(country.name, 'مصر');
   });
 
+  test('RealtimeEventModel يقبل غياب الحقول الاختيارية', () {
+    final event = RealtimeEventModel.fromJson({
+      'id': 1,
+      'order_num': 'O',
+      'name': 'N',
+      'status': false,
+      'total_amount': '1',
+      'country_code': 'EG',
+      'created_at': 'c',
+      'updated_at': 'u',
+      'package': null,
+      'distribution_country': null,
+    });
+
+    expect(event.changes, isNull);
+    expect(event.package, isNull);
+    expect(event.distributionCountry, isNull);
+  });
+
   test('PackageModel وDistributionCountry يكتبان JSON', () {
     final package = PackageModel(id: 2, name: 'باقة');
     final country = DistributionCountry(id: 3, name: 'مصر');
