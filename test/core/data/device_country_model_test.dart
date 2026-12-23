@@ -29,6 +29,15 @@ void main() {
     expect(round.deviceId, 'd2');
   });
 
+  test('CountryModel copyWith يحدّث الحقل ويحتفظ بالباقي', () {
+    const model = CountryModel(id: 1, code: 'EG');
+
+    final updated = model.copyWith(code: 'SA');
+
+    expect(updated.id, 1);
+    expect(updated.code, 'SA');
+  });
+
   test('DeviceModel يرفض JSON ناقص الحقول المطلوبة', () {
     expect(() => DeviceModel.fromJson(const {}), throwsA(isA<TypeError>()));
   });
