@@ -29,6 +29,10 @@ void main() {
     expect(round.deviceId, 'd2');
   });
 
+  test('DeviceModel يرفض JSON ناقص الحقول المطلوبة', () {
+    expect(() => DeviceModel.fromJson(const {}), throwsA(isA<TypeError>()));
+  });
+
   test('CountryModel يتجاهل المفاتيح غير المعروفة', () {
     final model = CountryModel.fromJson({
       'id': 1,
