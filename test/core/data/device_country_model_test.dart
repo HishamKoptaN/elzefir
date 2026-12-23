@@ -29,6 +29,16 @@ void main() {
     expect(round.deviceId, 'd2');
   });
 
+  test('DeviceModel copyWith يحتفظ بالباقي', () {
+    const model = DeviceModel(model: 'Pixel', os: 'Android', deviceId: 'd1');
+
+    final updated = model.copyWith(os: 'iOS');
+
+    expect(updated.model, 'Pixel');
+    expect(updated.os, 'iOS');
+    expect(updated.deviceId, 'd1');
+  });
+
   test('CountryModel copyWith يحدّث الحقل ويحتفظ بالباقي', () {
     const model = CountryModel(id: 1, code: 'EG');
 
