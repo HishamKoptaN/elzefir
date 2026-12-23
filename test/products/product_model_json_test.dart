@@ -106,6 +106,16 @@ void main() {
     expect(addition.price, '15');
   });
 
+  test('AdditionModel toJson يعيد الحقول', () {
+    const model = AdditionModel(id: 2, name: 'طحينة', price: '15');
+
+    final json = model.toJson();
+
+    expect(json['id'], 2);
+    expect(json['name'], 'طحينة');
+    expect(json['price'], '15');
+  });
+
   test('CookingMethodModel toJson يعيد الحقول', () {
     const model = CookingMethodModel(id: 1, name: 'مشوي', isDefault: true);
 
