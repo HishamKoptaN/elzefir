@@ -4,6 +4,12 @@ import 'package:elzefir/features/notifications/domain/entities/notification_enti
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('fromString يطابق كل الأنواع المعروفة', () {
+    for (final type in NotificationType.values) {
+      expect(NotificationType.fromString(type: type.name), type);
+    }
+  });
+
   test('NotificationEntity له قيم افتراضية آمنة', () {
     const notification = NotificationEntity(id: '1');
 
