@@ -44,6 +44,16 @@ void main() {
     expect(User.fromJson(json).email, 'a@b.com');
   });
 
+  test('User copyWith يحدّث الحقل المعطى', () {
+    final user = User(id: 1, name: 'أحمد');
+
+    final updated = user.copyWith(name: 'محمد', status: true);
+
+    expect(updated.id, 1);
+    expect(updated.name, 'محمد');
+    expect(updated.status, isTrue);
+  });
+
   test('PackageModel وDistributionCountry يقرآن JSON', () {
     final package = PackageModel.fromJson({'id': 2, 'name': 'باقة'});
     final country = DistributionCountry.fromJson({'id': 3, 'name': 'مصر'});
