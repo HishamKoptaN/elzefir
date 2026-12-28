@@ -56,7 +56,7 @@ class _WhatsAppQuantityPickerState extends State<WhatsAppQuantityPicker> {
             children: [
               Expanded(
                 child: ChoiceChip(
-                  label: const Text('بالوزن'),
+                  label: const Text('حسب الوزن الجاهز'),
                   selected: !_byCount,
                   onSelected: (_) {
                     _setMode(byCount: false);
@@ -66,7 +66,7 @@ class _WhatsAppQuantityPickerState extends State<WhatsAppQuantityPicker> {
               Gap(8.w),
               Expanded(
                 child: ChoiceChip(
-                  label: const Text('بالعدد'),
+                  label: const Text('بالعدد والسمكات'),
                   selected: _byCount,
                   onSelected: (_) {
                     _setMode(byCount: true);

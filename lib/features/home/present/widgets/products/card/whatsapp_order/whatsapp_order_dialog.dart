@@ -57,7 +57,7 @@ class _WhatsAppOrderDialogState extends State<WhatsAppOrderDialog> {
         children: [
           FaIcon(FontAwesomeIcons.whatsapp, color: colors.primary, size: 20),
           Gap(10.w),
-          const Text('الطلب عبر واتساب'),
+          const Text('اختر طريقة وكَميّة الطلب'),
         ],
       ),
       content: SingleChildScrollView(

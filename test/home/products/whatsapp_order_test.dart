@@ -101,15 +101,15 @@ void main() {
     test('يبني عنوان العدد مع الوزن التقريبي', () {
       expect(
         fishCountLabel(count: 1, totalWeightKg: 0.5),
-        '1 سمكة (≈ 0.5 كجم)',
+        '1 سمكة (حوالي 0.5 كجم)',
       );
       expect(
         fishCountLabel(count: 2, totalWeightKg: 1),
-        '2 سمكتين (≈ 1 كجم)',
+        '2 سمكتين (حوالي 1 كجم)',
       );
       expect(
         fishCountLabel(count: 4, totalWeightKg: 2),
-        '4 سمكات (≈ 2 كجم)',
+        '4 سمكات (حوالي 2 كجم)',
       );
     });
 
@@ -152,7 +152,7 @@ void main() {
 
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    expect(find.text('الطلب عبر واتساب'), findsOneWidget);
+    expect(find.text('اختر طريقة وكَميّة الطلب'), findsOneWidget);
 
     await tester.tap(find.text('اتنين كيلو'));
     await tester.pump();

@@ -19,10 +19,10 @@ double fishAverageWeightFrom(String raw) {
   return parsed != null && parsed > 0 ? parsed : defaultFishAverageWeightKg;
 }
 
-/// عنوان كمية الطلب بالعدد مع وزنها التقريبي، مثل: 4 سمكات (≈ 2 كجم).
+/// عنوان كمية الطلب بالعدد مع وزنها التقريبي، مثل: 4 سمكات (حوالي 2 كجم).
 String fishCountLabel({required int count, required double totalWeightKg}) {
   return '$count ${_fishWord(count)} '
-      '(≈ ${_formatKg(totalWeightKg)} كجم)';
+      '(حوالي ${_formatKg(totalWeightKg)} كجم)';
 }
 
 String _fishWord(int count) {
