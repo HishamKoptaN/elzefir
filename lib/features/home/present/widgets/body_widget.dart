@@ -12,7 +12,6 @@ import 'gallery/gallery_section.dart';
 import 'home_app_bar/home_app_bar.dart';
 import 'home_app_bar/home_status_badge.dart';
 import 'landing/landing_hero_section.dart';
-import 'landing/landing_marquee_section.dart';
 import 'menu_prices_section.dart';
 import 'orders/orders_teaser_section.dart';
 import 'products/products_auto_loader.dart';
@@ -122,7 +121,6 @@ class _BodyWidgetState extends State<BodyWidget> {
               key: widget.heroKey,
               onExplore: widget.onProcudcts,
             ),
-            const LandingMarqueeSection(),
           ],
         ),
       ),

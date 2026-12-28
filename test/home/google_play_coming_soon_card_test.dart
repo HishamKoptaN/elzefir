@@ -35,7 +35,7 @@ void main() {
 
     expect(find.text(comingSoonText), findsOneWidget);
     final icon = tester.widget<FaIcon>(find.byType(FaIcon));
-    expect(icon.icon?.codePoint, FontAwesomeIcons.googlePlay.codePoint);
+    expect(icon.icon?.codePoint, FontAwesomeIcons.store.codePoint);
   });
 
   testWidgets('FooterWidget renders Google Play coming soon card', (tester) async {

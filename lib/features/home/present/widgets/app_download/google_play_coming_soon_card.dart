@@ -29,7 +29,7 @@ class GooglePlayComingSoonCard extends StatelessWidget {
               borderRadius: .circular(14.r),
             ),
             child: FaIcon(
-              FontAwesomeIcons.googlePlay,
+              FontAwesomeIcons.store,
               color: colors.brandGold,
               size: 24.sp,
             ),
